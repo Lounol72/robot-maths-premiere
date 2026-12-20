@@ -20,11 +20,15 @@ def texte(s):
     return re.sub(r"_\{([^}]*)\}", lambda m: "_" + (m[1] if len(m[1]) == 1 else f"{m[1]}"), s)
 
 
-def module(n):
+def module(nom):
+    """T1 … T11 ; « 3 » veut dire T3."""
+    nom = str(nom).strip().upper()
+    if nom.isdigit():
+        nom = "T" + nom
     for m in banque.MODULES:
-        if m["n"] == n:
+        if m["nom"] == nom:
             return m
-    sys.exit(f"Pas de module {n} : les modules vont de 0 à 10.")
+    sys.exit(f"Pas de module {nom} : les modules vont de T1 à T11.")
 
 
 def poser(e, etat):
@@ -127,14 +131,24 @@ def poser_a_la_main(e, etat):
     return reussi
 
 
+def officiels():
+    """Annales du bac."""
+    from . import annales
+    return annales.SUJETS
+
+
 def cmd_sujet(args):
-    from . import sujets0
     import time
-    if not 1 <= args.numero <= len(sujets0.SUJETS):
-        sys.exit(f"Il y a {len(sujets0.SUJETS)} sujets 0 : python -m robot_maths sujet 1")
-    s = sujets0.SUJETS[args.numero - 1]
-    print(f"{GRAS}{s['titre']}{FIN}  ({sujets0.SOURCE})")
-    for ligne in sujets0.FORMAT:
+    liste = officiels()
+    if args.numero is None or not 1 <= args.numero <= len(liste):
+        print("Sujets disponibles :")
+        for i, x in enumerate(liste, 1):
+            print(f"  {i}. {x['titre']} ({x['duree'] // 60} h)")
+        print("Exemple : python -m robot_maths sujet 1")
+        return
+    s = liste[args.numero - 1]
+    print(f"{GRAS}{s['titre']}{FIN}  ({s['source']})")
+    for ligne in s["format"]:
         print("  " + ligne)
     debut = time.monotonic()
     etat = pg.charger()
@@ -167,7 +181,7 @@ def cmd_reviser(args):
     if args.module is None:
         liste = a_refaire(etat)
         if not liste:
-            print("Rien à refaire aujourd'hui. Choisis un module : python -m robot_maths reviser 0")
+            print("Rien à refaire aujourd'hui. Choisis un module : python -m robot_maths reviser T1")
             return
         print(f"{len(liste)} exercice(s) à refaire aujourd'hui.")
     else:
@@ -177,13 +191,13 @@ def cmd_reviser(args):
         if not liste:
             print("Tous les exercices de ce module sont réussis. Ajoute --tout pour les refaire.")
             return
-        print(f"{GRAS}Module {m['n']} : {m['titre']}{FIN}  ({len(liste)} exercices)")
+        print(f"{GRAS}Module {m['nom']} : {m['titre']}{FIN}  ({len(liste)} exercices)")
     seance(liste, etat)
 
 
 def cmd_fiche(args):
     m = module(args.module)
-    print(f"{GRAS}Module {m['n']} : {m['titre']}{FIN}")
+    print(f"{GRAS}Module {m['nom']} : {m['titre']}{FIN}")
     print(f"{GRIS}{m['chapitres']}{FIN}\n")
     for ligne in m["fiche"]:
         print("  - " + texte(ligne))
@@ -201,7 +215,7 @@ def cmd_suivi(args):
         ok = sum(pg.statut(etat, i)[0] == "reussi" for i in ids)
         barre = "#" * round(20 * ok / len(ids))
         valide = " validé" if etat["valides"].get(str(m["n"])) else ""
-        print(f"  {m['n']:>2} {barre:<20} {ok:>2}/{len(ids)}  {m['titre']}{VERT}{valide}{FIN}")
+        print(f"  {m['nom']:>3} {barre:<20} {ok:>2}/{len(ids)}  {m['titre']}{VERT}{valide}{FIN}")
     n = len(a_refaire(etat))
     attente = [(pg.statut(etat, e["id"])[1], e["id"]) for _, e in banque.tous_les_exercices()
                if pg.statut(etat, e["id"])[0] == "attente"]
@@ -219,7 +233,7 @@ def cmd_erreurs(args):
         etiquette = {"reussi": f"{VERT}corrigé{FIN}", "a_refaire": f"{ROUGE}à refaire{FIN}",
                      "attente": f"à refaire le {due}"}[st]
         note = etat["ex"][e["id"]].get("note") or "—"
-        print(f"  {e['id']:<7} {texte(e['titre'])} ({etiquette})\n          {GRIS}{note}{FIN}")
+        print(f"  {e['id']:<9} {texte(e['titre'])} ({etiquette})\n            {GRIS}{note}{FIN}")
 
 
 def cmd_valider(args):
@@ -227,22 +241,24 @@ def cmd_valider(args):
     m = module(args.module)
     etat["valides"][str(m["n"])] = True
     pg.enregistrer(etat)
-    print(f"Module {m['n']} validé. Critère : {m['reussite']}")
+    print(f"Module {m['nom']} validé. Critère : {m['reussite']}")
 
 
 def cmd_nouveau(args):
-    nom = "robot.py" if args.module == 10 else f"module{args.module}.py"
+    m = module(args.module)
+    nom = m["fichier"]
     cible = Path.cwd() / nom
     if cible.exists():
         sys.exit(f"{nom} existe déjà ici : je ne l'écrase pas.")
     shutil.copy(SQUELETTES / nom, cible)
-    print(f"{nom} créé. Écris les fonctions, puis : python -m robot_maths verifier {args.module}")
+    print(f"{nom} créé. Écris les fonctions, puis : python -m robot_maths verifier {m['nom']}")
 
 
 def cmd_verifier(args):
-    chemin = args.fichier or ("robot.py" if args.module == 10 else f"module{args.module}.py")
+    m = module(args.module)
+    chemin = args.fichier or m["fichier"]
     print(f"{GRAS}Vérification de {chemin}{FIN}")
-    verif.verifier(args.module, chemin)
+    verif.verifier(m["n"], chemin)
 
 
 def cmd_code(args):
@@ -266,7 +282,7 @@ def cmd_fichiers(args):
     if not codes:
         sys.exit("Aucun code enregistré. Copie d'abord ton code de sauvegarde depuis la page : python -m robot_maths importer RM1:...")
     for n, f in sorted(codes.items(), key=lambda x: int(x[0])):
-        nom = "robot.py" if int(n) == 10 else f"module{n}.py"
+        nom = banque.MODULES[int(n)]["fichier"]
         cible = Path.cwd() / nom
         if not f.get("txt"):
             continue
@@ -279,10 +295,10 @@ def cmd_fichiers(args):
 
 def principal(argv=None):
     p = argparse.ArgumentParser(prog="python -m robot_maths",
-                                description="Révisions du projet Robot : maths de première.")
+                                description="Révisions du projet Robot : maths de spécialité de terminale.")
     s = p.add_subparsers(dest="cmd", required=True, metavar="commande")
     r = s.add_parser("reviser", help="exercices d'un module, ou ceux à refaire aujourd'hui")
-    r.add_argument("module", type=int, nargs="?")
+    r.add_argument("module", nargs="?", help="T1 … T11")
     r.add_argument("--seance", type=int, choices=[1, 2], help="1 : application ; 2 : exercices types")
     r.add_argument("--tout", action="store_true", help="refaire aussi les exercices réussis")
     r.set_defaults(f=cmd_reviser)
@@ -290,14 +306,14 @@ def principal(argv=None):
                          ("valider", cmd_valider, "marquer un module validé"),
                          ("nouveau", cmd_nouveau, "créer le fichier à coder du module")):
         x = s.add_parser(nom, help=aide)
-        x.add_argument("module", type=int)
+        x.add_argument("module")
         x.set_defaults(f=f)
     v = s.add_parser("verifier", help="vérifier les fonctions du robot que tu as codées")
-    v.add_argument("module", type=int)
+    v.add_argument("module")
     v.add_argument("fichier", nargs="?")
     v.set_defaults(f=cmd_verifier)
-    sj = s.add_parser("sujet", help="faire un des deux sujets 0 de l'épreuve anticipée")
-    sj.add_argument("numero", type=int)
+    sj = s.add_parser("sujet", help="faire un sujet du bac en temps réel ; sans numéro : la liste")
+    sj.add_argument("numero", type=int, nargs="?")
     sj.set_defaults(f=cmd_sujet)
     s.add_parser("suivi", help="avancement de chaque module").set_defaults(f=cmd_suivi)
     s.add_parser("erreurs", help="cahier d'erreurs").set_defaults(f=cmd_erreurs)

@@ -3,3124 +3,2569 @@ window.BANQUE = {
  "modules": [
   {
    "n": 0,
-   "titre": "Fondations, du capteur à Python",
-   "robot": "Lire un capteur : valeur numérique, tension, distance",
-   "chapitres": "Pourcentages, coefficient multiplicateur, calcul littéral, fonctions affines, lecture graphique, Python",
-   "duree": "2 jours (phase 1)",
+   "court": "Recharge",
+   "titre": "Récurrence et suites, la batterie solaire",
+   "robot": "Charge qui se stabilise",
+   "chapitres": "Raisonnement par récurrence, suites arithmético-géométriques, limites de suites, théorèmes de convergence",
+   "duree": "1 semaine",
    "exercices": [
     {
-     "id": "m0-e1",
-     "titre": "Étalonner le capteur",
-     "enonce": "Le capteur donne 1,0 V à 20 cm et 3,0 V à 100 cm. La distance est une fonction affine de la tension : d = aV + b. Trouver a et b.",
+     "id": "t1-e1",
+     "titre": "Recharge solaire",
+     "enonce": "Chaque nuit le robot consomme 20 % de sa charge, puis le panneau solaire lui rend 18 points le jour : u_{n+1} = 0,8uₙ + 18, avec u₀ = 20 (en %). Calculer u₁ et u₂.",
      "champs": [
       {
        "type": "nombre",
-       "label": "a",
-       "valeur": 40,
-       "tol": 1e-09,
-       "affiche": "40"
+       "label": "u₁",
+       "valeur": 34.0,
+       "tol": 0.1,
+       "affiche": "34"
       },
       {
        "type": "nombre",
-       "label": "b",
-       "valeur": -20,
-       "tol": 1e-09,
-       "affiche": "−20"
+       "label": "u₂",
+       "valeur": 45.2,
+       "tol": 0.1,
+       "affiche": "45,2"
       }
      ],
      "correction": [
-      "a = (100 − 20) / (3 − 1) = 80 / 2 = 40.",
-      "b : 20 = 40 × 1 + b, donc b = −20.",
-      "Donc d = 40V − 20. Vérification : 40 × 3 − 20 = 100."
+      "u₁ = 0,8 × 20 + 18 = 34.",
+      "u₂ = 0,8 × 34 + 18 = 45,2."
      ],
-     "indice": "Le coefficient a est le taux de variation : (d₂ − d₁) / (V₂ − V₁).",
+     "indice": "Remplace uₙ par la valeur précédente, une étape à la fois.",
      "seance": 1
     },
     {
-     "id": "m0-e2",
-     "titre": "Du nombre lu à la distance",
-     "enonce": "Le capteur renvoie n = 512. Avec V = 5n/1023 et d = 40V − 20, calculer V puis d.",
+     "id": "t1-e2",
+     "titre": "Suite auxiliaire",
+     "enonce": "Avec u_{n+1} = 0,8uₙ + 18 et u₀ = 20, on pose vₙ = uₙ − 90. Montrer que (vₙ) est géométrique : donner sa raison et v₀.",
      "champs": [
       {
        "type": "nombre",
-       "label": "V",
-       "valeur": 2.5024437927663734,
-       "unite": "V",
-       "tol": 0.006,
-       "affiche": "2,502…"
+       "label": "raison",
+       "valeur": 0.8,
+       "tol": 1e-09,
+       "affiche": "0,8"
       },
       {
        "type": "nombre",
-       "label": "d",
-       "valeur": 80.09775171065493,
-       "tol": 0.05,
-       "unite": "cm",
-       "affiche": "80,097…"
-      }
-     ],
-     "correction": [
-      "V = 5 × 512 / 1023 = 2,502… V.",
-      "d = 40 × 2,502… − 20 = 80,097… cm.",
-      "Garder la valeur exacte de V dans la calculatrice pour calculer d."
-     ],
-     "indice": "Calcule V d'abord, sans l'arrondir, puis remplace dans d.",
-     "seance": 1
-    },
-    {
-     "id": "m0-e3",
-     "titre": "Résistance de la LED",
-     "enonce": "Une LED demande 2 V et 20 mA. Elle est alimentée en 5 V. Quelle résistance placer en série ? (loi d'Ohm : U = R × I)",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "R",
-       "valeur": 150,
-       "unite": "Ω",
+       "label": "v₀",
+       "valeur": -70,
        "tol": 1e-09,
-       "affiche": "150"
+       "affiche": "−70"
       }
      ],
      "correction": [
-      "La résistance reçoit la tension restante : 5 − 2 = 3 V.",
-      "20 mA = 0,020 A.",
-      "R = U / I = 3 / 0,020 = 150 Ω."
+      "v_{n+1} = u_{n+1} − 90 = 0,8uₙ + 18 − 90 = 0,8uₙ − 72 = 0,8(uₙ − 90) = 0,8vₙ.",
+      "Raison 0,8, premier terme v₀ = 20 − 90 = −70."
      ],
-     "indice": "Convertis les milliampères en ampères avant de diviser.",
+     "indice": "Écris v_{n+1} = u_{n+1} − 90, remplace u_{n+1}, puis factorise par 0,8.",
      "seance": 1
     },
     {
-     "id": "m0-e4",
-     "titre": "Hausse puis baisse",
-     "enonce": "Une valeur augmente de 15 %, puis diminue de 15 %. Quelle est l'évolution globale en % ? (négatif pour une baisse)",
+     "id": "t1-e3",
+     "titre": "Forme explicite et limite",
+     "enonce": "Avec vₙ = −70 × 0,8ⁿ et uₙ = vₙ + 90 : la suite (uₙ) converge-t-elle, et vers quelle limite ?",
      "champs": [
       {
+       "type": "choix",
+       "label": "(uₙ)",
+       "options": [
+        "converge",
+        "diverge vers +∞",
+        "n'a pas de limite"
+       ],
+       "bon": 0
+      },
+      {
        "type": "nombre",
-       "label": "évolution",
-       "valeur": -2.2500000000000075,
-       "tol": 0.01,
+       "label": "limite",
+       "valeur": 90,
        "unite": "%",
-       "affiche": "−2,25"
-      }
-     ],
-     "correction": [
-      "Coefficients : 1 + 15/100 = 1,15 puis 1 − 15/100 = 0,85.",
-      "Coefficient global : 1,15 × 0,85 = 0,9775.",
-      "Évolution : 0,9775 − 1 = −0,0225, soit −2,25 %.",
-      "Une hausse puis une baisse du même pourcentage ne se compensent pas."
-     ],
-     "indice": "Multiplie les coefficients multiplicateurs, n'additionne pas les pourcentages.",
-     "seance": 1
-    },
-    {
-     "id": "m0-e5",
-     "titre": "Coefficient d'une baisse",
-     "enonce": "Quel est le coefficient multiplicateur d'une baisse de 8 % ?",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "coefficient",
-       "valeur": 0.92,
        "tol": 1e-09,
-       "affiche": "0,92"
+       "affiche": "90"
       }
      ],
      "correction": [
-      "Baisse de t % : coefficient 1 − t/100.",
-      "1 − 8/100 = 0,92."
+      "uₙ = 90 − 70 × 0,8ⁿ.",
+      "−1 \u003c 0,8 \u003c 1, donc 0,8ⁿ tend vers 0.",
+      "uₙ tend vers 90 : la charge se stabilise à 90 %."
      ],
      "indice": "",
-     "seance": 2
+     "seance": 1
     },
     {
-     "id": "m0-e6",
-     "titre": "Taux d'évolution",
-     "enonce": "Le prix d'un capteur passe de 80 € à 92 €. Quel est le taux d'évolution en % ?",
+     "id": "t1-e4",
+     "titre": "Récurrence : l'hérédité",
+     "enonce": "On veut montrer par récurrence que uₙ ≤ 90 pour tout n. On suppose uₙ ≤ 90. Quel majorant obtient-on pour 0,8uₙ + 18 ?",
      "champs": [
       {
        "type": "nombre",
-       "label": "taux",
-       "valeur": 15,
-       "unite": "%",
+       "label": "u_{n+1} ≤",
+       "valeur": 90,
        "tol": 1e-09,
-       "affiche": "15"
+       "affiche": "90"
       }
      ],
      "correction": [
-      "Taux = (valeur finale − valeur initiale) / valeur initiale.",
-      "(92 − 80) / 80 = 12 / 80 = 0,15, soit 15 %."
+      "Initialisation : u₀ = 20 ≤ 90.",
+      "Hérédité : si uₙ ≤ 90, alors 0,8uₙ ≤ 72 (0,8 > 0, le sens est conservé), donc 0,8uₙ + 18 ≤ 90.",
+      "Conclusion : u_{n+1} ≤ 90 ; par récurrence, uₙ ≤ 90 pour tout entier n."
      ],
-     "indice": "",
-     "seance": 2
+     "indice": "Multiplie l'inégalité par 0,8 (positif), puis ajoute 18.",
+     "seance": 1
     },
     {
-     "id": "m0-e7",
-     "titre": "Taux réciproque",
-     "enonce": "Après une hausse de 25 %, quelle évolution en % ramène à la valeur de départ ? (négatif pour une baisse)",
+     "id": "t1-e5",
+     "titre": "Limite d'un quotient",
+     "enonce": "Calculer la limite de wₙ = (3n² + 1)/(n² + 2) quand n tend vers +∞.",
      "champs": [
       {
        "type": "nombre",
-       "label": "évolution",
-       "valeur": -20,
-       "unite": "%",
-       "tol": 1e-09,
-       "affiche": "−20"
-      }
-     ],
-     "correction": [
-      "Coefficient de la hausse : 1,25.",
-      "Coefficient réciproque : 1 / 1,25 = 0,8.",
-      "0,8 − 1 = −0,2 : une baisse de 20 %, et non de 25 %."
-     ],
-     "indice": "Le coefficient réciproque de c est 1/c.",
-     "seance": 2
-    },
-    {
-     "id": "m0-e8",
-     "titre": "Fonction affine par deux points",
-     "enonce": "Une fonction affine f vérifie f(2) = 7 et f(5) = 16. Écrire f(x) = ax + b.",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "a",
+       "label": "limite",
        "valeur": 3,
        "tol": 1e-09,
        "affiche": "3"
-      },
-      {
-       "type": "nombre",
-       "label": "b",
-       "valeur": 1,
-       "tol": 1e-09,
-       "affiche": "1"
       }
      ],
      "correction": [
-      "a = (16 − 7) / (5 − 2) = 9 / 3 = 3.",
-      "7 = 3 × 2 + b, donc b = 1.",
-      "Vérification : 3 × 5 + 1 = 16."
+      "Forme ∞/∞ : on factorise par n² en haut et en bas.",
+      "wₙ = (3 + 1/n²)/(1 + 2/n²), et 1/n² tend vers 0.",
+      "La limite est 3/1 = 3."
      ],
      "indice": "",
      "seance": 2
     },
     {
-     "id": "m0-e9",
-     "titre": "Identité remarquable",
-     "enonce": "Développer (2x − 3)² sous la forme ax² + bx + c.",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "a",
-       "valeur": 4,
-       "tol": 1e-09,
-       "affiche": "4"
-      },
-      {
-       "type": "nombre",
-       "label": "b",
-       "valeur": -12,
-       "tol": 1e-09,
-       "affiche": "−12"
-      },
-      {
-       "type": "nombre",
-       "label": "c",
-       "valeur": 9,
-       "tol": 1e-09,
-       "affiche": "9"
-      }
-     ],
-     "correction": [
-      "(a − b)² = a² − 2ab + b².",
-      "(2x)² − 2 × 2x × 3 + 3² = 4x² − 12x + 9."
-     ],
-     "indice": "",
-     "seance": 2
-    },
-    {
-     "id": "m0-e10",
-     "titre": "Quel nombre pour 60 cm ?",
-     "enonce": "Quel nombre n le capteur renvoie-t-il pour un obstacle à 60 cm ? (d = 40V − 20 et V = 5n/1023 ; n est un entier : donner l'entier le plus proche)",
+     "id": "t1-e6",
+     "titre": "Seuil avec la calculatrice",
+     "enonce": "Avec uₙ = 90 − 70 × 0,8ⁿ, à partir de quel rang n la charge dépasse-t-elle 85 % (uₙ ≥ 85) ?",
      "champs": [
       {
        "type": "nombre",
        "label": "n",
-       "valeur": 409,
+       "valeur": 12,
        "tol": 1e-09,
-       "affiche": "409"
+       "affiche": "12"
       }
      ],
      "correction": [
-      "60 = 40V − 20, donc V = 80 / 40 = 2 V.",
-      "2 = 5n / 1023, donc n = 2 × 1023 / 5 = 409,2.",
-      "Le capteur renvoie l'entier le plus proche : 409."
+      "uₙ ≥ 85 ⇔ 70 × 0,8ⁿ ≤ 5 ⇔ 0,8ⁿ ≤ 1/14.",
+      "Tableau de valeurs : u_{11} = 83,987… et u_{12} = 85,189…",
+      "Le premier rang est 12. (Avec le logarithme du module T5 : n ≥ ln(1/14)/ln(0,8) = 11,826…)"
      ],
-     "indice": "Remonte la chaîne à l'envers : d → V → n.",
-     "seance": 2
-    }
-   ],
-   "fiche": [
-    "Évolution de t % : coefficient multiplicateur c = 1 + t/100 (t \u003c 0 pour une baisse).",
-    "Taux d'évolution : (V_{finale} − V_{initiale}) / V_{initiale}.",
-    "Évolutions successives : on multiplie les coefficients. Réciproque : 1/c.",
-    "Fonction affine f(x) = ax + b : a = (f(x₂) − f(x₁)) / (x₂ − x₁), puis b avec un point.",
-    "(a + b)² = a² + 2ab + b² ; (a − b)² = a² − 2ab + b² ; (a + b)(a − b) = a² − b².",
-    "Capteur : V = 5n/1023, d = 40V − 20. Loi d'Ohm : U = R × I."
-   ],
-   "code": [
-    "can_vers_volts(n), volts_vers_distance(v), moyenne(liste)",
-    "Une liste de 10 mesures bruitées : moyenne, minimum, maximum",
-    "Graphique de d en fonction de n avec matplotlib",
-    "Wokwi : un potentiomètre sur une entrée analogique, comparer n et V"
-   ],
-   "reussite": "Retrouver une fonction affine par deux points, passer d'un pourcentage à un coefficient multiplicateur sans aide.",
-   "fichier": "module0.py",
-   "squelette": "\"\"\"Module 0 : du capteur à la distance.\n\nFais d'abord les exercices à la main, puis écris chaque fonction.\nVérifie avec :  python -m robot_maths verifier 0\n\"\"\"\n\n\ndef can_vers_volts(n):\n    \"\"\"Nombre lu sur le capteur (entier de 0 à 1023) -> tension en volts. Formule : V = 5n/1023.\"\"\"\n    raise NotImplementedError\n\n\ndef volts_vers_distance(v):\n    \"\"\"Tension en volts -> distance en cm (la fonction affine trouvée à l'exercice 1).\"\"\"\n    raise NotImplementedError\n\n\ndef moyenne(liste):\n    \"\"\"Moyenne d'une liste de nombres, avec une boucle for (sans sum).\"\"\"\n    raise NotImplementedError\n\n\ndef minimum(liste):\n    \"\"\"Plus petite valeur de la liste, avec une boucle (sans min).\"\"\"\n    raise NotImplementedError\n\n\ndef maximum(liste):\n    \"\"\"Plus grande valeur de la liste, avec une boucle (sans max).\"\"\"\n    raise NotImplementedError\n\n\nif __name__ == \"__main__\":\n    # 1. Une liste de 10 mesures bruitées (tu peux utiliser random.randint(500, 520)),\n    #    puis afficher leur moyenne, leur minimum et leur maximum.\n    # 2. Le graphique de d en fonction de n avec matplotlib :\n    #    import matplotlib.pyplot as plt\n    #    plt.plot(liste_des_n, liste_des_d) ; plt.show()\n    pass\n"
-  },
-  {
-   "n": 1,
-   "titre": "Suites, la batterie du robot",
-   "robot": "Décharge de la batterie",
-   "chapitres": "Suites arithmétiques et géométriques, terme général, variations, sommes, limite, seuil",
-   "duree": "4 jours (phase 1)",
-   "exercices": [
-    {
-     "id": "m1-e1",
-     "titre": "Modèle A : batterie vide",
-     "enonce": "Modèle A : la batterie démarre à 100 % et perd 1,5 point par cycle : uₙ = 100 − 1,5n. Au bout de quel cycle la charge devient-elle négative (batterie vide) ?",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "cycle",
-       "valeur": 67,
-       "tol": 1e-09,
-       "affiche": "67"
-      }
-     ],
-     "correction": [
-      "uₙ \u003c 0 ⇔ 100 − 1,5n \u003c 0 ⇔ n > 100 / 1,5 = 66,666…",
-      "u_{66} = 1 et u_{67} = −0,5.",
-      "La batterie est vide au cycle 67."
-     ],
-     "indice": "Résous l'inéquation, puis vérifie les deux entiers autour de la solution.",
-     "seance": 1
-    },
-    {
-     "id": "m1-e2",
-     "titre": "Modèle B : charge au cycle 10",
-     "enonce": "Modèle B : la batterie perd 2 % de sa charge à chaque cycle : vₙ = 100 × 0,98ⁿ. Donner le sens de variation de la suite, puis calculer v_{10}.",
-     "champs": [
-      {
-       "type": "choix",
-       "label": "sens de variation",
-       "options": [
-        "croissante",
-        "décroissante",
-        "constante"
-       ],
-       "bon": 1
-      },
-      {
-       "type": "nombre",
-       "label": "v_{10}",
-       "valeur": 81.70728068875466,
-       "unite": "%",
-       "tol": 0.1,
-       "affiche": "81,707…"
-      }
-     ],
-     "correction": [
-      "Suite géométrique de premier terme 100 > 0 et de raison q = 0,98.",
-      "0 \u003c q \u003c 1 : la suite est décroissante.",
-      "v_{10} = 100 × 0,98^{10} = 81,707… %."
-     ],
-     "indice": "Perdre 2 % revient à multiplier par 0,98.",
-     "seance": 1
-    },
-    {
-     "id": "m1-e3",
-     "titre": "Seuil de 20 %",
-     "enonce": "Dans le modèle B, à partir de quel cycle la charge passe-t-elle sous 20 % ? Écris d'abord l'algorithme de seuil à la main.",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "cycle",
-       "valeur": 80,
-       "tol": 1e-09,
-       "affiche": "80"
-      }
-     ],
-     "correction": [
-      "Algorithme : n ← 0, v ← 100 ; tant que v ≥ 20 : n ← n + 1, v ← 0,98 × v.",
-      "v_{79} = 20,270… ≥ 20 et v_{80} = 19,864… \u003c 20.",
-      "Réponse : cycle 80."
-     ],
-     "indice": "À la calculatrice, utilise le tableau de valeurs de 100 × 0,98ⁿ autour de n = 80.",
-     "seance": 1
-    },
-    {
-     "id": "m1-e4",
-     "titre": "Distance totale",
-     "enonce": "Au cycle k, le robot parcourt 2k mètres. La distance totale après n cycles vaut 2 + 4 + … + 2n = n(n + 1). Calculer cette distance pour n = 20.",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "distance",
-       "valeur": 420,
-       "unite": "m",
-       "tol": 1e-09,
-       "affiche": "420"
-      }
-     ],
-     "correction": [
-      "1 + 2 + … + n = n(n + 1)/2, donc 2 + 4 + … + 2n = 2 × n(n + 1)/2 = n(n + 1).",
-      "Pour n = 20 : 20 × 21 = 420 m."
-     ],
-     "indice": "Mets 2 en facteur dans la somme.",
-     "seance": 1
-    },
-    {
-     "id": "m1-e5",
-     "titre": "Suite arithmétique",
-     "enonce": "(uₙ) est arithmétique de premier terme u₀ = 5 et de raison 3. Calculer u_{20}, puis S = u₀ + u₁ + … + u_{20}.",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "u_{20}",
-       "valeur": 65,
-       "tol": 1e-09,
-       "affiche": "65"
-      },
-      {
-       "type": "nombre",
-       "label": "S",
-       "valeur": 735,
-       "tol": 1e-09,
-       "affiche": "735"
-      }
-     ],
-     "correction": [
-      "uₙ = u₀ + nr, donc u_{20} = 5 + 20 × 3 = 65.",
-      "S = (nombre de termes) × (premier + dernier) / 2.",
-      "De u₀ à u_{20} il y a 21 termes : S = 21 × (5 + 65) / 2 = 735."
-     ],
-     "indice": "Attention : de u₀ à u_{20}, il y a 21 termes.",
+     "indice": "Calculatrice : mode suite ou tableau de valeurs.",
      "seance": 2
     },
     {
-     "id": "m1-e6",
-     "titre": "Suite géométrique",
-     "enonce": "(uₙ) est géométrique de premier terme u₀ = 3 et de raison 2. Calculer u₅, puis S = u₀ + u₁ + … + u₅.",
+     "id": "t1-e7",
+     "titre": "Limite par point fixe",
+     "enonce": "La suite définie par a_{n+1} = 0,5aₙ + 3 converge vers ℓ. Déterminer ℓ.",
      "champs": [
       {
        "type": "nombre",
-       "label": "u₅",
-       "valeur": 96,
-       "tol": 1e-09,
-       "affiche": "96"
-      },
-      {
-       "type": "nombre",
-       "label": "S",
-       "valeur": 189,
-       "tol": 1e-09,
-       "affiche": "189"
-      }
-     ],
-     "correction": [
-      "uₙ = u₀ × qⁿ, donc u₅ = 3 × 2⁵ = 96.",
-      "S = u₀ × (1 − q^{nombre de termes}) / (1 − q) = 3 × (1 − 2⁶) / (1 − 2) = 189."
-     ],
-     "indice": "",
-     "seance": 2
-    },
-    {
-     "id": "m1-e7",
-     "titre": "Reconnaître une suite",
-     "enonce": "u₀ = 200 et u_{n+1} = 1,05 × uₙ. Quelle est la nature de la suite ? Calculer u₃.",
-     "champs": [
-      {
-       "type": "choix",
-       "label": "nature",
-       "options": [
-        "arithmétique de raison 1,05",
-        "géométrique de raison 1,05",
-        "ni l'une ni l'autre"
-       ],
-       "bon": 1
-      },
-      {
-       "type": "nombre",
-       "label": "u₃",
-       "valeur": 231.52500000000003,
-       "tol": 0.001,
-       "affiche": "231,525"
-      }
-     ],
-     "correction": [
-      "On passe d'un terme au suivant en multipliant par 1,05 : suite géométrique.",
-      "u₃ = 200 × 1,05³ = 231,525."
-     ],
-     "indice": "",
-     "seance": 2
-    },
-    {
-     "id": "m1-e8",
-     "titre": "Retrouver la raison",
-     "enonce": "(uₙ) est arithmétique avec u₃ = 11 et u₈ = 26. Trouver la raison r et u₀.",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "r",
-       "valeur": 3,
-       "tol": 1e-09,
-       "affiche": "3"
-      },
-      {
-       "type": "nombre",
-       "label": "u₀",
-       "valeur": 2,
-       "tol": 1e-09,
-       "affiche": "2"
-      }
-     ],
-     "correction": [
-      "u₈ = u₃ + 5r, donc 26 = 11 + 5r et r = 3.",
-      "u₃ = u₀ + 3r, donc u₀ = 11 − 9 = 2."
-     ],
-     "indice": "Entre u₃ et u₈, on ajoute 5 fois la raison.",
-     "seance": 2
-    },
-    {
-     "id": "m1-e9",
-     "titre": "Quel modèle se vide le plus vite ?",
-     "enonce": "Au début, le modèle A (100 − 1,5n) est au-dessus du modèle B (100 × 0,98ⁿ). À partir de quel cycle n ≥ 1 le modèle A passe-t-il sous le modèle B ?",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "cycle",
-       "valeur": 32,
-       "tol": 1e-09,
-       "affiche": "32"
-      }
-     ],
-     "correction": [
-      "Au cycle 31 : A = 53,5, B = 53,457…",
-      "Au cycle 32 : A = 52, B = 52,388…",
-      "Le modèle B perd beaucoup au début puis de moins en moins : A finit par passer dessous."
-     ],
-     "indice": "Compare les deux tableaux de valeurs à la calculatrice, de 10 en 10, puis affine.",
-     "seance": 2
-    },
-    {
-     "id": "m1-e10",
-     "titre": "Limite",
-     "enonce": "Que devient vₙ = 100 × 0,98ⁿ quand n devient très grand ?",
-     "champs": [
-      {
-       "type": "choix",
-       "label": "limite",
-       "options": [
-        "elle tend vers 0",
-        "elle tend vers 100",
-        "elle devient négative",
-        "elle tend vers 98"
-       ],
-       "bon": 0
-      }
-     ],
-     "correction": [
-      "0 \u003c 0,98 \u003c 1, donc 0,98ⁿ tend vers 0.",
-      "vₙ tend vers 0 sans jamais devenir négative."
-     ],
-     "indice": "",
-     "seance": 2
-    }
-   ],
-   "fiche": [
-    "Arithmétique : u_{n+1} = uₙ + r ; uₙ = u₀ + nr ; uₙ = uₚ + (n − p)r.",
-    "Géométrique : u_{n+1} = q uₙ ; uₙ = u₀ qⁿ.",
-    "1 + 2 + … + n = n(n + 1)/2. Somme arithmétique : nombre de termes × (premier + dernier)/2.",
-    "1 + q + … + qⁿ = (1 − q^{n+1}) / (1 − q) pour q ≠ 1.",
-    "Variations : r > 0 croissante ; avec u₀ > 0, q > 1 croissante, 0 \u003c q \u003c 1 décroissante.",
-    "Si 0 \u003c q \u003c 1, qⁿ tend vers 0. Seuil : boucle « tant que » sur la condition contraire."
-   ],
-   "code": [
-    "Boucle for : les 100 premiers termes des deux modèles",
-    "Boucle while : premier rang sous 20 %",
-    "Graphique des deux suites sur le même repère",
-    "Test : somme par boucle comparée à n(n + 1)"
-   ],
-   "reussite": "Reconnaître une suite arithmétique ou géométrique, écrire son terme général, utiliser un algorithme de seuil.",
-   "fichier": "module1.py",
-   "squelette": "\"\"\"Module 1 : la batterie du robot.\n\nVérifie avec :  python -m robot_maths verifier 1\n\"\"\"\n\n\ndef modele_a(n):\n    \"\"\"Charge (en %) au cycle n dans le modèle A : perte de 1,5 point par cycle.\"\"\"\n    raise NotImplementedError\n\n\ndef modele_b(n):\n    \"\"\"Charge (en %) au cycle n dans le modèle B : perte de 2 % de la charge par cycle.\"\"\"\n    raise NotImplementedError\n\n\ndef termes(modele, n):\n    \"\"\"Liste des n premiers termes [modele(0), ..., modele(n - 1)], avec une boucle for.\"\"\"\n    raise NotImplementedError\n\n\ndef premier_rang_sous(seuil):\n    \"\"\"Premier cycle où le modèle B passe strictement sous le seuil, avec une boucle while.\"\"\"\n    raise NotImplementedError\n\n\ndef distance_totale(n):\n    \"\"\"2 + 4 + ... + 2n, calculée avec une boucle (pas avec la formule n(n + 1)).\"\"\"\n    raise NotImplementedError\n\n\nif __name__ == \"__main__\":\n    # Graphique des deux suites sur le même repère :\n    # import matplotlib.pyplot as plt\n    # plt.plot(termes(modele_a, 100), label=\"A\") ; plt.plot(termes(modele_b, 100), label=\"B\")\n    # plt.legend() ; plt.show()\n    pass\n"
-  },
-  {
-   "n": 2,
-   "titre": "Second degré, freinage et trajectoire",
-   "robot": "Distance de freinage, lancer d'une balle",
-   "chapitres": "Formes développée, canonique et factorisée, discriminant, racines, signe, sommet",
-   "duree": "5 jours (phase 1)",
-   "exercices": [
-    {
-     "id": "m2-e1",
-     "titre": "Vitesse maximale avant l'obstacle",
-     "enonce": "La distance d'arrêt vaut d(v) = 0,1v + 0,5v². Un obstacle est à 2 m. Résoudre 0,5v² + 0,1v − 2 ≤ 0 : donner Δ puis la vitesse maximale (v > 0).",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "Δ",
-       "valeur": 4.01,
-       "tol": 1e-06,
-       "affiche": "4,01"
-      },
-      {
-       "type": "nombre",
-       "label": "v max",
-       "valeur": 1.9024984394500786,
-       "unite": "m/s",
-       "tol": 0.006,
-       "affiche": "1,902…"
-      }
-     ],
-     "correction": [
-      "Δ = b² − 4ac = 0,1² − 4 × 0,5 × (−2) = 4,01.",
-      "Racines : (−0,1 ± √4,01) / 1. La racine positive vaut 1,902…",
-      "Le trinôme est négatif entre ses racines (a > 0) : v ≤ 1,902… m/s."
-     ],
-     "indice": "Attention au signe de c : c = −2.",
-     "seance": 1
-    },
-    {
-     "id": "m2-e2",
-     "titre": "Forme canonique de la trajectoire",
-     "enonce": "La balle a pour hauteur h(t) = −5t² + 6t + 1. Écrire h(t) = −5(t − α)² + β.",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "α",
-       "valeur": 0.6,
-       "tol": 1e-06,
-       "affiche": "0,6"
-      },
-      {
-       "type": "nombre",
-       "label": "β",
-       "valeur": 2.8,
-       "tol": 1e-06,
-       "affiche": "2,8"
-      }
-     ],
-     "correction": [
-      "α = −b / (2a) = −6 / (−10) = 0,6.",
-      "β = h(0,6) = −5 × 0,36 + 3,6 + 1 = 2,8.",
-      "Hauteur maximale 2,8 m, atteinte à t = 0,6 s."
-     ],
-     "indice": "α = −b/(2a), puis β = h(α).",
-     "seance": 1
-    },
-    {
-     "id": "m2-e3",
-     "titre": "Retour au sol",
-     "enonce": "Quand la balle h(t) = −5t² + 6t + 1 touche-t-elle le sol ? Donner Δ et t (t > 0).",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "Δ",
-       "valeur": 56,
-       "tol": 1e-09,
-       "affiche": "56"
-      },
-      {
-       "type": "nombre",
-       "label": "t",
-       "valeur": 1.348331477354788,
-       "unite": "s",
-       "tol": 0.006,
-       "affiche": "1,348…"
-      }
-     ],
-     "correction": [
-      "Δ = 6² − 4 × (−5) × 1 = 56.",
-      "t = (−6 − √56) / (−10) = (6 + √56) / 10 = 1,348… s.",
-      "L'autre racine, −0,148…, est négative : on l'écarte."
-     ],
-     "indice": "Résous h(t) = 0 et garde la solution positive.",
-     "seance": 1
-    },
-    {
-     "id": "m2-e4",
-     "titre": "Factoriser et résoudre",
-     "enonce": "Factoriser x² − 5x + 6, puis résoudre x² − 5x + 6 \u003c 0. La solution est un intervalle : donner ses bornes.",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "plus petite racine",
-       "valeur": 2,
-       "tol": 1e-09,
-       "affiche": "2"
-      },
-      {
-       "type": "nombre",
-       "label": "plus grande racine",
-       "valeur": 3,
-       "tol": 1e-09,
-       "affiche": "3"
-      },
-      {
-       "type": "choix",
-       "label": "solution",
-       "options": [
-        "]2 ; 3[",
-        "[2 ; 3]",
-        "]−∞ ; 2[ ∪ ]3 ; +∞["
-       ],
-       "bon": 0
-      }
-     ],
-     "correction": [
-      "Δ = 25 − 24 = 1, racines (5 ± 1)/2 : 2 et 3.",
-      "x² − 5x + 6 = (x − 2)(x − 3).",
-      "a = 1 > 0 : le trinôme est négatif entre les racines, bornes exclues (inégalité stricte)."
-     ],
-     "indice": "Signe de a à l'extérieur des racines, signe contraire entre elles.",
-     "seance": 1
-    },
-    {
-     "id": "m2-e5",
-     "titre": "Équation à deux solutions",
-     "enonce": "Résoudre 2x² − 3x − 2 = 0.",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "plus petite solution",
-       "valeur": -0.5,
-       "tol": 1e-06,
-       "affiche": "−0,5"
-      },
-      {
-       "type": "nombre",
-       "label": "plus grande solution",
-       "valeur": 2,
-       "tol": 1e-09,
-       "affiche": "2"
-      }
-     ],
-     "correction": [
-      "Δ = 9 + 16 = 25.",
-      "x = (3 − 5)/4 = −0,5 ou x = (3 + 5)/4 = 2."
-     ],
-     "indice": "",
-     "seance": 2
-    },
-    {
-     "id": "m2-e6",
-     "titre": "Discriminant négatif",
-     "enonce": "Combien de solutions réelles a l'équation x² + 2x + 5 = 0 ?",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "Δ",
-       "valeur": -16,
-       "tol": 1e-09,
-       "affiche": "−16"
-      },
-      {
-       "type": "nombre",
-       "label": "nombre de solutions",
-       "valeur": 0,
-       "tol": 1e-09,
-       "affiche": "0"
-      }
-     ],
-     "correction": [
-      "Δ = 4 − 20 = −16 \u003c 0 : aucune solution réelle.",
-      "Le trinôme garde le signe de a = 1 : il est toujours positif."
-     ],
-     "indice": "",
-     "seance": 2
-    },
-    {
-     "id": "m2-e7",
-     "titre": "Forme canonique",
-     "enonce": "Écrire x² − 6x + 11 sous la forme (x − α)² + β.",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "α",
-       "valeur": 3,
-       "tol": 1e-09,
-       "affiche": "3"
-      },
-      {
-       "type": "nombre",
-       "label": "β",
-       "valeur": 2,
-       "tol": 1e-09,
-       "affiche": "2"
-      }
-     ],
-     "correction": [
-      "x² − 6x = (x − 3)² − 9.",
-      "x² − 6x + 11 = (x − 3)² − 9 + 11 = (x − 3)² + 2."
-     ],
-     "indice": "",
-     "seance": 2
-    },
-    {
-     "id": "m2-e8",
-     "titre": "Factoriser sans Δ",
-     "enonce": "Factoriser 3x² − 12 et donner ses racines.",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "plus petite racine",
-       "valeur": -2,
-       "tol": 1e-09,
-       "affiche": "−2"
-      },
-      {
-       "type": "nombre",
-       "label": "plus grande racine",
-       "valeur": 2,
-       "tol": 1e-09,
-       "affiche": "2"
-      }
-     ],
-     "correction": [
-      "3x² − 12 = 3(x² − 4) = 3(x − 2)(x + 2).",
-      "Racines : −2 et 2."
-     ],
-     "indice": "Mets 3 en facteur, puis reconnais a² − b².",
-     "seance": 2
-    },
-    {
-     "id": "m2-e9",
-     "titre": "Signe d'un trinôme",
-     "enonce": "Sur quel ensemble a-t-on −x² + 4x − 3 ≥ 0 ?",
-     "champs": [
-      {
-       "type": "choix",
-       "label": "ensemble",
-       "options": [
-        "[1 ; 3]",
-        "]1 ; 3[",
-        "]−∞ ; 1] ∪ [3 ; +∞[",
-        "ℝ"
-       ],
-       "bon": 0
-      }
-     ],
-     "correction": [
-      "Δ = 16 − 12 = 4, racines (−4 ± 2)/(−2) : 1 et 3.",
-      "a = −1 \u003c 0 : le trinôme est positif entre les racines.",
-      "Inégalité large : bornes comprises, [1 ; 3]."
-     ],
-     "indice": "",
-     "seance": 2
-    },
-    {
-     "id": "m2-e10",
-     "titre": "Distance d'arrêt",
-     "enonce": "Avec d(v) = 0,1v + 0,5v², quelle distance faut-il au robot pour s'arrêter à 3 m/s ?",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "d(3)",
-       "valeur": 4.8,
-       "tol": 1e-06,
-       "unite": "m",
-       "affiche": "4,8"
-      }
-     ],
-     "correction": [
-      "d(3) = 0,3 + 0,5 × 9 = 0,3 + 4,5 = 4,8 m.",
-      "À 3 m/s, il faut plus du double de la distance d'arrêt à 2 m/s (2,2 m)."
-     ],
-     "indice": "",
-     "seance": 2
-    }
-   ],
-   "fiche": [
-    "Δ = b² − 4ac.",
-    "Δ > 0 : x = (−b ± √Δ)/(2a) ; Δ = 0 : x = −b/(2a) ; Δ \u003c 0 : pas de racine réelle.",
-    "Forme canonique a(x − α)² + β avec α = −b/(2a) et β = f(α). Sommet S(α ; β).",
-    "Forme factorisée a(x − x₁)(x − x₂).",
-    "Signe : celui de a à l'extérieur des racines, le contraire entre elles.",
-    "Inégalité stricte : bornes exclues ; large : bornes comprises."
-   ],
-   "code": [
-    "racines(a, b, c) avec les trois cas Δ \u003c 0, Δ = 0, Δ > 0",
-    "Balayage pour la vitesse maximale, comparé au calcul",
-    "Courbe de h(t) avec son sommet marqué"
-   ],
-   "reussite": "Passer d'une forme à l'autre, résoudre équation et inéquation du second degré sans aide.",
-   "fichier": "module2.py",
-   "squelette": "\"\"\"Module 2 : freinage et trajectoire.\n\nVérifie avec :  python -m robot_maths verifier 2\n\"\"\"\nimport math\n\n\ndef racines(a, b, c):\n    \"\"\"Liste des racines de ax² + bx + c (a non nul), triées dans l'ordre croissant.\n\n    Trois cas : Δ \u003c 0 -> [], Δ = 0 -> [x0], Δ > 0 -> [x1, x2].\n    \"\"\"\n    raise NotImplementedError\n\n\ndef distance_arret(v):\n    \"\"\"d(v) = 0,1v + 0,5v².\"\"\"\n    return 0.1 * v + 0.5 * v ** 2\n\n\ndef vitesse_max_balayage(obstacle, pas):\n    \"\"\"Plus grande vitesse v = 0, pas, 2*pas, ... telle que distance_arret(v) \u003c= obstacle.\n\n    À comparer avec la vitesse trouvée à la main.\n    \"\"\"\n    raise NotImplementedError\n\n\ndef hauteur(t):\n    \"\"\"Hauteur de la balle : h(t) = −5t² + 6t + 1.\"\"\"\n    raise NotImplementedError\n\n\ndef sommet(a, b, c):\n    \"\"\"Coordonnées (α, β) du sommet de la parabole y = ax² + bx + c.\"\"\"\n    raise NotImplementedError\n\n\nif __name__ == \"__main__\":\n    # Courbe de h(t) pour t entre 0 et le retour au sol, avec le sommet marqué :\n    # plt.plot(ts, hs) ; plt.plot(alpha, beta, \"o\") ; plt.show()\n    pass\n"
-  },
-  {
-   "n": 3,
-   "titre": "Dérivation, vitesse et optimisation",
-   "robot": "Vitesse et consommation minimale",
-   "chapitres": "Taux de variation, nombre dérivé, tangente, dérivées usuelles, variations, extremums",
-   "duree": "1 semaine",
-   "exercices": [
-    {
-     "id": "m3-e1",
-     "titre": "Vitesse et variations",
-     "enonce": "La position du robot vaut x(t) = t³ − 6t² + 9t sur [0 ; 4]. Calculer x'(t), ses racines, puis x(1) et x(3).",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "plus petite racine de x'",
-       "valeur": 1,
-       "tol": 1e-09,
-       "affiche": "1"
-      },
-      {
-       "type": "nombre",
-       "label": "plus grande racine de x'",
-       "valeur": 3,
-       "tol": 1e-09,
-       "affiche": "3"
-      },
-      {
-       "type": "nombre",
-       "label": "x(1)",
-       "valeur": 4,
-       "tol": 1e-09,
-       "affiche": "4"
-      },
-      {
-       "type": "nombre",
-       "label": "x(3)",
-       "valeur": 0,
-       "tol": 1e-09,
-       "affiche": "0"
-      },
-      {
-       "type": "choix",
-       "label": "sur [1 ; 3], x est",
-       "options": [
-        "croissante",
-        "décroissante"
-       ],
-       "bon": 1
-      }
-     ],
-     "correction": [
-      "x'(t) = 3t² − 12t + 9 = 3(t² − 4t + 3) = 3(t − 1)(t − 3).",
-      "x' > 0 sur [0 ; 1[ et ]3 ; 4], x' \u003c 0 sur ]1 ; 3[.",
-      "x(0) = 0, x(1) = 4, x(3) = 0, x(4) = 4.",
-      "Le robot avance jusqu'à 4 m, recule jusqu'à 0, puis repart."
-     ],
-     "indice": "Factorise x'(t) par 3, puis cherche les racines du trinôme.",
-     "seance": 1
-    },
-    {
-     "id": "m3-e2",
-     "titre": "Tangente en t = 2",
-     "enonce": "Pour x(t) = t³ − 6t² + 9t, donner l'équation de la tangente en t = 2 sous la forme y = mt + p.",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "m",
-       "valeur": -3,
-       "tol": 1e-09,
-       "affiche": "−3"
-      },
-      {
-       "type": "nombre",
-       "label": "p",
-       "valeur": 8,
-       "tol": 1e-09,
-       "affiche": "8"
-      }
-     ],
-     "correction": [
-      "x(2) = 8 − 24 + 18 = 2 et x'(2) = 12 − 24 + 9 = −3.",
-      "y = x'(2)(t − 2) + x(2) = −3(t − 2) + 2 = −3t + 8."
-     ],
-     "indice": "y = f'(a)(x − a) + f(a).",
-     "seance": 1
-    },
-    {
-     "id": "m3-e3",
-     "titre": "Consommation minimale",
-     "enonce": "Pour parcourir 10 m à la vitesse v, le robot consomme E(v) = 20/v + 5v (en J). Pour quelle vitesse la consommation est-elle minimale ? Que vaut-elle ?",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "v",
-       "valeur": 2,
-       "unite": "m/s",
-       "tol": 1e-09,
-       "affiche": "2"
-      },
-      {
-       "type": "nombre",
-       "label": "E minimale",
-       "valeur": 20,
-       "unite": "J",
-       "tol": 1e-09,
-       "affiche": "20"
-      }
-     ],
-     "correction": [
-      "E'(v) = −20/v² + 5.",
-      "E'(v) = 0 ⇔ v² = 4 ⇔ v = 2 (v > 0).",
-      "E' \u003c 0 avant 2, E' > 0 après : minimum en v = 2.",
-      "E(2) = 10 + 10 = 20 J."
-     ],
-     "indice": "La dérivée de 1/v est −1/v².",
-     "seance": 1
-    },
-    {
-     "id": "m3-e4",
-     "titre": "Nombre dérivé d'un polynôme",
-     "enonce": "f(x) = 4x³ − 2x² + x − 7. Calculer f'(1).",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "f'(1)",
-       "valeur": 9,
-       "tol": 1e-09,
-       "affiche": "9"
-      }
-     ],
-     "correction": [
-      "f'(x) = 12x² − 4x + 1.",
-      "f'(1) = 12 − 4 + 1 = 9."
-     ],
-     "indice": "",
-     "seance": 2
-    },
-    {
-     "id": "m3-e5",
-     "titre": "Taux de variation",
-     "enonce": "Calculer le taux de variation de f(x) = x² entre 1 et 3.",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "taux",
-       "valeur": 4,
-       "tol": 1e-09,
-       "affiche": "4"
-      }
-     ],
-     "correction": [
-      "(f(3) − f(1)) / (3 − 1) = (9 − 1) / 2 = 4.",
-      "C'est la pente de la corde, pas encore le nombre dérivé."
-     ],
-     "indice": "",
-     "seance": 2
-    },
-    {
-     "id": "m3-e6",
-     "titre": "Dérivée d'un produit",
-     "enonce": "f(x) = (2x + 1)(x − 3). Calculer f'(0).",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "f'(0)",
-       "valeur": -5,
-       "tol": 1e-09,
-       "affiche": "−5"
-      }
-     ],
-     "correction": [
-      "(uv)' = u'v + uv' : f'(x) = 2(x − 3) + (2x + 1) × 1 = 4x − 5.",
-      "f'(0) = −5.",
-      "Contrôle : f(x) = 2x² − 5x − 3, f'(x) = 4x − 5."
-     ],
-     "indice": "",
-     "seance": 2
-    },
-    {
-     "id": "m3-e7",
-     "titre": "Dérivée d'un quotient",
-     "enonce": "g(x) = (x + 1)/(x − 2) pour x ≠ 2. Calculer g'(3).",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "g'(3)",
-       "valeur": -3,
-       "tol": 1e-09,
-       "affiche": "−3"
-      }
-     ],
-     "correction": [
-      "(u/v)' = (u'v − uv')/v².",
-      "g'(x) = ((x − 2) − (x + 1)) / (x − 2)² = −3/(x − 2)².",
-      "g'(3) = −3/1 = −3."
-     ],
-     "indice": "",
-     "seance": 2
-    },
-    {
-     "id": "m3-e8",
-     "titre": "Optimiser un rectangle",
-     "enonce": "Un enclos rectangulaire pour le robot a un périmètre de 20 m. Une largeur vaut x. Pour quel x l'aire est-elle maximale ? Que vaut-elle ?",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "x",
-       "valeur": 5,
-       "unite": "m",
-       "tol": 1e-09,
-       "affiche": "5"
-      },
-      {
-       "type": "nombre",
-       "label": "aire",
-       "valeur": 25,
-       "unite": "m²",
-       "tol": 1e-09,
-       "affiche": "25"
-      }
-     ],
-     "correction": [
-      "L'autre côté vaut 10 − x, l'aire A(x) = x(10 − x) = 10x − x².",
-      "A'(x) = 10 − 2x, nul en x = 5, positif avant, négatif après.",
-      "A(5) = 25 m² : le carré est le meilleur rectangle."
-     ],
-     "indice": "",
-     "seance": 2
-    },
-    {
-     "id": "m3-e9",
-     "titre": "Racine carrée",
-     "enonce": "f(x) = √x. Calculer f'(4).",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "f'(4)",
-       "valeur": 0.25,
-       "tol": 1e-06,
-       "affiche": "0,25"
-      }
-     ],
-     "correction": [
-      "(√x)' = 1/(2√x).",
-      "f'(4) = 1/(2 × 2) = 0,25."
-     ],
-     "indice": "",
-     "seance": 2
-    },
-    {
-     "id": "m3-e10",
-     "titre": "Extremums locaux",
-     "enonce": "f(x) = x³ − 3x. Donner son maximum local et son minimum local.",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "x du maximum",
-       "valeur": -1,
-       "tol": 1e-09,
-       "affiche": "−1"
-      },
-      {
-       "type": "nombre",
-       "label": "valeur du maximum",
-       "valeur": 2,
-       "tol": 1e-09,
-       "affiche": "2"
-      },
-      {
-       "type": "nombre",
-       "label": "x du minimum",
-       "valeur": 1,
-       "tol": 1e-09,
-       "affiche": "1"
-      },
-      {
-       "type": "nombre",
-       "label": "valeur du minimum",
-       "valeur": -2,
-       "tol": 1e-09,
-       "affiche": "−2"
-      }
-     ],
-     "correction": [
-      "f'(x) = 3x² − 3 = 3(x − 1)(x + 1).",
-      "f' > 0, puis \u003c 0 entre −1 et 1, puis > 0.",
-      "f(−1) = −1 + 3 = 2 (maximum local), f(1) = 1 − 3 = −2 (minimum local)."
-     ],
-     "indice": "",
-     "seance": 2
-    }
-   ],
-   "fiche": [
-    "Taux de variation entre a et a + h : (f(a + h) − f(a))/h ; nombre dérivé : sa limite quand h → 0.",
-    "Tangente en a : y = f'(a)(x − a) + f(a).",
-    "(xⁿ)' = n xⁿ⁻¹ ; (1/x)' = −1/x² ; (√x)' = 1/(2√x).",
-    "(u + v)' = u' + v' ; (ku)' = ku' ; (uv)' = u'v + uv' ; (u/v)' = (u'v − uv')/v².",
-    "f' > 0 sur un intervalle : f croissante ; f' \u003c 0 : décroissante.",
-    "Extremum local en a si f' s'annule en changeant de signe."
-   ],
-   "code": [
-    "Taux d'accroissement avec h = 0,001, comparé à la dérivée exacte",
-    "Balayage de v entre 0,5 et 5 pour le minimum de E",
-    "Courbe de x avec sa tangente en t = 2"
-   ],
-   "reussite": "Dériver, dresser un tableau de variations, conduire une optimisation de bout en bout.",
-   "fichier": "module3.py",
-   "squelette": "\"\"\"Module 3 : vitesse et optimisation.\n\nVérifie avec :  python -m robot_maths verifier 3\n\"\"\"\n\n\ndef position(t):\n    \"\"\"x(t) = t³ − 6t² + 9t.\"\"\"\n    raise NotImplementedError\n\n\ndef vitesse(t):\n    \"\"\"x'(t), la dérivée calculée à la main.\"\"\"\n    raise NotImplementedError\n\n\ndef taux(f, a, h):\n    \"\"\"Taux d'accroissement (f(a + h) − f(a)) / h.\"\"\"\n    raise NotImplementedError\n\n\ndef energie(v):\n    \"\"\"E(v) = 20/v + 5v.\"\"\"\n    raise NotImplementedError\n\n\ndef minimum_balayage(f, debut, fin, pas):\n    \"\"\"Parcourt x = debut, debut + pas, ... jusqu'à fin et renvoie (x, f(x)) pour le plus petit f(x).\"\"\"\n    raise NotImplementedError\n\n\nif __name__ == \"__main__\":\n    # 1. Comparer taux(position, 2, 0.001) et vitesse(2).\n    # 2. Tracer x(t) sur [0 ; 4] et sa tangente en t = 2 : y = vitesse(2) * (t - 2) + position(2).\n    pass\n"
-  },
-  {
-   "n": 4,
-   "titre": "Exponentielle, charge d'un condensateur",
-   "robot": "Charge d'un condensateur",
-   "chapitres": "exp définie par f' = f et f(0) = 1, propriétés, nombre e, variations",
-   "duree": "1 semaine",
-   "exercices": [
-    {
-     "id": "m4-e1",
-     "titre": "Charge du condensateur",
-     "enonce": "Avec τ = 1 s, la tension vaut u(t) = 5(1 − e^{−t}). Calculer u(1) et u(3).",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "u(1)",
-       "valeur": 3.1606027941427883,
-       "unite": "V",
-       "tol": 0.006,
-       "affiche": "3,160…"
-      },
-      {
-       "type": "nombre",
-       "label": "u(3)",
-       "valeur": 4.75106465816068,
-       "unite": "V",
-       "tol": 0.006,
-       "affiche": "4,751…"
-      }
-     ],
-     "correction": [
-      "u(1) = 5(1 − e^{−1}) = 3,160… V, soit 63,2… % de 5 V.",
-      "u(3) = 5(1 − e^{−3}) = 4,751… V : le condensateur est presque chargé."
-     ],
-     "indice": "Calculatrice : touche e^x avec −1, puis −3.",
-     "seance": 1
-    },
-    {
-     "id": "m4-e2",
-     "titre": "Variations de la charge",
-     "enonce": "Étudier u(t) = 5(1 − e^{−t}) : calculer u'(0), donner son sens de variation et la valeur dont elle se rapproche.",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "u'(0)",
-       "valeur": 5,
-       "tol": 1e-09,
-       "affiche": "5"
-      },
-      {
-       "type": "choix",
-       "label": "u est",
-       "options": [
-        "croissante",
-        "décroissante",
-        "ni l'une ni l'autre"
-       ],
-       "bon": 0
-      },
-      {
-       "type": "nombre",
-       "label": "valeur limite",
-       "valeur": 5,
-       "unite": "V",
-       "tol": 1e-09,
-       "affiche": "5"
-      }
-     ],
-     "correction": [
-      "u'(t) = 5e^{−t} (la dérivée de e^{−t} est −e^{−t}).",
-      "u'(t) > 0 : u est croissante. u'(0) = 5.",
-      "e^{−t} tend vers 0, donc u(t) se rapproche de 5 V sans l'atteindre."
-     ],
-     "indice": "(e^{kt})' = k e^{kt}.",
-     "seance": 1
-    },
-    {
-     "id": "m4-e3",
-     "titre": "Calcul avec exp",
-     "enonce": "Simplifier A = (e^{2x} × e^{−x}) / eˣ, puis résoudre e^{2x} = e^{x+3}.",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "A",
-       "valeur": 1,
-       "tol": 1e-09,
-       "affiche": "1"
-      },
-      {
-       "type": "nombre",
-       "label": "x",
-       "valeur": 3,
-       "tol": 1e-09,
-       "affiche": "3"
-      }
-     ],
-     "correction": [
-      "e^{2x} × e^{−x} = e^{2x − x} = eˣ, donc A = eˣ / eˣ = 1.",
-      "eᵃ = eᵇ ⇔ a = b : 2x = x + 3, donc x = 3."
-     ],
-     "indice": "",
-     "seance": 1
-    },
-    {
-     "id": "m4-e4",
-     "titre": "Exposants",
-     "enonce": "Écrire e⁵ × e^{−2} / e sous la forme eᵏ. Donner k.",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "k",
-       "valeur": 2,
-       "tol": 1e-09,
-       "affiche": "2"
-      }
-     ],
-     "correction": [
-      "e⁵ × e^{−2} = e³.",
-      "e³ / e¹ = e²."
-     ],
-     "indice": "",
-     "seance": 2
-    },
-    {
-     "id": "m4-e5",
-     "titre": "Dérivée de e^{kx}",
-     "enonce": "f(x) = 3e^{2x}. Calculer f'(0).",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "f'(0)",
+       "label": "ℓ",
        "valeur": 6,
        "tol": 1e-09,
        "affiche": "6"
       }
      ],
      "correction": [
-      "f'(x) = 3 × 2e^{2x} = 6e^{2x}.",
-      "f'(0) = 6 × 1 = 6."
+      "Si aₙ tend vers ℓ, a_{n+1} aussi, et la fonction x ↦ 0,5x + 3 est continue : ℓ = 0,5ℓ + 3.",
+      "0,5ℓ = 3, donc ℓ = 6."
      ],
      "indice": "",
      "seance": 2
     },
     {
-     "id": "m4-e6",
-     "titre": "Minimum de x eˣ",
-     "enonce": "f(x) = x eˣ. Calculer f'(0) puis la valeur minimale de f.",
+     "id": "t1-e8",
+     "titre": "Somme géométrique",
+     "enonce": "Calculer S = 1 + 0,8 + 0,8² + … + 0,8⁹.",
      "champs": [
       {
        "type": "nombre",
-       "label": "f'(0)",
-       "valeur": 1,
-       "tol": 1e-09,
-       "affiche": "1"
-      },
-      {
-       "type": "nombre",
-       "label": "x du minimum",
-       "valeur": -1,
-       "tol": 1e-09,
-       "affiche": "−1"
-      },
-      {
-       "type": "nombre",
-       "label": "minimum",
-       "valeur": -0.36787944117144233,
-       "tol": 0.002,
-       "affiche": "−0,367…"
-      }
-     ],
-     "correction": [
-      "f'(x) = eˣ + x eˣ = (1 + x)eˣ. f'(0) = 1.",
-      "eˣ > 0, donc f' a le signe de 1 + x : négative avant −1, positive après.",
-      "Minimum f(−1) = −e^{−1} = −0,367…"
-     ],
-     "indice": "",
-     "seance": 2
-    },
-    {
-     "id": "m4-e7",
-     "titre": "Équation avec exp et trinôme",
-     "enonce": "Résoudre e^{x²} = e^{4x − 3}.",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "plus petite solution",
-       "valeur": 1,
-       "tol": 1e-09,
-       "affiche": "1"
-      },
-      {
-       "type": "nombre",
-       "label": "plus grande solution",
-       "valeur": 3,
-       "tol": 1e-09,
-       "affiche": "3"
-      }
-     ],
-     "correction": [
-      "x² = 4x − 3 ⇔ x² − 4x + 3 = 0.",
-      "Δ = 4, solutions 1 et 3."
-     ],
-     "indice": "",
-     "seance": 2
-    },
-    {
-     "id": "m4-e8",
-     "titre": "Inéquation",
-     "enonce": "Résoudre e^{2x − 1} > 1.",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "borne",
-       "valeur": 0.5,
-       "tol": 1e-06,
-       "affiche": "0,5"
-      },
-      {
-       "type": "choix",
-       "label": "solution",
-       "options": [
-        "x > 0,5",
-        "x \u003c 0,5",
-        "x > 1"
-       ],
-       "bon": 0
-      }
-     ],
-     "correction": [
-      "1 = e⁰ et exp est strictement croissante : 2x − 1 > 0.",
-      "x > 0,5."
-     ],
-     "indice": "",
-     "seance": 2
-    },
-    {
-     "id": "m4-e9",
-     "titre": "Décroissance exponentielle",
-     "enonce": "Le signal d'une balise décroît : f(t) = 100e^{−0,2t}. Calculer f(5).",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "f(5)",
-       "valeur": 36.787944117144235,
-       "tol": 0.01,
-       "affiche": "36,787…"
-      }
-     ],
-     "correction": [
-      "f(5) = 100e^{−1} = 36,787…",
-      "Le signal a perdu environ 63 % de sa valeur."
-     ],
-     "indice": "",
-     "seance": 2
-    },
-    {
-     "id": "m4-e10",
-     "titre": "Constante de temps",
-     "enonce": "Avec R = 22 kΩ et C = 47 µF, calculer τ = R × C en secondes.",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "τ",
-       "valeur": 1.034,
-       "tol": 0.002,
-       "unite": "s",
-       "affiche": "1,034"
-      }
-     ],
-     "correction": [
-      "22 kΩ = 22 000 Ω et 47 µF = 0,000 047 F.",
-      "τ = 22 000 × 0,000 047 = 1,034 s."
-     ],
-     "indice": "k = 10³, µ = 10^{−6}.",
-     "seance": 2
-    }
-   ],
-   "fiche": [
-    "exp' = exp, exp(0) = 1, eˣ > 0 pour tout x. e = e¹ = 2,718…",
-    "e^{a+b} = eᵃ eᵇ ; e^{−a} = 1/eᵃ ; e^{a−b} = eᵃ/eᵇ ; (eᵃ)ⁿ = e^{na}.",
-    "eᵃ = eᵇ ⇔ a = b ; eᵃ \u003c eᵇ ⇔ a \u003c b.",
-    "(e^{kx})' = k e^{kx} ; (e^{ax+b})' = a e^{ax+b}.",
-    "e^{−kt} (k > 0) décroît vers 0 ; a(1 − e^{−kt}) croît vers a.",
-    "Circuit RC : τ = R × C ; u(τ) = 63 % de la tension finale."
-   ],
-   "code": [
-    "Tracé de u(t) pour t de 0 à 5 s avec math.exp",
-    "Balayage au pas de 0,01 : premier instant où u dépasse 4,5 V",
-    "Tinkercad : circuit RC, relever u à t = 1 s"
-   ],
-   "reussite": "Appliquer les propriétés de exp, étudier une fonction a(1 − e^{−kt}).",
-   "fichier": "module4.py",
-   "squelette": "\"\"\"Module 4 : charge d'un condensateur.\n\nVérifie avec :  python -m robot_maths verifier 4\n\"\"\"\nimport math\n\n\ndef tension(t):\n    \"\"\"u(t) = 5(1 − e^(−t)), avec math.exp.\"\"\"\n    raise NotImplementedError\n\n\ndef premier_instant(seuil, pas):\n    \"\"\"Premier t = 0, pas, 2*pas, ... tel que tension(t) > seuil.\n\n    Conseil : calcule t = k * pas plutôt que d'ajouter pas à chaque tour (erreurs d'arrondi).\n    \"\"\"\n    raise NotImplementedError\n\n\nif __name__ == \"__main__\":\n    # Tracer u(t) pour t de 0 à 5 s, avec la droite horizontale u = 5.\n    pass\n"
-  },
-  {
-   "n": 5,
-   "titre": "Trigonométrie, cap et signal",
-   "robot": "Cap du robot, signal sinusoïdal",
-   "chapitres": "Cercle trigonométrique, radian, cosinus et sinus, valeurs remarquables, périodicité",
-   "duree": "1 semaine",
-   "exercices": [
-    {
-     "id": "m5-e1",
-     "titre": "Degrés en radians",
-     "enonce": "Convertir 45° et 150° en radians. (Tu peux taper pi/4 ou 0,785.)",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "45°",
-       "valeur": 0.7853981633974483,
-       "tol": 0.005,
-       "unite": "rad",
-       "affiche": "0,785…"
-      },
-      {
-       "type": "nombre",
-       "label": "150°",
-       "valeur": 2.6179938779914944,
-       "tol": 0.005,
-       "unite": "rad",
-       "affiche": "2,617…"
-      }
-     ],
-     "correction": [
-      "180° = π rad, donc x° = x × π / 180 rad.",
-      "45° = π/4 rad ; 150° = 150π/180 = 5π/6 rad."
-     ],
-     "indice": "",
-     "seance": 1
-    },
-    {
-     "id": "m5-e2",
-     "titre": "Avancer au cap π/4",
-     "enonce": "Au cap π/4, le robot avance de 2 m. De combien changent x et y ?",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "Δx",
-       "valeur": 1.4142135623730951,
-       "unite": "m",
+       "label": "S",
+       "valeur": 4.4631290880000005,
        "tol": 0.006,
-       "affiche": "1,414…"
-      },
-      {
-       "type": "nombre",
-       "label": "Δy",
-       "valeur": 1.414213562373095,
-       "unite": "m",
-       "tol": 0.006,
-       "affiche": "1,414…"
+       "affiche": "4,463…"
       }
      ],
      "correction": [
-      "Δx = d cos θ, Δy = d sin θ.",
-      "cos(π/4) = sin(π/4) = √2/2, donc Δx = Δy = √2 = 1,414… m."
+      "1 + q + … + qⁿ = (1 − q^{n+1})/(1 − q) avec q = 0,8 et n = 9.",
+      "S = (1 − 0,8^{10})/0,2 = 4,463…"
      ],
-     "indice": "",
-     "seance": 1
-    },
-    {
-     "id": "m5-e3",
-     "titre": "Équations trigonométriques",
-     "enonce": "Résoudre sin x = 1/2 puis cos x = −√2/2 sur [0 ; 2π]. Donner les solutions dans l'ordre croissant.",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "sin : 1ʳᵉ solution",
-       "valeur": 0.5235987755982988,
-       "tol": 0.005,
-       "affiche": "0,523…"
-      },
-      {
-       "type": "nombre",
-       "label": "sin : 2ᵉ solution",
-       "valeur": 2.6179938779914944,
-       "tol": 0.005,
-       "affiche": "2,617…"
-      },
-      {
-       "type": "nombre",
-       "label": "cos : 1ʳᵉ solution",
-       "valeur": 2.356194490192345,
-       "tol": 0.005,
-       "affiche": "2,356…"
-      },
-      {
-       "type": "nombre",
-       "label": "cos : 2ᵉ solution",
-       "valeur": 3.9269908169872414,
-       "tol": 0.005,
-       "affiche": "3,926…"
-      }
-     ],
-     "correction": [
-      "sin x = 1/2 : x = π/6 ou x = π − π/6 = 5π/6.",
-      "cos x = −√2/2 : x = 3π/4 ou x = 2π − 3π/4 = 5π/4."
-     ],
-     "indice": "Place les points sur le cercle : deux angles ont le même sinus (symétrie par l'axe vertical).",
-     "seance": 1
-    },
-    {
-     "id": "m5-e4",
-     "titre": "Périodicité",
-     "enonce": "Calculer sin(13π/6).",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "sin(13π/6)",
-       "valeur": 0.5,
-       "tol": 1e-06,
-       "affiche": "0,5"
-      }
-     ],
-     "correction": [
-      "13π/6 = 12π/6 + π/6 = 2π + π/6.",
-      "sin est 2π-périodique : sin(13π/6) = sin(π/6) = 1/2."
-     ],
-     "indice": "",
-     "seance": 1
-    },
-    {
-     "id": "m5-e5",
-     "titre": "Signal sinusoïdal",
-     "enonce": "s(t) = 2,5 + 2,5 sin(2π × 50 × t). Donner la période, la valeur minimale et la valeur maximale.",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "T",
-       "valeur": 0.02,
-       "tol": 1e-06,
-       "unite": "s",
-       "affiche": "0,02"
-      },
-      {
-       "type": "nombre",
-       "label": "minimum",
-       "valeur": 0,
-       "unite": "V",
-       "tol": 1e-09,
-       "affiche": "0"
-      },
-      {
-       "type": "nombre",
-       "label": "maximum",
-       "valeur": 5,
-       "unite": "V",
-       "tol": 1e-09,
-       "affiche": "5"
-      }
-     ],
-     "correction": [
-      "Fréquence 50 Hz, donc T = 1/50 = 0,02 s.",
-      "sin varie entre −1 et 1 : s varie entre 2,5 − 2,5 = 0 et 2,5 + 2,5 = 5 V."
-     ],
-     "indice": "",
-     "seance": 1
-    },
-    {
-     "id": "m5-e6",
-     "titre": "Valeurs remarquables",
-     "enonce": "Calculer cos(2π/3) et sin(−π/4).",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "cos(2π/3)",
-       "valeur": -0.5,
-       "tol": 1e-06,
-       "affiche": "−0,5"
-      },
-      {
-       "type": "nombre",
-       "label": "sin(−π/4)",
-       "valeur": -0.7071067811865476,
-       "tol": 0.002,
-       "affiche": "−0,707…"
-      }
-     ],
-     "correction": [
-      "2π/3 = π − π/3 : cos(2π/3) = −cos(π/3) = −1/2.",
-      "sin est impaire : sin(−π/4) = −sin(π/4) = −√2/2 = −0,707…"
-     ],
-     "indice": "",
+     "indice": "Compte les termes : de 0,8⁰ à 0,8⁹, il y en a 10.",
      "seance": 2
     },
     {
-     "id": "m5-e7",
-     "titre": "Radians en degrés",
-     "enonce": "Convertir 3π/2 rad en degrés.",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "angle",
-       "valeur": 270,
-       "unite": "°",
-       "tol": 1e-09,
-       "affiche": "270"
-      }
-     ],
-     "correction": [
-      "π rad = 180°, donc 3π/2 rad = 3 × 180 / 2 = 270°."
-     ],
-     "indice": "",
-     "seance": 2
-    },
-    {
-     "id": "m5-e8",
-     "titre": "Avancer au cap π/3",
-     "enonce": "Au cap π/3, le robot avance de 4 m. Calculer Δx et Δy.",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "Δx",
-       "valeur": 2.0000000000000004,
-       "tol": 1e-06,
-       "unite": "m",
-       "affiche": "2"
-      },
-      {
-       "type": "nombre",
-       "label": "Δy",
-       "valeur": 3.4641016151377544,
-       "unite": "m",
-       "tol": 0.006,
-       "affiche": "3,464…"
-      }
-     ],
-     "correction": [
-      "cos(π/3) = 1/2, sin(π/3) = √3/2.",
-      "Δx = 4 × 1/2 = 2 m ; Δy = 4 × √3/2 = 2√3 = 3,464… m."
-     ],
-     "indice": "",
-     "seance": 2
-    },
-    {
-     "id": "m5-e9",
-     "titre": "Cosinus nul",
-     "enonce": "Résoudre cos x = 0 sur [0 ; 2π[.",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "1ʳᵉ solution",
-       "valeur": 1.5707963267948966,
-       "tol": 0.005,
-       "affiche": "1,570…"
-      },
-      {
-       "type": "nombre",
-       "label": "2ᵉ solution",
-       "valeur": 4.71238898038469,
-       "tol": 0.005,
-       "affiche": "4,712…"
-      }
-     ],
-     "correction": [
-      "Le cosinus est l'abscisse du point du cercle : nulle en haut et en bas.",
-      "x = π/2 ou x = 3π/2."
-     ],
-     "indice": "",
-     "seance": 2
-    },
-    {
-     "id": "m5-e10",
-     "titre": "Parité",
-     "enonce": "Pour tout réel x, cos(−x) = cos x et sin(−x) = −sin x. Que peut-on en dire ?",
+     "id": "t1-e9",
+     "titre": "Suite croissante et majorée",
+     "enonce": "Une suite est croissante et majorée par 90. Que peut-on en déduire ?",
      "champs": [
       {
        "type": "choix",
        "label": "conclusion",
        "options": [
-        "cos est paire, sin est impaire",
-        "cos est impaire, sin est paire",
-        "les deux sont paires"
+        "elle converge, vers une limite ≤ 90",
+        "elle converge vers 90",
+        "elle tend vers +∞"
        ],
        "bon": 0
       }
      ],
      "correction": [
-      "f paire : f(−x) = f(x), courbe symétrique par rapport à l'axe des ordonnées.",
-      "f impaire : f(−x) = −f(x), courbe symétrique par rapport à l'origine."
-     ],
-     "indice": "",
-     "seance": 2
-    },
-    {
-     "id": "m5-e11",
-     "titre": "Du cosinus au sinus",
-     "enonce": "x est dans [0 ; π/2] et cos x = 0,6. Calculer sin x.",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "sin x",
-       "valeur": 0.8,
-       "tol": 1e-06,
-       "affiche": "0,8"
-      }
-     ],
-     "correction": [
-      "cos²x + sin²x = 1, donc sin²x = 1 − 0,36 = 0,64.",
-      "x est dans [0 ; π/2] : sin x ≥ 0, donc sin x = 0,8."
+      "Théorème : toute suite croissante et majorée converge.",
+      "Sa limite est inférieure ou égale au majorant, mais pas forcément égale à 90 : il faut un autre argument."
      ],
      "indice": "",
      "seance": 2
     }
    ],
    "fiche": [
-    "π rad = 180° : x° = xπ/180 rad.",
-    "cos 0 = 1 ; cos(π/6) = √3/2 ; cos(π/4) = √2/2 ; cos(π/3) = 1/2 ; cos(π/2) = 0.",
-    "sin 0 = 0 ; sin(π/6) = 1/2 ; sin(π/4) = √2/2 ; sin(π/3) = √3/2 ; sin(π/2) = 1.",
-    "cos²x + sin²x = 1. cos(−x) = cos x (paire), sin(−x) = −sin x (impaire).",
-    "Période 2π : cos(x + 2π) = cos x. cos(π − x) = −cos x, sin(π − x) = sin x.",
-    "Déplacement au cap θ : Δx = d cos θ, Δy = d sin θ. Signal de fréquence f : T = 1/f."
+    "Récurrence : initialisation (P(n₀) vraie), hérédité (P(n) ⇒ P(n + 1)), conclusion.",
+    "u_{n+1} = auₙ + b : point fixe ℓ = aℓ + b, puis vₙ = uₙ − ℓ est géométrique de raison a.",
+    "Si −1 \u003c q \u003c 1, qⁿ tend vers 0 ; si q > 1, qⁿ tend vers +∞.",
+    "Croissante et majorée ⇒ converge. Décroissante et minorée ⇒ converge.",
+    "Si uₙ ≤ vₙ et uₙ tend vers +∞, alors vₙ aussi (comparaison). Gendarmes : uₙ ≤ wₙ ≤ vₙ, même limite.",
+    "u_{n+1} = f(uₙ) avec f continue et uₙ → ℓ : alors ℓ = f(ℓ)."
    ],
    "code": [
-    "avancer(position, cap, d)",
-    "Parcours carré : caps 0, π/2, π, 3π/2 avec d = 1, retour au départ",
-    "Tracé de s(t) sur 0,06 s, lecture de la période"
+    "terme(n) : boucle for depuis u₀ = 20",
+    "seuil(s) : boucle while, premier n tel que uₙ ≥ s",
+    "Graphique des termes et de la droite y = 90"
    ],
-   "reussite": "Placer les valeurs remarquables sur le cercle, résoudre une équation trigonométrique simple.",
-   "fichier": "module5.py",
-   "squelette": "\"\"\"Module 5 : cap du robot et signal sinusoïdal.\n\nVérifie avec :  python -m robot_maths verifier 5\n\"\"\"\nimport math\n\n\ndef deg_vers_rad(angle):\n    \"\"\"Angle en degrés -> angle en radians.\"\"\"\n    raise NotImplementedError\n\n\ndef avancer(position, cap, d):\n    \"\"\"Nouvelle position (x, y) après un déplacement de longueur d au cap donné (en radians).\"\"\"\n    raise NotImplementedError\n\n\ndef parcours_carre():\n    \"\"\"Part de (0, 0) et avance de 1 aux caps 0, π/2, π, 3π/2. Renvoie la position finale.\"\"\"\n    raise NotImplementedError\n\n\ndef signal(t):\n    \"\"\"s(t) = 2,5 + 2,5 sin(2π × 50 × t).\"\"\"\n    raise NotImplementedError\n\n\nif __name__ == \"__main__\":\n    # 1. Afficher parcours_carre() : est-ce exactement (0, 0) ? Pourquoi ?\n    # 2. Tracer s(t) sur 0,06 s et lire la période sur le graphique.\n    pass\n"
+   "reussite": "Rédiger une récurrence complète, trouver la limite d'une suite arithmético-géométrique.",
+   "fichier": "terminale1.py",
+   "nom": "T1",
+   "squelette": "\"\"\"Module T1 : la batterie solaire, u_{n+1} = 0,8 u_n + 18 avec u_0 = 20.\n\nVérifie avec :  python -m robot_maths verifier T1\n\"\"\"\n\n\ndef terme(n):\n    \"\"\"u_n calculé par une boucle for, en partant de u_0 = 20.\"\"\"\n    raise NotImplementedError\n\n\ndef formule(n):\n    \"\"\"u_n avec la forme explicite 90 - 70 * 0.8**n.\"\"\"\n    raise NotImplementedError\n\n\ndef seuil(s):\n    \"\"\"Premier rang n tel que u_n >= s, avec une boucle while.\"\"\"\n    raise NotImplementedError\n\n\nif __name__ == \"__main__\":\n    # Afficher terme(n) et formule(n) pour n de 0 à 15 : les deux colonnes doivent être égales.\n    # Bonus : tracer les termes avec matplotlib, et la droite y = 90.\n    pass\n"
   },
   {
-   "n": 6,
-   "titre": "Vecteurs et produit scalaire",
-   "robot": "Direction vers une cible, triangulation",
-   "chapitres": "Colinéarité, produit scalaire (normes et angle, coordonnées), orthogonalité, Al-Kashi",
+   "n": 1,
+   "court": "Croisière",
+   "titre": "Limites de fonctions, vitesse de croisière",
+   "robot": "Vitesse limite, asymptotes",
+   "chapitres": "Limites en un point et à l'infini, opérations, formes indéterminées, croissances comparées, asymptotes",
    "duree": "1 semaine",
    "exercices": [
     {
-     "id": "m6-e1",
-     "titre": "Angle vers la cible",
-     "enonce": "Le robot est en A(1 ; 2), sa cible est B(5 ; 5) et son cap est u(1 ; 0). Calculer les coordonnées de AB, sa norme, puis l'angle entre u et AB en degrés.",
+     "id": "t2-e1",
+     "titre": "Vitesse de croisière",
+     "enonce": "Au démarrage, la vitesse du robot est v(t) = 3t/(t + 1) (m/s). Calculer la limite de v en +∞ et donner l'équation de l'asymptote.",
      "champs": [
       {
        "type": "nombre",
-       "label": "x de AB",
-       "valeur": 4,
-       "tol": 1e-09,
-       "affiche": "4"
-      },
-      {
-       "type": "nombre",
-       "label": "y de AB",
+       "label": "limite",
        "valeur": 3,
+       "unite": "m/s",
        "tol": 1e-09,
        "affiche": "3"
       },
       {
-       "type": "nombre",
-       "label": "‖AB‖",
-       "valeur": 5,
-       "tol": 1e-09,
-       "affiche": "5"
-      },
-      {
-       "type": "nombre",
-       "label": "angle",
-       "valeur": 36.86989764584401,
-       "unite": "°",
-       "tol": 0.1,
-       "affiche": "36,869…"
-      }
-     ],
-     "correction": [
-      "AB(5 − 1 ; 5 − 2) = (4 ; 3), ‖AB‖ = √(16 + 9) = 5.",
-      "u · AB = 1 × 4 + 0 × 3 = 4 = ‖u‖ × ‖AB‖ × cos θ = 5 cos θ.",
-      "cos θ = 0,8, θ = 36,869…°."
-     ],
-     "indice": "Calculatrice en degrés pour arccos, ou convertis ensuite.",
-     "seance": 1
-    },
-    {
-     "id": "m6-e2",
-     "titre": "Distance entre deux balises",
-     "enonce": "Deux balises sont vues à 3 m et 4 m, avec 60° entre les deux directions. Calculer BC², puis la distance BC entre les balises.",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "BC²",
-       "valeur": 13,
-       "tol": 1e-06,
-       "affiche": "13"
-      },
-      {
-       "type": "nombre",
-       "label": "BC",
-       "valeur": 3.6055512754639887,
-       "unite": "m",
-       "tol": 0.006,
-       "affiche": "3,605…"
-      }
-     ],
-     "correction": [
-      "Al-Kashi : BC² = AB² + AC² − 2 × AB × AC × cos Â.",
-      "BC² = 9 + 16 − 2 × 3 × 4 × 0,5 = 13.",
-      "BC = √13 = 3,605… m."
-     ],
-     "indice": "",
-     "seance": 1
-    },
-    {
-     "id": "m6-e3",
-     "titre": "Orthogonalité",
-     "enonce": "Calculer u · v pour u(2 ; −1) et v(1 ; 2). Les vecteurs sont-ils orthogonaux ?",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "u · v",
-       "valeur": 0,
-       "tol": 1e-09,
-       "affiche": "0"
-      },
-      {
        "type": "choix",
-       "label": "orthogonaux ?",
+       "label": "asymptote",
        "options": [
-        "oui",
-        "non"
+        "y = 3 en +∞",
+        "x = 3",
+        "x = −1 en +∞"
        ],
        "bon": 0
       }
      ],
      "correction": [
-      "u · v = xx' + yy' = 2 × 1 + (−1) × 2 = 0.",
-      "Produit scalaire nul : orthogonaux."
+      "v(t) = 3t/(t(1 + 1/t)) = 3/(1 + 1/t).",
+      "1/t tend vers 0, donc v(t) tend vers 3.",
+      "La droite d'équation y = 3 est asymptote horizontale en +∞."
      ],
-     "indice": "",
+     "indice": "Factorise par t au numérateur et au dénominateur.",
      "seance": 1
     },
     {
-     "id": "m6-e4",
-     "titre": "Avec les normes et l'angle",
-     "enonce": "Deux vecteurs de normes 3 et 4 forment un angle de 60°. Calculer leur produit scalaire.",
+     "id": "t2-e2",
+     "titre": "Quotient de polynômes",
+     "enonce": "Calculer la limite en +∞ de f(x) = (2x² − x)/(x² + 5).",
      "champs": [
       {
        "type": "nombre",
-       "label": "produit scalaire",
-       "valeur": 6,
-       "tol": 1e-06,
-       "affiche": "6"
-      }
-     ],
-     "correction": [
-      "u · v = ‖u‖ × ‖v‖ × cos θ = 3 × 4 × 1/2 = 6."
-     ],
-     "indice": "",
-     "seance": 1
-    },
-    {
-     "id": "m6-e5",
-     "titre": "Avec les coordonnées",
-     "enonce": "Calculer u · v pour u(3 ; −2) et v(4 ; 5).",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "u · v",
+       "label": "limite",
        "valeur": 2,
        "tol": 1e-09,
        "affiche": "2"
       }
      ],
      "correction": [
-      "3 × 4 + (−2) × 5 = 12 − 10 = 2."
+      "Factoriser par x² : f(x) = (2 − 1/x)/(1 + 5/x²).",
+      "La limite est 2."
      ],
      "indice": "",
-     "seance": 2
+     "seance": 1
     },
     {
-     "id": "m6-e6",
-     "titre": "Colinéarité",
-     "enonce": "Pour quelle valeur de k les vecteurs u(2 ; 3) et v(6 ; k) sont-ils colinéaires ?",
+     "id": "t2-e3",
+     "titre": "Croissances comparées",
+     "enonce": "Limite en +∞ de x e^{−x} = x/eˣ ?",
      "champs": [
       {
-       "type": "nombre",
-       "label": "k",
-       "valeur": 9,
-       "tol": 1e-09,
-       "affiche": "9"
+       "type": "choix",
+       "label": "limite",
+       "options": [
+        "0",
+        "+∞",
+        "1",
+        "forme indéterminée sans réponse"
+       ],
+       "bon": 0
       }
      ],
      "correction": [
-      "Colinéaires ⇔ xy' − yx' = 0 : 2k − 3 × 6 = 0.",
-      "k = 9 (et v = 3u)."
+      "Forme ∞/∞. Croissances comparées : eˣ/x tend vers +∞ en +∞.",
+      "Donc x/eˣ tend vers 0."
      ],
-     "indice": "",
-     "seance": 2
+     "indice": "L'exponentielle l'emporte sur toute puissance de x.",
+     "seance": 1
     },
     {
-     "id": "m6-e7",
-     "titre": "Al-Kashi pour un angle",
-     "enonce": "Un triangle a pour côtés AB = 5, AC = 7 et BC = 8. Calculer cos Â puis Â en degrés.",
+     "id": "t2-e4",
+     "titre": "Asymptote verticale",
+     "enonce": "g(x) = 1/(x − 2) sur ]2 ; +∞[. Limite quand x tend vers 2 par la droite, et équation de l'asymptote ?",
      "champs": [
       {
-       "type": "nombre",
-       "label": "cos Â",
-       "valeur": 0.14285714285714285,
-       "tol": 0.002,
-       "affiche": "0,142…"
+       "type": "choix",
+       "label": "limite en 2⁺",
+       "options": [
+        "+∞",
+        "−∞",
+        "0"
+       ],
+       "bon": 0
       },
       {
        "type": "nombre",
-       "label": "Â",
-       "valeur": 81.78678929826181,
-       "unite": "°",
-       "tol": 0.1,
-       "affiche": "81,786…"
+       "label": "asymptote x =",
+       "valeur": 2,
+       "tol": 1e-09,
+       "affiche": "2"
       }
      ],
      "correction": [
-      "64 = 25 + 49 − 2 × 5 × 7 × cos Â, donc 70 cos Â = 10.",
-      "cos Â = 1/7 = 0,142…, Â = 81,786…°."
+      "Si x > 2 et x tend vers 2, x − 2 tend vers 0 en restant positif.",
+      "Donc 1/(x − 2) tend vers +∞ : la droite x = 2 est asymptote verticale."
+     ],
+     "indice": "",
+     "seance": 1
+    },
+    {
+     "id": "t2-e5",
+     "titre": "Forme ∞ − ∞",
+     "enonce": "Limite en +∞ de eˣ − x ?",
+     "champs": [
+      {
+       "type": "choix",
+       "label": "limite",
+       "options": [
+        "+∞",
+        "0",
+        "−∞"
+       ],
+       "bon": 0
+      }
+     ],
+     "correction": [
+      "Forme ∞ − ∞ : factoriser par x. eˣ − x = x(eˣ/x − 1).",
+      "eˣ/x tend vers +∞ (croissances comparées), donc le produit tend vers +∞."
      ],
      "indice": "",
      "seance": 2
     },
     {
-     "id": "m6-e8",
-     "titre": "Produit scalaire dans un repère",
-     "enonce": "A(0 ; 0), B(3 ; 1), C(1 ; 4). Calculer AB · AC.",
+     "id": "t2-e6",
+     "titre": "Un nombre dérivé déguisé",
+     "enonce": "Calculer la limite en 0 de (eˣ − 1)/x.",
      "champs": [
       {
        "type": "nombre",
-       "label": "AB · AC",
+       "label": "limite",
+       "valeur": 1,
+       "tol": 1e-09,
+       "affiche": "1"
+      }
+     ],
+     "correction": [
+      "C'est le taux de variation de exp entre 0 et x.",
+      "Sa limite est le nombre dérivé exp'(0) = e⁰ = 1."
+     ],
+     "indice": "Reconnais (f(x) − f(0))/(x − 0) avec f = exp.",
+     "seance": 2
+    },
+    {
+     "id": "t2-e7",
+     "titre": "En −∞",
+     "enonce": "Limite en −∞ de x eˣ ?",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "limite",
+       "valeur": 0,
+       "tol": 1e-09,
+       "affiche": "0"
+      }
+     ],
+     "correction": [
+      "Croissances comparées en −∞ : x eˣ tend vers 0."
+     ],
+     "indice": "",
+     "seance": 2
+    },
+    {
+     "id": "t2-e8",
+     "titre": "Moteur qui se stabilise",
+     "enonce": "Vitesse du moteur : v(t) = 3 − 3e^{−0,5t}. Calculer v(4), puis la limite de v en +∞.",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "v(4)",
+       "valeur": 2.593994150290162,
+       "unite": "m/s",
+       "tol": 0.006,
+       "affiche": "2,593…"
+      },
+      {
+       "type": "nombre",
+       "label": "limite",
+       "valeur": 3,
+       "unite": "m/s",
+       "tol": 1e-09,
+       "affiche": "3"
+      }
+     ],
+     "correction": [
+      "v(4) = 3 − 3e^{−2} = 2,593… m/s.",
+      "e^{−0,5t} tend vers 0 quand t tend vers +∞ : v(t) tend vers 3."
+     ],
+     "indice": "",
+     "seance": 2
+    }
+   ],
+   "fiche": [
+    "Formes indéterminées : ∞ − ∞, 0 × ∞, ∞/∞, 0/0. On factorise par le terme dominant.",
+    "Quotient de polynômes en ±∞ : limite du quotient des termes de plus haut degré.",
+    "Croissances comparées : eˣ/xⁿ → +∞ en +∞ ; xⁿeˣ → 0 en −∞.",
+    "lim f = ℓ en ±∞ : asymptote horizontale y = ℓ. lim f = ±∞ en a : asymptote verticale x = a.",
+    "(eˣ − 1)/x → 1 en 0 : c'est un nombre dérivé.",
+    "Limite d'une composée : on enchaîne les limites de l'intérieur vers l'extérieur."
+   ],
+   "code": [
+    "vitesse(t) = 3t/(t + 1)",
+    "premier_t(ecart) : premier entier t tel que 3 − vitesse(t) \u003c ecart",
+    "Tableau de valeurs pour t = 10, 100, 1 000"
+   ],
+   "reussite": "Lever une forme indéterminée, interpréter une limite en asymptote.",
+   "fichier": "terminale2.py",
+   "nom": "T2",
+   "squelette": "\"\"\"Module T2 : vitesse de croisière, v(t) = 3t/(t + 1).\n\nVérifie avec :  python -m robot_maths verifier T2\n\"\"\"\n\n\ndef vitesse(t):\n    \"\"\"v(t) = 3t/(t + 1).\"\"\"\n    raise NotImplementedError\n\n\ndef premier_t(ecart):\n    \"\"\"Premier entier t >= 0 tel que 3 - vitesse(t) \u003c ecart.\"\"\"\n    raise NotImplementedError\n\n\nif __name__ == \"__main__\":\n    # Afficher vitesse(t) pour t = 10, 100, 1000 : vers quoi cela tend-il ?\n    pass\n"
+  },
+  {
+   "n": 2,
+   "court": "Bras",
+   "titre": "Continuité et valeurs intermédiaires",
+   "robot": "Le bras trouve sa position",
+   "chapitres": "Continuité, théorème des valeurs intermédiaires et son corollaire, dichotomie, suites récurrentes uₙ₊₁ = f(uₙ)",
+   "duree": "1 semaine",
+   "exercices": [
+    {
+     "id": "t3-e1",
+     "titre": "Changement de signe",
+     "enonce": "f(x) = x³ + x − 3 donne l'écart entre la position du bras et sa cible. Calculer f(1) et f(2).",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "f(1)",
+       "valeur": -1,
+       "tol": 1e-09,
+       "affiche": "−1"
+      },
+      {
+       "type": "nombre",
+       "label": "f(2)",
        "valeur": 7,
        "tol": 1e-09,
        "affiche": "7"
       }
      ],
      "correction": [
-      "AB(3 ; 1), AC(1 ; 4).",
-      "AB · AC = 3 × 1 + 1 × 4 = 7."
-     ],
-     "indice": "",
-     "seance": 2
-    },
-    {
-     "id": "m6-e9",
-     "titre": "Norme d'une somme",
-     "enonce": "‖u‖ = 3, ‖v‖ = 4 et u · v = 6. Calculer ‖u + v‖².",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "‖u + v‖²",
-       "valeur": 37,
-       "tol": 1e-09,
-       "affiche": "37"
-      }
-     ],
-     "correction": [
-      "‖u + v‖² = ‖u‖² + 2 u · v + ‖v‖².",
-      "9 + 12 + 16 = 37."
-     ],
-     "indice": "",
-     "seance": 2
-    },
-    {
-     "id": "m6-e10",
-     "titre": "Trouver m",
-     "enonce": "Pour quelle valeur de m les vecteurs (m ; 2) et (3 ; −6) sont-ils orthogonaux ?",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "m",
-       "valeur": 4,
-       "tol": 1e-09,
-       "affiche": "4"
-      }
-     ],
-     "correction": [
-      "3m + 2 × (−6) = 0, donc 3m = 12 et m = 4."
-     ],
-     "indice": "",
-     "seance": 2
-    }
-   ],
-   "fiche": [
-    "AB(x_{B} − x_{A} ; y_{B} − y_{A}) ; ‖u‖ = √(x² + y²).",
-    "u · v = xx' + yy' = ‖u‖ ‖v‖ cos θ.",
-    "u ⊥ v ⇔ u · v = 0. Colinéaires ⇔ xy' − yx' = 0.",
-    "‖u + v‖² = ‖u‖² + 2 u · v + ‖v‖².",
-    "Al-Kashi : a² = b² + c² − 2bc cos Â."
-   ],
-   "code": [
-    "produit_scalaire, norme et angle (avec math.acos)",
-    "Le robot calcule l'angle vers sa cible et se tourne d'autant",
-    "Test d'Al-Kashi contre la distance calculée directement"
-   ],
-   "reussite": "Calculer un produit scalaire de plusieurs façons, s'en servir pour un angle ou une orthogonalité.",
-   "fichier": "module6.py",
-   "squelette": "\"\"\"Module 6 : direction vers une cible.\n\nVérifie avec :  python -m robot_maths verifier 6\n\"\"\"\nimport math\n\n\ndef vecteur(A, B):\n    \"\"\"Coordonnées du vecteur AB.\"\"\"\n    raise NotImplementedError\n\n\ndef produit_scalaire(u, v):\n    \"\"\"u · v avec les coordonnées.\"\"\"\n    raise NotImplementedError\n\n\ndef norme(u):\n    \"\"\"‖u‖.\"\"\"\n    raise NotImplementedError\n\n\ndef angle(u, v):\n    \"\"\"Angle entre u et v, en degrés (math.acos puis math.degrees).\"\"\"\n    raise NotImplementedError\n\n\ndef al_kashi(b, c, angle_degres):\n    \"\"\"Longueur du troisième côté quand on connaît deux côtés b, c et l'angle entre eux.\"\"\"\n    raise NotImplementedError\n\n\nif __name__ == \"__main__\":\n    # Le robot en A(1 ; 2), cap (1 ; 0), cible B(5 ; 5) : de combien doit-il tourner ?\n    # Vérifier al_kashi sur un triangle donné par ses coordonnées, contre la distance directe.\n    pass\n"
-  },
-  {
-   "n": 7,
-   "titre": "Géométrie repérée, zone de détection",
-   "robot": "Zone de détection, mur",
-   "chapitres": "Vecteur normal, équation cartésienne, projection orthogonale, cercle, parabole",
-   "duree": "1 semaine",
-   "exercices": [
-    {
-     "id": "m7-e1",
-     "titre": "Le point est-il dans la zone ?",
-     "enonce": "Le robot est en R(2 ; 1), avec une portée de 3 m. Sa zone a pour équation (x − 2)² + (y − 1)² = 9. Pour P(4 ; 3), calculer (x − 2)² + (y − 1)² et conclure.",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "(x − 2)² + (y − 1)²",
-       "valeur": 8,
-       "tol": 1e-09,
-       "affiche": "8"
-      },
-      {
-       "type": "choix",
-       "label": "P est",
-       "options": [
-        "dans la zone",
-        "sur le bord",
-        "hors de la zone"
-       ],
-       "bon": 0
-      }
-     ],
-     "correction": [
-      "(4 − 2)² + (3 − 1)² = 4 + 4 = 8.",
-      "8 \u003c 9 = 3² : P est dans le disque."
+      "f(1) = 1 + 1 − 3 = −1.",
+      "f(2) = 8 + 2 − 3 = 7.",
+      "f change de signe entre 1 et 2."
      ],
      "indice": "",
      "seance": 1
     },
     {
-     "id": "m7-e2",
-     "titre": "Le mur",
-     "enonce": "Le mur a pour équation 3x + 4y − 20 = 0. Calculer 3x + 4y pour le point (4 ; 2), puis donner un vecteur normal n(a ; b).",
+     "id": "t3-e2",
+     "titre": "Une seule solution",
+     "enonce": "f(x) = x³ + x − 3. Calculer f'(x) et dire combien de solutions a f(x) = 0 sur [1 ; 2].",
      "champs": [
       {
-       "type": "nombre",
-       "label": "3 × 4 + 4 × 2",
-       "valeur": 20,
-       "tol": 1e-09,
-       "affiche": "20"
+       "type": "choix",
+       "label": "f est",
+       "options": [
+        "strictement croissante",
+        "strictement décroissante",
+        "ni l'une ni l'autre"
+       ],
+       "bon": 0
       },
       {
        "type": "nombre",
-       "label": "a",
+       "label": "nombre de solutions",
+       "valeur": 1,
+       "tol": 1e-09,
+       "affiche": "1"
+      }
+     ],
+     "correction": [
+      "f'(x) = 3x² + 1 > 0 : f est strictement croissante sur [1 ; 2].",
+      "f est continue (polynôme), f(1) = −1 \u003c 0 \u003c 7 = f(2).",
+      "Corollaire du théorème des valeurs intermédiaires : une unique solution α dans [1 ; 2]."
+     ],
+     "indice": "Il faut trois arguments : continue, strictement monotone, 0 entre f(1) et f(2).",
+     "seance": 1
+    },
+    {
+     "id": "t3-e3",
+     "titre": "Encadrer α",
+     "enonce": "Avec la calculatrice, encadrer la solution α de x³ + x − 3 = 0 entre deux décimaux à 0,1 près. Donner la borne inférieure.",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "borne inférieure",
+       "valeur": 1.2,
+       "tol": 1e-06,
+       "affiche": "1,2"
+      }
+     ],
+     "correction": [
+      "f(1,2) = −0,072 \u003c 0 et f(1,3) = 0,497 > 0.",
+      "Donc 1,2 \u003c α \u003c 1,3 (α = 1,213…)."
+     ],
+     "indice": "",
+     "seance": 1
+    },
+    {
+     "id": "t3-e4",
+     "titre": "Limite d'une suite récurrente",
+     "enonce": "a₀ = 1 et a_{n+1} = √(aₙ + 6). On admet que (aₙ) converge vers ℓ ≥ 0. Trouver ℓ.",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "ℓ",
        "valeur": 3,
        "tol": 1e-09,
        "affiche": "3"
+      }
+     ],
+     "correction": [
+      "x ↦ √(x + 6) est continue, donc ℓ = √(ℓ + 6).",
+      "ℓ² = ℓ + 6 ⇔ ℓ² − ℓ − 6 = 0 ⇔ ℓ = 3 ou ℓ = −2.",
+      "ℓ ≥ 0, donc ℓ = 3."
+     ],
+     "indice": "Point fixe : remplace aₙ et a_{n+1} par ℓ.",
+     "seance": 1
+    },
+    {
+     "id": "t3-e5",
+     "titre": "Sur [0 ; 1]",
+     "enonce": "h(x) = x³ − 3x + 1. Calculer h(0), h(1), puis le nombre de solutions de h(x) = 0 sur [0 ; 1].",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "h(0)",
+       "valeur": 1,
+       "tol": 1e-09,
+       "affiche": "1"
+      },
+      {
+       "type": "nombre",
+       "label": "h(1)",
+       "valeur": -1,
+       "tol": 1e-09,
+       "affiche": "−1"
+      },
+      {
+       "type": "nombre",
+       "label": "solutions",
+       "valeur": 1,
+       "tol": 1e-09,
+       "affiche": "1"
+      }
+     ],
+     "correction": [
+      "h'(x) = 3x² − 3 = 3(x − 1)(x + 1) \u003c 0 sur [0 ; 1[ : h strictement décroissante.",
+      "h(0) = 1 > 0 et h(1) = −1 \u003c 0, h continue : une unique solution."
+     ],
+     "indice": "",
+     "seance": 2
+    },
+    {
+     "id": "t3-e6",
+     "titre": "Dichotomie à la main",
+     "enonce": "Pour encadrer √2, on applique 3 étapes de dichotomie à g(x) = x² − 2 sur [1 ; 2] (on coupe en deux et on garde la moitié où g change de signe). Donner l'intervalle obtenu.",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "a",
+       "valeur": 1.375,
+       "tol": 1e-06,
+       "affiche": "1,375"
       },
       {
        "type": "nombre",
        "label": "b",
-       "valeur": 4,
+       "valeur": 1.5,
+       "tol": 1e-06,
+       "affiche": "1,5"
+      }
+     ],
+     "correction": [
+      "Milieu 1,5 : g(1,5) = 0,25 > 0, on garde [1 ; 1,5].",
+      "Milieu 1,25 : g(1,25) = −0,4375 \u003c 0, on garde [1,25 ; 1,5].",
+      "Milieu 1,375 : g(1,375) = −0,109… \u003c 0, on garde [1,375 ; 1,5]."
+     ],
+     "indice": "À chaque étape, calcule g au milieu et regarde son signe.",
+     "seance": 2
+    },
+    {
+     "id": "t3-e7",
+     "titre": "Point fixe avec un quotient",
+     "enonce": "u_{n+1} = uₙ/2 + 1/uₙ, u₀ = 2. La suite converge vers ℓ > 0. Trouver ℓ.",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "ℓ",
+       "valeur": 1.4142135623730951,
+       "tol": 0.006,
+       "affiche": "1,414…"
+      }
+     ],
+     "correction": [
+      "ℓ = ℓ/2 + 1/ℓ ⇔ ℓ/2 = 1/ℓ ⇔ ℓ² = 2.",
+      "ℓ > 0, donc ℓ = √2 = 1,414…"
+     ],
+     "indice": "Multiplie par ℓ pour te débarrasser du quotient.",
+     "seance": 2
+    },
+    {
+     "id": "t3-e8",
+     "titre": "Lire un tableau de variations",
+     "enonce": "k est continue et strictement décroissante sur [0 ; 4], avec k(0) = 5 et k(4) = −3. Combien de solutions ont k(x) = 0 et k(x) = 6 sur [0 ; 4] ?",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "k(x) = 0",
+       "valeur": 1,
        "tol": 1e-09,
-       "affiche": "4"
-      }
-     ],
-     "correction": [
-      "3 × 4 + 4 × 2 = 20 : le point est sur le mur.",
-      "Pour ax + by + c = 0, le vecteur n(a ; b) est normal : n(3 ; 4)."
-     ],
-     "indice": "Donne le vecteur normal lu directement dans l'équation.",
-     "seance": 1
-    },
-    {
-     "id": "m7-e3",
-     "titre": "Projeté du robot sur le mur",
-     "enonce": "On cherche H = R + t·n, avec R(2 ; 1) et n(3 ; 4), sur le mur 3x + 4y − 20 = 0. Calculer t, les coordonnées de H, puis RH. Le mur est-il détecté (portée 3 m) ?",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "t",
-       "valeur": 0.4,
-       "tol": 1e-06,
-       "affiche": "0,4"
+       "affiche": "1"
       },
       {
        "type": "nombre",
-       "label": "x de H",
-       "valeur": 3.2,
-       "tol": 1e-06,
-       "affiche": "3,2"
-      },
-      {
-       "type": "nombre",
-       "label": "y de H",
-       "valeur": 2.6,
-       "tol": 1e-06,
-       "affiche": "2,6"
-      },
-      {
-       "type": "nombre",
-       "label": "RH",
-       "valeur": 2,
-       "tol": 1e-06,
-       "unite": "m",
-       "affiche": "2"
-      },
-      {
-       "type": "choix",
-       "label": "détecté ?",
-       "options": [
-        "oui",
-        "non"
-       ],
-       "bon": 0
-      }
-     ],
-     "correction": [
-      "H(2 + 3t ; 1 + 4t) sur le mur : 3(2 + 3t) + 4(1 + 4t) = 20, donc 10 + 25t = 20 et t = 0,4.",
-      "H(3,2 ; 2,6).",
-      "RH = t × ‖n‖ = 0,4 × 5 = 2 m \u003c 3 m : détecté."
-     ],
-     "indice": "",
-     "seance": 1
-    },
-    {
-     "id": "m7-e4",
-     "titre": "Droite par un vecteur normal",
-     "enonce": "La droite passe par A(1 ; 2) et a pour vecteur normal (2 ; −1). Son équation est 2x − y + c = 0 : trouver c.",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "c",
+       "label": "k(x) = 6",
        "valeur": 0,
        "tol": 1e-09,
        "affiche": "0"
       }
      ],
      "correction": [
-      "2 × 1 − 2 + c = 0, donc c = 0.",
-      "Équation : 2x − y = 0."
+      "0 est entre −3 et 5 : une unique solution (continue et strictement monotone).",
+      "6 > 5 = maximum de k : aucune solution."
      ],
      "indice": "",
-     "seance": 1
-    },
+     "seance": 2
+    }
+   ],
+   "fiche": [
+    "Fonctions de référence, sommes, produits, quotients, composées : continues là où elles sont définies.",
+    "TVI : f continue sur [a ; b], k entre f(a) et f(b) ⇒ f(x) = k a au moins une solution.",
+    "Corollaire : si de plus f est strictement monotone, la solution est unique.",
+    "Rédaction : continue + strictement monotone + k entre f(a) et f(b).",
+    "Dichotomie : on coupe en deux, on garde la moitié où f change de signe ; après k étapes, largeur (b − a)/2ᵏ.",
+    "u_{n+1} = f(uₙ), f continue, uₙ → ℓ ⇒ ℓ = f(ℓ)."
+   ],
+   "code": [
+    "dichotomie(f, a, b, precision) qui renvoie (a, b)",
+    "nombre_etapes(a, b, precision)",
+    "Encadrer la solution de x³ + x − 3 = 0 à 0,001 près"
+   ],
+   "reussite": "Rédiger le corollaire du TVI, encadrer une solution par dichotomie.",
+   "fichier": "terminale3.py",
+   "nom": "T3",
+   "squelette": "\"\"\"Module T3 : le bras cherche sa position, par dichotomie.\n\nVérifie avec :  python -m robot_maths verifier T3\n\"\"\"\n\n\ndef dichotomie(f, a, b, precision):\n    \"\"\"f continue, f(a) et f(b) de signes contraires.\n    Renvoie (a, b) : un intervalle de largeur \u003c= precision qui contient une solution de f(x) = 0.\"\"\"\n    raise NotImplementedError\n\n\ndef nombre_etapes(a, b, precision):\n    \"\"\"Nombre d'étapes de dichotomie pour passer de [a ; b] à une largeur \u003c= precision.\"\"\"\n    raise NotImplementedError\n\n\nif __name__ == \"__main__\":\n    # Encadrer la solution de x**3 + x - 3 = 0 dans [1 ; 2] à 0,001 près.\n    pass\n"
+  },
+  {
+   "n": 3,
+   "court": "Accélération",
+   "titre": "Dérivation et convexité, accélération",
+   "robot": "Vitesse maximale du robot",
+   "chapitres": "Dérivée d'une composée, dérivée seconde, convexité, point d'inflexion, position courbe-tangente",
+   "duree": "1 semaine",
+   "exercices": [
     {
-     "id": "m7-e5",
-     "titre": "Sommet de la parabole",
-     "enonce": "Donner le sommet de la parabole y = −5x² + 6x + 1.",
+     "id": "t4-e1",
+     "titre": "Dérivée de e^{u}",
+     "enonce": "f(x) = e^{x²}. Calculer f'(1).",
      "champs": [
       {
        "type": "nombre",
-       "label": "x du sommet",
-       "valeur": 0.6,
-       "tol": 1e-06,
-       "affiche": "0,6"
-      },
-      {
-       "type": "nombre",
-       "label": "y du sommet",
-       "valeur": 2.8,
-       "tol": 1e-06,
-       "affiche": "2,8"
+       "label": "f'(1)",
+       "valeur": 5.43656365691809,
+       "tol": 0.006,
+       "affiche": "5,436…"
       }
      ],
      "correction": [
-      "x = −b/(2a) = 0,6, y = −5 × 0,36 + 3,6 + 1 = 2,8.",
-      "C'est la trajectoire de la balle du module 2."
+      "(e^{u})' = u' e^{u} avec u(x) = x², u'(x) = 2x.",
+      "f'(x) = 2x e^{x²}, f'(1) = 2e = 5,436…"
      ],
      "indice": "",
      "seance": 1
     },
     {
-     "id": "m7-e6",
-     "titre": "Centre et rayon",
-     "enonce": "Trouver le centre et le rayon du cercle x² + y² − 4x + 6y − 3 = 0.",
+     "id": "t4-e2",
+     "titre": "Dérivée de √u",
+     "enonce": "g(x) = √(2x + 1). Calculer g'(4).",
      "champs": [
       {
        "type": "nombre",
-       "label": "x du centre",
+       "label": "g'(4)",
+       "valeur": 0.3333333333333333,
+       "tol": 0.006,
+       "affiche": "0,333…"
+      }
+     ],
+     "correction": [
+      "(√u)' = u'/(2√u) avec u(x) = 2x + 1, u'(x) = 2.",
+      "g'(x) = 2/(2√(2x + 1)) = 1/√(2x + 1).",
+      "g'(4) = 1/√9 = 1/3."
+     ],
+     "indice": "",
+     "seance": 1
+    },
+    {
+     "id": "t4-e3",
+     "titre": "Dérivée de uⁿ",
+     "enonce": "h(x) = (3x − 1)⁵. Calculer h'(0).",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "h'(0)",
+       "valeur": 15,
+       "tol": 1e-09,
+       "affiche": "15"
+      }
+     ],
+     "correction": [
+      "(uⁿ)' = n u' u^{n−1}.",
+      "h'(x) = 5 × 3 × (3x − 1)⁴ = 15(3x − 1)⁴.",
+      "h'(0) = 15 × (−1)⁴ = 15."
+     ],
+     "indice": "",
+     "seance": 1
+    },
+    {
+     "id": "t4-e4",
+     "titre": "Point d'inflexion",
+     "enonce": "f(x) = x³ − 3x² + 2. Calculer f''(x), l'abscisse du point d'inflexion et la convexité sur [1 ; +∞[.",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "abscisse",
+       "valeur": 1,
+       "tol": 1e-09,
+       "affiche": "1"
+      },
+      {
+       "type": "choix",
+       "label": "sur [1 ; +∞[, f est",
+       "options": [
+        "convexe",
+        "concave"
+       ],
+       "bon": 0
+      }
+     ],
+     "correction": [
+      "f'(x) = 3x² − 6x, f''(x) = 6x − 6.",
+      "f'' s'annule en 1 en changeant de signe : point d'inflexion d'abscisse 1.",
+      "f'' ≥ 0 sur [1 ; +∞[ : f est convexe."
+     ],
+     "indice": "Convexe : f'' ≥ 0 ; concave : f'' ≤ 0.",
+     "seance": 1
+    },
+    {
+     "id": "t4-e5",
+     "titre": "Accélération du robot",
+     "enonce": "Position : x(t) = −t³ + 6t² pour t ∈ [0 ; 5]. La vitesse est x'(t), l'accélération x''(t). À quel instant la vitesse est-elle maximale, et quelle est cette vitesse ?",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "t",
+       "valeur": 2,
+       "unite": "s",
+       "tol": 1e-09,
+       "affiche": "2"
+      },
+      {
+       "type": "nombre",
+       "label": "vitesse max",
+       "valeur": 12,
+       "unite": "m/s",
+       "tol": 1e-09,
+       "affiche": "12"
+      }
+     ],
+     "correction": [
+      "x'(t) = −3t² + 12t et x''(t) = −6t + 12.",
+      "x'' > 0 avant 2 et x'' \u003c 0 après : la vitesse croît puis décroît.",
+      "Vitesse maximale x'(2) = −12 + 24 = 12 m/s ; t = 2 est l'abscisse du point d'inflexion de x."
+     ],
+     "indice": "",
+     "seance": 2
+    },
+    {
+     "id": "t4-e6",
+     "titre": "Inflexion de x e^{−x}",
+     "enonce": "f(x) = x e^{−x}. Montrer que f''(x) = (x − 2)e^{−x} et donner l'abscisse du point d'inflexion.",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "abscisse",
+       "valeur": 2,
+       "tol": 1e-09,
+       "affiche": "2"
+      }
+     ],
+     "correction": [
+      "f'(x) = e^{−x} − x e^{−x} = (1 − x)e^{−x}.",
+      "f''(x) = −e^{−x} − (1 − x)e^{−x} = (x − 2)e^{−x}.",
+      "e^{−x} > 0 : f'' change de signe en 2."
+     ],
+     "indice": "",
+     "seance": 2
+    },
+    {
+     "id": "t4-e7",
+     "titre": "Convexité et tangente",
+     "enonce": "exp est convexe et sa tangente en 0 est y = x + 1. Que peut-on en déduire ?",
+     "champs": [
+      {
+       "type": "choix",
+       "label": "pour tout x",
+       "options": [
+        "eˣ ≥ x + 1",
+        "eˣ ≤ x + 1",
+        "eˣ = x + 1"
+       ],
+       "bon": 0
+      }
+     ],
+     "correction": [
+      "Une fonction convexe a sa courbe au-dessus de ses tangentes.",
+      "Donc eˣ ≥ x + 1 pour tout réel x."
+     ],
+     "indice": "",
+     "seance": 2
+    },
+    {
+     "id": "t4-e8",
+     "titre": "Composée affine",
+     "enonce": "f(x) = e^{−2x + 1}. Calculer f'(0).",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "f'(0)",
+       "valeur": -5.43656365691809,
+       "tol": 0.006,
+       "affiche": "−5,436…"
+      }
+     ],
+     "correction": [
+      "(e^{ax+b})' = a e^{ax+b}.",
+      "f'(x) = −2e^{−2x+1}, f'(0) = −2e = −5,436…"
+     ],
+     "indice": "",
+     "seance": 2
+    }
+   ],
+   "fiche": [
+    "(g(ax + b))' = a g'(ax + b) ; (e^{u})' = u' e^{u} ; (uⁿ)' = n u' u^{n−1} ; (√u)' = u'/(2√u).",
+    "f'' = (f')'. f convexe sur I ⇔ f'' ≥ 0 ⇔ f' croissante ⇔ courbe au-dessus de ses tangentes.",
+    "Concave : f'' ≤ 0, courbe sous ses tangentes.",
+    "Point d'inflexion : f'' s'annule en changeant de signe, la courbe traverse sa tangente.",
+    "Position : x(t) ; vitesse : x'(t) ; accélération : x''(t)."
+   ],
+   "code": [
+    "derivee_num(f, x, h) : (f(x + h) − f(x − h))/(2h)",
+    "derivee_seconde_num(f, x, h)",
+    "inflexion(f, a, b, pas) : premier point où f'' change de signe"
+   ],
+   "reussite": "Dériver une composée, étudier la convexité, trouver un point d'inflexion.",
+   "fichier": "terminale4.py",
+   "nom": "T4",
+   "squelette": "\"\"\"Module T4 : accélération, dérivées approchées.\n\nVérifie avec :  python -m robot_maths verifier T4\n\"\"\"\n\n\ndef derivee_num(f, x, h):\n    \"\"\"Approximation de f'(x) : (f(x + h) - f(x - h)) / (2h).\"\"\"\n    raise NotImplementedError\n\n\ndef derivee_seconde_num(f, x, h):\n    \"\"\"Approximation de f''(x) : (f(x + h) - 2f(x) + f(x - h)) / h**2.\"\"\"\n    raise NotImplementedError\n\n\ndef inflexion(f, a, b, pas):\n    \"\"\"Premier x = a, a + pas, ... (avant b) où f'' change de signe entre x et x + pas.\n    Utilise derivee_seconde_num avec h = 0.001. Renvoie None s'il n'y en a pas.\"\"\"\n    raise NotImplementedError\n\n\nif __name__ == \"__main__\":\n    position = lambda t: -t**3 + 6 * t**2\n    # La vitesse maximale est au point d'inflexion de la position : compare avec le calcul à la main (t = 2).\n    pass\n"
+  },
+  {
+   "n": 4,
+   "court": "Autonomie",
+   "titre": "Logarithme népérien, autonomie de la batterie",
+   "robot": "Temps de décharge",
+   "chapitres": "ln, réciproque de exp, propriétés algébriques, équations et inéquations, dérivée, limites, croissances comparées",
+   "duree": "1 semaine",
+   "exercices": [
+    {
+     "id": "t5-e1",
+     "titre": "Équation exponentielle",
+     "enonce": "Résoudre eˣ = 5.",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "x",
+       "valeur": 1.6094379124341003,
+       "tol": 0.006,
+       "affiche": "1,609…"
+      }
+     ],
+     "correction": [
+      "ln est la réciproque de exp : eˣ = 5 ⇔ x = ln 5.",
+      "ln 5 = 1,609…"
+     ],
+     "indice": "Tu peux taper ln5 dans la case.",
+     "seance": 1
+    },
+    {
+     "id": "t5-e2",
+     "titre": "Propriétés du logarithme",
+     "enonce": "Écrire ln 8 et ln(1/4) sous la forme k ln 2.",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "ln 8 = k ln 2, k",
+       "valeur": 3,
+       "tol": 1e-09,
+       "affiche": "3"
+      },
+      {
+       "type": "nombre",
+       "label": "ln(1/4) = k ln 2, k",
+       "valeur": -2,
+       "tol": 1e-09,
+       "affiche": "−2"
+      }
+     ],
+     "correction": [
+      "ln(aⁿ) = n ln a : ln 8 = ln(2³) = 3 ln 2.",
+      "ln(1/a) = −ln a : ln(1/4) = −ln(2²) = −2 ln 2."
+     ],
+     "indice": "",
+     "seance": 1
+    },
+    {
+     "id": "t5-e3",
+     "titre": "Autonomie de la batterie",
+     "enonce": "La charge vaut 100 × 0,98ⁿ (%) au cycle n. Avec ln, trouver le premier cycle où elle passe sous 20 %.",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "n",
+       "valeur": 80,
+       "tol": 1e-09,
+       "affiche": "80"
+      }
+     ],
+     "correction": [
+      "0,98ⁿ \u003c 0,2 ⇔ n ln 0,98 \u003c ln 0,2 (ln est croissante).",
+      "ln 0,98 \u003c 0 : on divise et le sens change, n > ln 0,2 / ln 0,98 = 79,664…",
+      "Premier entier : 80."
+     ],
+     "indice": "Attention : ln 0,98 est négatif.",
+     "seance": 1
+    },
+    {
+     "id": "t5-e4",
+     "titre": "Dérivée de ln u",
+     "enonce": "f(x) = ln(x² + 1). Calculer f'(1).",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "f'(1)",
+       "valeur": 1,
+       "tol": 1e-09,
+       "affiche": "1"
+      }
+     ],
+     "correction": [
+      "(ln u)' = u'/u.",
+      "f'(x) = 2x/(x² + 1), f'(1) = 2/2 = 1."
+     ],
+     "indice": "",
+     "seance": 1
+    },
+    {
+     "id": "t5-e5",
+     "titre": "Équation avec ln",
+     "enonce": "Résoudre ln(2x − 1) = 0 sur ]1/2 ; +∞[.",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "x",
+       "valeur": 1,
+       "tol": 1e-09,
+       "affiche": "1"
+      }
+     ],
+     "correction": [
+      "ln a = 0 ⇔ a = 1.",
+      "2x − 1 = 1 ⇔ x = 1, qui est bien dans ]1/2 ; +∞[."
+     ],
+     "indice": "",
+     "seance": 2
+    },
+    {
+     "id": "t5-e6",
+     "titre": "Minimum de x ln x − x",
+     "enonce": "f(x) = x ln x − x sur ]0 ; +∞[. Calculer f'(x), puis le minimum de f.",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "x du minimum",
+       "valeur": 1,
+       "tol": 1e-09,
+       "affiche": "1"
+      },
+      {
+       "type": "nombre",
+       "label": "minimum",
+       "valeur": -1,
+       "tol": 1e-09,
+       "affiche": "−1"
+      }
+     ],
+     "correction": [
+      "f'(x) = ln x + x × 1/x − 1 = ln x.",
+      "ln x \u003c 0 sur ]0 ; 1[, > 0 sur ]1 ; +∞[ : minimum en 1.",
+      "f(1) = 0 − 1 = −1."
+     ],
+     "indice": "",
+     "seance": 2
+    },
+    {
+     "id": "t5-e7",
+     "titre": "Croissances comparées avec ln",
+     "enonce": "Limites de ln(x)/x en +∞ et de x ln x en 0 ?",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "ln(x)/x en +∞",
+       "valeur": 0,
+       "tol": 1e-09,
+       "affiche": "0"
+      },
+      {
+       "type": "nombre",
+       "label": "x ln x en 0",
+       "valeur": 0,
+       "tol": 1e-09,
+       "affiche": "0"
+      }
+     ],
+     "correction": [
+      "Croissances comparées : x l'emporte sur ln x, les deux limites valent 0."
+     ],
+     "indice": "",
+     "seance": 2
+    },
+    {
+     "id": "t5-e8",
+     "titre": "Demi-vie",
+     "enonce": "La charge suit C(t) = C₀ e^{−0,05t} (t en heures). Au bout de combien de temps vaut-elle C₀/2 ?",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "t",
+       "valeur": 13.862943611198904,
+       "tol": 0.01,
+       "unite": "h",
+       "affiche": "13,862…"
+      }
+     ],
+     "correction": [
+      "e^{−0,05t} = 1/2 ⇔ −0,05t = ln(1/2) = −ln 2.",
+      "t = ln 2 / 0,05 = 13,862… h."
+     ],
+     "indice": "",
+     "seance": 2
+    },
+    {
+     "id": "t5-e9",
+     "titre": "Concavité de ln",
+     "enonce": "ln est concave et sa tangente en 1 est y = x − 1. Que peut-on en déduire ?",
+     "champs": [
+      {
+       "type": "choix",
+       "label": "pour tout x > 0",
+       "options": [
+        "ln x ≤ x − 1",
+        "ln x ≥ x − 1"
+       ],
+       "bon": 0
+      }
+     ],
+     "correction": [
+      "Concave : la courbe est sous ses tangentes.",
+      "ln x ≤ x − 1 pour tout x > 0."
+     ],
+     "indice": "",
+     "seance": 2
+    }
+   ],
+   "fiche": [
+    "Pour a > 0 : eˣ = a ⇔ x = ln a. ln 1 = 0, ln e = 1.",
+    "ln(ab) = ln a + ln b ; ln(a/b) = ln a − ln b ; ln(aⁿ) = n ln a ; ln √a = (ln a)/2.",
+    "ln est strictement croissante : ln a \u003c ln b ⇔ a \u003c b (a, b > 0).",
+    "(ln x)' = 1/x ; (ln u)' = u'/u.",
+    "qⁿ \u003c s avec 0 \u003c q \u003c 1 : n > ln s / ln q (on divise par ln q \u003c 0, le sens change).",
+    "Croissances comparées : ln(x)/x → 0 en +∞ ; x ln x → 0 en 0."
+   ],
+   "code": [
+    "rang_seuil_boucle(q, s) : boucle while",
+    "rang_seuil_ln(q, s) avec math.log et math.floor",
+    "demi_vie(k) pour C(t) = C₀ e^{−kt}"
+   ],
+   "reussite": "Résoudre une équation ou une inéquation avec ln, étudier une fonction avec ln.",
+   "fichier": "terminale5.py",
+   "nom": "T5",
+   "squelette": "\"\"\"Module T5 : autonomie de la batterie, avec le logarithme.\n\nVérifie avec :  python -m robot_maths verifier T5\n\"\"\"\nimport math\n\n\ndef rang_seuil_boucle(q, s):\n    \"\"\"Premier n tel que q**n \u003c s (0 \u003c q \u003c 1, 0 \u003c s \u003c 1), avec une boucle while.\"\"\"\n    raise NotImplementedError\n\n\ndef rang_seuil_ln(q, s):\n    \"\"\"Le même n, sans boucle : n > ln(s)/ln(q), avec math.log et math.floor.\"\"\"\n    raise NotImplementedError\n\n\ndef demi_vie(k):\n    \"\"\"Temps t tel que e^(-k t) = 1/2.\"\"\"\n    raise NotImplementedError\n\n\nif __name__ == \"__main__\":\n    # Comparer rang_seuil_boucle et rang_seuil_ln pour plusieurs valeurs de q et s.\n    pass\n"
+  },
+  {
+   "n": 5,
+   "court": "Bras oscillant",
+   "titre": "Fonctions trigonométriques, bras oscillant",
+   "robot": "Angle et vitesse du bras",
+   "chapitres": "Fonctions cos et sin, dérivées, parité, périodicité, équations, limite de sin(x)/x",
+   "duree": "1 semaine",
+   "exercices": [
+    {
+     "id": "t6-e1",
+     "titre": "Dérivée de sin(ax)",
+     "enonce": "f(x) = sin(3x). Calculer f'(0).",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "f'(0)",
+       "valeur": 3,
+       "tol": 1e-09,
+       "affiche": "3"
+      }
+     ],
+     "correction": [
+      "(sin(ax + b))' = a cos(ax + b).",
+      "f'(x) = 3 cos(3x), f'(0) = 3."
+     ],
+     "indice": "",
+     "seance": 1
+    },
+    {
+     "id": "t6-e2",
+     "titre": "Période du bras",
+     "enonce": "L'angle du bras est θ(t) = (π/4) cos(2t). Quelle est la période de θ ?",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "période",
+       "valeur": 3.141592653589793,
+       "tol": 0.006,
+       "affiche": "3,141…"
+      }
+     ],
+     "correction": [
+      "cos(2(t + T)) = cos(2t + 2T) : il faut 2T = 2π.",
+      "T = π = 3,141… Tape pi dans la case."
+     ],
+     "indice": "",
+     "seance": 1
+    },
+    {
+     "id": "t6-e3",
+     "titre": "Équation cos x = 1/2",
+     "enonce": "Résoudre cos x = 1/2 sur [0 ; 2π[.",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "plus petite",
+       "valeur": 1.0471975511965976,
+       "tol": 0.006,
+       "affiche": "1,047…"
+      },
+      {
+       "type": "nombre",
+       "label": "plus grande",
+       "valeur": 5.235987755982989,
+       "tol": 0.006,
+       "affiche": "5,235…"
+      }
+     ],
+     "correction": [
+      "cos(π/3) = 1/2.",
+      "Sur le cercle, l'autre solution est symétrique : −π/3, soit 5π/3 dans [0 ; 2π[."
+     ],
+     "indice": "",
+     "seance": 1
+    },
+    {
+     "id": "t6-e4",
+     "titre": "Parité",
+     "enonce": "f(x) = x sin x. f est-elle paire, impaire, ou ni l'une ni l'autre ?",
+     "champs": [
+      {
+       "type": "choix",
+       "label": "f est",
+       "options": [
+        "paire",
+        "impaire",
+        "ni l'une ni l'autre"
+       ],
+       "bon": 0
+      }
+     ],
+     "correction": [
+      "f(−x) = (−x) sin(−x) = (−x)(−sin x) = x sin x = f(x).",
+      "f est paire."
+     ],
+     "indice": "",
+     "seance": 1
+    },
+    {
+     "id": "t6-e5",
+     "titre": "Vitesse angulaire",
+     "enonce": "θ(t) = (π/4) cos(2t). Calculer θ'(t) et la plus grande valeur de |θ'(t)|.",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "max |θ'|",
+       "valeur": 1.5707963267948966,
+       "unite": "rad/s",
+       "tol": 0.006,
+       "affiche": "1,570…"
+      },
+      {
+       "type": "nombre",
+       "label": "premier instant",
+       "valeur": 0.7853981633974483,
+       "unite": "s",
+       "tol": 0.006,
+       "affiche": "0,785…"
+      }
+     ],
+     "correction": [
+      "θ'(t) = (π/4) × (−2 sin(2t)) = −(π/2) sin(2t).",
+      "|sin(2t)| ≤ 1 : |θ'(t)| ≤ π/2, atteint quand sin(2t) = ±1.",
+      "Premier instant : 2t = π/2, t = π/4."
+     ],
+     "indice": "",
+     "seance": 2
+    },
+    {
+     "id": "t6-e6",
+     "titre": "Limite classique",
+     "enonce": "Limite en 0 de sin(x)/x ?",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "limite",
+       "valeur": 1,
+       "tol": 1e-09,
+       "affiche": "1"
+      }
+     ],
+     "correction": [
+      "Taux de variation de sin entre 0 et x.",
+      "La limite est sin'(0) = cos 0 = 1."
+     ],
+     "indice": "",
+     "seance": 2
+    },
+    {
+     "id": "t6-e7",
+     "titre": "Équation sin x = √2/2",
+     "enonce": "Résoudre sin x = √2/2 sur ]−π ; π].",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "plus petite",
+       "valeur": 0.7853981633974483,
+       "tol": 0.006,
+       "affiche": "0,785…"
+      },
+      {
+       "type": "nombre",
+       "label": "plus grande",
+       "valeur": 2.356194490192345,
+       "tol": 0.006,
+       "affiche": "2,356…"
+      }
+     ],
+     "correction": [
+      "sin(π/4) = √2/2.",
+      "sin(π − x) = sin x : l'autre solution est π − π/4 = 3π/4."
+     ],
+     "indice": "",
+     "seance": 2
+    },
+    {
+     "id": "t6-e8",
+     "titre": "Dérivée de cos²",
+     "enonce": "f(x) = cos² x. Calculer f'(π/4).",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "f'(π/4)",
+       "valeur": -1,
+       "tol": 1e-09,
+       "affiche": "−1"
+      }
+     ],
+     "correction": [
+      "(u²)' = 2u'u avec u = cos, u' = −sin.",
+      "f'(x) = −2 sin x cos x.",
+      "f'(π/4) = −2 × √2/2 × √2/2 = −1."
+     ],
+     "indice": "",
+     "seance": 2
+    }
+   ],
+   "fiche": [
+    "cos' = −sin ; sin' = cos ; (cos(ax + b))' = −a sin(ax + b) ; (sin(ax + b))' = a cos(ax + b).",
+    "cos est paire, sin est impaire ; période 2π. cos(ωt) a pour période 2π/ω.",
+    "cos x = cos a ⇔ x = a + 2kπ ou x = −a + 2kπ.",
+    "sin x = sin a ⇔ x = a + 2kπ ou x = π − a + 2kπ.",
+    "sin(x)/x → 1 en 0.",
+    "cos(π/6) = √3/2, cos(π/4) = √2/2, cos(π/3) = 1/2 ; sin(π/6) = 1/2, sin(π/4) = √2/2, sin(π/3) = √3/2."
+   ],
+   "code": [
+    "angle_bras(t) = (π/4) cos(2t)",
+    "vitesse_angulaire(t) avec la formule de la dérivée",
+    "instant_max(pas) : premier t de [0 ; π/2] où |vitesse_angulaire| est maximale"
+   ],
+   "reussite": "Dériver une fonction trigonométrique, résoudre cos x = a ou sin x = a sur un intervalle.",
+   "fichier": "terminale6.py",
+   "nom": "T6",
+   "squelette": "\"\"\"Module T6 : le bras oscillant, theta(t) = (pi/4) cos(2t).\n\nVérifie avec :  python -m robot_maths verifier T6\n\"\"\"\nimport math\n\n\ndef angle_bras(t):\n    \"\"\"theta(t) = (pi/4) cos(2t), en radians.\"\"\"\n    raise NotImplementedError\n\n\ndef vitesse_angulaire(t):\n    \"\"\"theta'(t), avec la formule de la dérivée trouvée à la main.\"\"\"\n    raise NotImplementedError\n\n\ndef instant_max(pas):\n    \"\"\"Premier t = 0, pas, 2*pas, ... dans [0 ; pi/2] où |vitesse_angulaire(t)| est la plus grande.\"\"\"\n    raise NotImplementedError\n\n\nif __name__ == \"__main__\":\n    # Tracer angle_bras et vitesse_angulaire sur [0 ; 2pi] avec matplotlib.\n    pass\n"
+  },
+  {
+   "n": 6,
+   "court": "Moteur",
+   "titre": "Primitives et équations différentielles",
+   "robot": "Refroidissement du moteur",
+   "chapitres": "Primitives, équations y' = f, y' = ay, y' = ay + b, condition initiale, méthode d'Euler",
+   "duree": "1 semaine et demie",
+   "exercices": [
+    {
+     "id": "t7-e1",
+     "titre": "Primitive d'un polynôme",
+     "enonce": "F est la primitive de f(x) = 3x² + 2x telle que F(0) = 0. Calculer F(1).",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "F(1)",
+       "valeur": 2,
+       "tol": 1e-09,
+       "affiche": "2"
+      }
+     ],
+     "correction": [
+      "F(x) = x³ + x² + c, et F(0) = 0 donne c = 0.",
+      "F(1) = 1 + 1 = 2."
+     ],
+     "indice": "",
+     "seance": 1
+    },
+    {
+     "id": "t7-e2",
+     "titre": "y' = ay",
+     "enonce": "y' = −0,1y avec y(0) = 50. Calculer y(10).",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "y(10)",
+       "valeur": 18.393972058572118,
+       "tol": 0.1,
+       "affiche": "18,393…"
+      }
+     ],
+     "correction": [
+      "Solutions de y' = ay : y(t) = C e^{at}.",
+      "y(0) = C = 50 : y(t) = 50e^{−0,1t}.",
+      "y(10) = 50e^{−1} = 18,393…"
+     ],
+     "indice": "",
+     "seance": 1
+    },
+    {
+     "id": "t7-e3",
+     "titre": "Refroidissement du moteur",
+     "enonce": "La température du moteur vérifie θ' = −0,1(θ − 20), θ(0) = 80 (°C, t en minutes). On admet θ(t) = 20 + 60e^{−0,1t}. Calculer θ(10) et la limite de θ.",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "θ(10)",
+       "valeur": 42.07276647028654,
+       "unite": "°C",
+       "tol": 0.1,
+       "affiche": "42,072…"
+      },
+      {
+       "type": "nombre",
+       "label": "limite",
+       "valeur": 20,
+       "unite": "°C",
+       "tol": 1e-09,
+       "affiche": "20"
+      }
+     ],
+     "correction": [
+      "θ(10) = 20 + 60e^{−1} = 42,072… °C.",
+      "e^{−0,1t} tend vers 0 : le moteur revient à 20 °C, la température de la pièce."
+     ],
+     "indice": "Vérifie aussi que θ(0) = 20 + 60 = 80.",
+     "seance": 1
+    },
+    {
+     "id": "t7-e4",
+     "titre": "Solution constante",
+     "enonce": "Quelle est la solution constante de y' = 2y + 6 ?",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "y =",
+       "valeur": -3,
+       "tol": 1e-09,
+       "affiche": "−3"
+      }
+     ],
+     "correction": [
+      "Constante : y' = 0, donc 0 = 2y + 6.",
+      "y = −3. Les solutions sont y(t) = C e^{2t} − 3."
+     ],
+     "indice": "",
+     "seance": 1
+    },
+    {
+     "id": "t7-e5",
+     "titre": "Primitive de e^{2x}",
+     "enonce": "F est la primitive de e^{2x} telle que F(0) = 0. Calculer F(1).",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "F(1)",
+       "valeur": 3.194528049465325,
+       "tol": 0.006,
+       "affiche": "3,194…"
+      }
+     ],
+     "correction": [
+      "Une primitive de e^{ax} est e^{ax}/a : F(x) = e^{2x}/2 + c.",
+      "F(0) = 1/2 + c = 0, c = −1/2.",
+      "F(1) = (e² − 1)/2 = 3,194…"
+     ],
+     "indice": "",
+     "seance": 2
+    },
+    {
+     "id": "t7-e6",
+     "titre": "Reconnaître u' e^{u}",
+     "enonce": "Une primitive de f(x) = 2x e^{x²} est F. Calculer F(1) − F(0).",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "F(1) − F(0)",
+       "valeur": 1.718281828459045,
+       "tol": 0.006,
+       "affiche": "1,718…"
+      }
+     ],
+     "correction": [
+      "f = u' e^{u} avec u(x) = x² : F(x) = e^{x²}.",
+      "F(1) − F(0) = e − 1 = 1,718…"
+     ],
+     "indice": "Le facteur 2x est la dérivée de x².",
+     "seance": 2
+    },
+    {
+     "id": "t7-e7",
+     "titre": "Quand le moteur est-il froid ?",
+     "enonce": "θ(t) = 20 + 60e^{−0,1t}. À partir de quel instant θ(t) ≤ 30 ?",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "t",
+       "valeur": 17.91759469228055,
+       "tol": 0.01,
+       "unite": "min",
+       "affiche": "17,917…"
+      }
+     ],
+     "correction": [
+      "60e^{−0,1t} ≤ 10 ⇔ e^{−0,1t} ≤ 1/6 ⇔ −0,1t ≤ −ln 6.",
+      "t ≥ 10 ln 6 = 17,917… min."
+     ],
+     "indice": "",
+     "seance": 2
+    },
+    {
+     "id": "t7-e8",
+     "titre": "Charge RC en équation différentielle",
+     "enonce": "La tension vérifie u' + u = 5 et u(0) = 0. Résoudre, puis calculer u(2).",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "u(2)",
+       "valeur": 4.323323583816936,
+       "unite": "V",
+       "tol": 0.006,
+       "affiche": "4,323…"
+      }
+     ],
+     "correction": [
+      "u' = −u + 5 : u(t) = C e^{−t} + 5.",
+      "u(0) = C + 5 = 0, C = −5 : u(t) = 5(1 − e^{−t}).",
+      "u(2) = 5(1 − e^{−2}) = 4,323… V."
+     ],
+     "indice": "",
+     "seance": 2
+    }
+   ],
+   "fiche": [
+    "F primitive de f : F' = f. Deux primitives diffèrent d'une constante.",
+    "Primitives : xⁿ → x^{n+1}/(n + 1) ; 1/x → ln x ; e^{ax} → e^{ax}/a ; u' e^{u} → e^{u} ; u' uⁿ → u^{n+1}/(n + 1) ; u'/u → ln u (u > 0).",
+    "y' = ay : y(t) = C e^{at}.",
+    "y' = ay + b (a ≠ 0) : y(t) = C e^{at} − b/a. La constante C vient de la condition initiale.",
+    "Euler : y(t + h) ≈ y(t) + h y'(t)."
+   ],
+   "code": [
+    "theta_exacte(t) = 20 + 60e^{−0,1t}",
+    "euler(f, y0, t_fin, pas) pour y' = f(t, y)",
+    "instant_seuil(s, pas) : premier t où θ ≤ s"
+   ],
+   "reussite": "Résoudre y' = ay + b avec une condition initiale, trouver une primitive.",
+   "fichier": "terminale7.py",
+   "nom": "T7",
+   "squelette": "\"\"\"Module T7 : refroidissement du moteur, theta' = -0,1(theta - 20), theta(0) = 80.\n\nVérifie avec :  python -m robot_maths verifier T7\n\"\"\"\nimport math\n\n\ndef theta_exacte(t):\n    \"\"\"La solution trouvée à la main : 20 + 60 e^(-0,1 t).\"\"\"\n    raise NotImplementedError\n\n\ndef euler(f, y0, t_fin, pas):\n    \"\"\"Méthode d'Euler pour y' = f(t, y), y(0) = y0 : y(t + pas) = y(t) + pas * f(t, y(t)).\n    Renvoie la valeur approchée de y(t_fin). Fais round(t_fin / pas) étapes.\"\"\"\n    raise NotImplementedError\n\n\ndef instant_seuil(s, pas):\n    \"\"\"Premier t = 0, pas, 2*pas, ... tel que theta_exacte(t) \u003c= s.\n    Conseil : calcule t = k * pas plutôt que d'ajouter pas à chaque tour.\"\"\"\n    raise NotImplementedError\n\n\nif __name__ == \"__main__\":\n    f = lambda t, y: -0.1 * (y - 20)\n    # Comparer euler(f, 80, 10, pas) à theta_exacte(10) pour pas = 1, 0.1, 0.01.\n    pass\n"
+  },
+  {
+   "n": 7,
+   "court": "Distance",
+   "titre": "Calcul intégral, distance parcourue",
+   "robot": "Distance, énergie, valeur moyenne",
+   "chapitres": "Intégrale et aire, intégrale et primitive, linéarité, relation de Chasles, positivité, intégration par parties, valeur moyenne",
+   "duree": "1 semaine et demie",
+   "exercices": [
+    {
+     "id": "t8-e1",
+     "titre": "Intégrale d'un polynôme",
+     "enonce": "Calculer ∫₀² 3t² dt.",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "intégrale",
+       "valeur": 8,
+       "tol": 1e-09,
+       "affiche": "8"
+      }
+     ],
+     "correction": [
+      "Une primitive de 3t² est t³.",
+      "[t³]₀² = 8 − 0 = 8."
+     ],
+     "indice": "",
+     "seance": 1
+    },
+    {
+     "id": "t8-e2",
+     "titre": "Distance parcourue",
+     "enonce": "La vitesse du robot est v(t) = 2t + 1 (m/s). Quelle distance parcourt-il entre t = 0 et t = 3 ?",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "distance",
+       "valeur": 12,
+       "unite": "m",
+       "tol": 1e-09,
+       "affiche": "12"
+      }
+     ],
+     "correction": [
+      "Distance = ∫₀³ v(t) dt (v ≥ 0).",
+      "Primitive t² + t : (9 + 3) − 0 = 12 m."
+     ],
+     "indice": "",
+     "seance": 1
+    },
+    {
+     "id": "t8-e3",
+     "titre": "Valeur moyenne",
+     "enonce": "Valeur moyenne de v(t) = t² sur [0 ; 3] ?",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "moyenne",
+       "valeur": 3,
+       "tol": 1e-09,
+       "affiche": "3"
+      }
+     ],
+     "correction": [
+      "μ = (1/(3 − 0)) ∫₀³ t² dt.",
+      "∫₀³ t² dt = 27/3 = 9, donc μ = 9/3 = 3."
+     ],
+     "indice": "",
+     "seance": 1
+    },
+    {
+     "id": "t8-e4",
+     "titre": "Intégrale de exp",
+     "enonce": "Calculer ∫₀¹ eˣ dx.",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "intégrale",
+       "valeur": 1.718281828459045,
+       "tol": 0.006,
+       "affiche": "1,718…"
+      }
+     ],
+     "correction": [
+      "[eˣ]₀¹ = e − 1 = 1,718…"
+     ],
+     "indice": "",
+     "seance": 1
+    },
+    {
+     "id": "t8-e5",
+     "titre": "Aire entre deux courbes",
+     "enonce": "Aire du domaine entre y = x et y = x² pour x ∈ [0 ; 1] ?",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "aire",
+       "valeur": 0.16666666666666666,
+       "unite": "u.a.",
+       "tol": 0.006,
+       "affiche": "0,166…"
+      }
+     ],
+     "correction": [
+      "Sur [0 ; 1], x ≥ x² : aire = ∫₀¹ (x − x²) dx.",
+      "[x²/2 − x³/3]₀¹ = 1/2 − 1/3 = 1/6."
+     ],
+     "indice": "",
+     "seance": 2
+    },
+    {
+     "id": "t8-e6",
+     "titre": "Intégration par parties",
+     "enonce": "Calculer ∫₀¹ x eˣ dx.",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "intégrale",
+       "valeur": 1,
+       "tol": 1e-09,
+       "affiche": "1"
+      }
+     ],
+     "correction": [
+      "u = x, v' = eˣ : u' = 1, v = eˣ.",
+      "∫ = [x eˣ]₀¹ − ∫₀¹ eˣ dx = e − (e − 1) = 1."
+     ],
+     "indice": "∫ u v' = [uv] − ∫ u' v.",
+     "seance": 2
+    },
+    {
+     "id": "t8-e7",
+     "titre": "Intégrale de 1/x",
+     "enonce": "Calculer ∫₁ᵉ (1/x) dx.",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "intégrale",
+       "valeur": 1,
+       "tol": 1e-09,
+       "affiche": "1"
+      }
+     ],
+     "correction": [
+      "Une primitive de 1/x sur ]0 ; +∞[ est ln x.",
+      "ln e − ln 1 = 1."
+     ],
+     "indice": "",
+     "seance": 2
+    },
+    {
+     "id": "t8-e8",
+     "titre": "Démarrage en douceur",
+     "enonce": "v(t) = 3(1 − e^{−t}). Distance parcourue entre 0 et 2 s ?",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "distance",
+       "valeur": 3.4060058497098384,
+       "unite": "m",
+       "tol": 0.006,
+       "affiche": "3,406…"
+      }
+     ],
+     "correction": [
+      "Primitive : 3(t + e^{−t}).",
+      "3(2 + e^{−2}) − 3(0 + 1) = 3(1 + e^{−2}) = 3,406… m."
+     ],
+     "indice": "",
+     "seance": 2
+    },
+    {
+     "id": "t8-e9",
+     "titre": "Reconnaître u'u",
+     "enonce": "Calculer ∫₀² ln(x + 1)/(x + 1) dx (bac 2026).",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "intégrale",
+       "valeur": 0.603474480406291,
+       "tol": 0.006,
+       "affiche": "0,603…"
+      }
+     ],
+     "correction": [
+      "u(x) = ln(x + 1), u'(x) = 1/(x + 1) : l'intégrande est u' u, de primitive u²/2.",
+      "[(ln(x + 1))²/2]₀² = (ln 3)²/2 = 0,603…"
+     ],
+     "indice": "",
+     "seance": 2
+    }
+   ],
+   "fiche": [
+    "f continue et positive : ∫ₐᵇ f est l'aire sous la courbe (en u.a.).",
+    "∫ₐᵇ f(x) dx = F(b) − F(a) avec F une primitive de f.",
+    "Chasles : ∫ₐᵇ + ∫ᵇᶜ = ∫ₐᶜ. Linéarité. Si f ≤ g sur [a ; b], ∫ f ≤ ∫ g.",
+    "Aire entre deux courbes (f ≥ g) : ∫ₐᵇ (f − g).",
+    "Intégration par parties : ∫ₐᵇ u v' = [uv]ₐᵇ − ∫ₐᵇ u' v.",
+    "Valeur moyenne : (1/(b − a)) ∫ₐᵇ f. Distance = ∫ de la vitesse."
+   ],
+   "code": [
+    "rectangles(f, a, b, n)",
+    "trapezes(f, a, b, n)",
+    "valeur_moyenne(f, a, b, n)"
+   ],
+   "reussite": "Calculer une intégrale avec une primitive ou par parties, interpréter une aire ou une valeur moyenne.",
+   "fichier": "terminale8.py",
+   "nom": "T8",
+   "squelette": "\"\"\"Module T8 : distance parcourue, intégrales approchées.\n\nVérifie avec :  python -m robot_maths verifier T8\n\"\"\"\nimport math\n\n\ndef rectangles(f, a, b, n):\n    \"\"\"Somme des n rectangles à gauche : h * (f(a) + f(a + h) + ... + f(a + (n-1)h)), h = (b - a)/n.\"\"\"\n    raise NotImplementedError\n\n\ndef trapezes(f, a, b, n):\n    \"\"\"Méthode des trapèzes avec n trapèzes.\"\"\"\n    raise NotImplementedError\n\n\ndef valeur_moyenne(f, a, b, n):\n    \"\"\"Valeur moyenne de f sur [a ; b], avec trapezes.\"\"\"\n    raise NotImplementedError\n\n\nif __name__ == \"__main__\":\n    v = lambda t: 2 * t + 1\n    # Distance entre 0 et 3 s : comparer rectangles et trapezes à 12 pour n = 10, 100, 1000.\n    pass\n"
+  },
+  {
+   "n": 8,
+   "court": "Drone",
+   "titre": "Géométrie dans l'espace, le drone",
+   "robot": "Trajectoire du drone",
+   "chapitres": "Vecteurs de l'espace, droites et plans, représentations paramétriques, produit scalaire, plan par un vecteur normal, projeté orthogonal",
+   "duree": "1 semaine et demie",
+   "exercices": [
+    {
+     "id": "t9-e1",
+     "titre": "Vecteur et distance",
+     "enonce": "Le drone part de A(1 ; 2 ; 0) et va en B(3 ; −1 ; 4). Coordonnées de AB et distance AB ?",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "x",
        "valeur": 2,
        "tol": 1e-09,
        "affiche": "2"
       },
       {
        "type": "nombre",
-       "label": "y du centre",
+       "label": "y",
        "valeur": -3,
        "tol": 1e-09,
        "affiche": "−3"
       },
       {
        "type": "nombre",
-       "label": "rayon",
+       "label": "z",
        "valeur": 4,
        "tol": 1e-09,
        "affiche": "4"
+      },
+      {
+       "type": "nombre",
+       "label": "AB",
+       "valeur": 5.385164807134504,
+       "tol": 0.006,
+       "affiche": "5,385…"
       }
      ],
      "correction": [
-      "x² − 4x = (x − 2)² − 4 et y² + 6y = (y + 3)² − 9.",
-      "(x − 2)² + (y + 3)² = 3 + 4 + 9 = 16 : centre (2 ; −3), rayon 4."
+      "AB(3 − 1 ; −1 − 2 ; 4 − 0) = (2 ; −3 ; 4).",
+      "AB = √(4 + 9 + 16) = √29 = 5,385…"
      ],
-     "indice": "Forme canonique en x, puis en y.",
-     "seance": 2
+     "indice": "",
+     "seance": 1
     },
     {
-     "id": "m7-e7",
-     "titre": "Droite par un vecteur directeur",
-     "enonce": "La droite passe par (1 ; 1) et a pour vecteur directeur (2 ; 5). Son équation s'écrit 5x − 2y + c = 0 : trouver c.",
+     "id": "t9-e2",
+     "titre": "Orthogonalité",
+     "enonce": "u(1 ; 2 ; −1) et v(3 ; 0 ; 3). Calculer u · v.",
      "champs": [
       {
        "type": "nombre",
-       "label": "c",
-       "valeur": -3,
+       "label": "u · v",
+       "valeur": 0,
        "tol": 1e-09,
-       "affiche": "−3"
-      }
-     ],
-     "correction": [
-      "Un vecteur normal est (5 ; −2), orthogonal à (2 ; 5).",
-      "5 − 2 + c = 0, donc c = −3."
-     ],
-     "indice": "",
-     "seance": 2
-    },
-    {
-     "id": "m7-e8",
-     "titre": "Distance à l'origine",
-     "enonce": "Calculer la distance du point O(0 ; 0) au mur 3x + 4y − 20 = 0.",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "distance",
-       "valeur": 4,
-       "tol": 1e-09,
-       "affiche": "4"
-      }
-     ],
-     "correction": [
-      "d = |ax + by + c| / √(a² + b²) = |−20| / 5 = 4."
-     ],
-     "indice": "",
-     "seance": 2
-    },
-    {
-     "id": "m7-e9",
-     "titre": "Sur le bord",
-     "enonce": "Le point Q(5 ; 1) est-il dans la zone (x − 2)² + (y − 1)² ≤ 9 ?",
-     "champs": [
-      {
-       "type": "choix",
-       "label": "Q est",
-       "options": [
-        "dans la zone",
-        "sur le bord",
-        "hors de la zone"
-       ],
-       "bon": 1
-      }
-     ],
-     "correction": [
-      "(5 − 2)² + 0² = 9 = 3² : Q est exactement sur le cercle."
-     ],
-     "indice": "",
-     "seance": 2
-    },
-    {
-     "id": "m7-e10",
-     "titre": "Pied du mur",
-     "enonce": "Où le mur 3x + 4y − 20 = 0 coupe-t-il l'axe des abscisses ?",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "x",
-       "valeur": 6.666666666666667,
-       "tol": 0.005,
-       "affiche": "6,666…"
-      }
-     ],
-     "correction": [
-      "y = 0 : 3x = 20, x = 20/3 = 6,666…"
-     ],
-     "indice": "",
-     "seance": 2
-    }
-   ],
-   "fiche": [
-    "Droite ax + by + c = 0 : vecteur normal n(a ; b), vecteur directeur (−b ; a).",
-    "Cercle de centre (x₀ ; y₀) et de rayon r : (x − x₀)² + (y − y₀)² = r².",
-    "Point dans le disque : (x − x₀)² + (y − y₀)² \u003c r².",
-    "Distance d'un point à une droite : |ax + by + c| / √(a² + b²).",
-    "Projeté H de R : H = R + t·n, t trouvé en écrivant que H est sur la droite.",
-    "Parabole y = ax² + bx + c : sommet d'abscisse −b/(2a)."
-   ],
-   "code": [
-    "dans_zone(P, centre, rayon)",
-    "distance_point_droite(P, a, b, c), qui renvoie 2 pour R et le mur",
-    "Le robot avance et affiche l'instant où il détecte le mur"
-   ],
-   "reussite": "Écrire l'équation d'un cercle et d'une droite par un vecteur normal, savoir si un point est dans une zone.",
-   "fichier": "module7.py",
-   "squelette": "\"\"\"Module 7 : zone de détection et mur.\n\nVérifie avec :  python -m robot_maths verifier 7\n\"\"\"\nimport math\n\n\ndef dans_zone(P, centre, rayon):\n    \"\"\"True si P est dans le disque (bord compris), False sinon.\"\"\"\n    raise NotImplementedError\n\n\ndef distance_point_droite(P, a, b, c):\n    \"\"\"Distance de P à la droite ax + by + c = 0 : |ax + by + c| / √(a² + b²).\"\"\"\n    raise NotImplementedError\n\n\ndef projete(P, a, b, c):\n    \"\"\"Projeté orthogonal H de P sur la droite ax + by + c = 0 (H = P + t·n).\"\"\"\n    raise NotImplementedError\n\n\ndef instant_detection(depart, direction, rayon, mur, pas):\n    \"\"\"Le robot part de depart et avance de direction × t (t = 0, pas, 2*pas, ...).\n\n    mur = (a, b, c). Renvoie le premier t où la distance au mur est \u003c= rayon.\n    \"\"\"\n    raise NotImplementedError\n\n\nif __name__ == \"__main__\":\n    # Afficher : « mur détecté à t = ... s ».\n    pass\n"
-  },
-  {
-   "n": 8,
-   "titre": "Probabilités conditionnelles, fiabilité",
-   "robot": "Fiabilité des capteurs",
-   "chapitres": "Probabilité conditionnelle, arbres, probabilités totales, indépendance, répétition",
-   "duree": "1 semaine",
-   "exercices": [
-    {
-     "id": "m8-e1",
-     "titre": "L'arbre pondéré",
-     "enonce": "Obstacle O avec P(O) = 0,1. Le capteur détecte (D) avec P_{O}(D) = 0,95, et donne une fausse alarme avec P_{Ō}(D) = 0,08. Calculer P(O ∩ D) et P(Ō ∩ D).",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "P(O ∩ D)",
-       "valeur": 0.095,
-       "tol": 0.0001,
-       "affiche": "0,095"
-      },
-      {
-       "type": "nombre",
-       "label": "P(Ō ∩ D)",
-       "valeur": 0.07200000000000001,
-       "tol": 0.0001,
-       "affiche": "0,072"
-      }
-     ],
-     "correction": [
-      "Premier niveau : O (0,1) et Ō (0,9).",
-      "Second niveau : D sachant O (0,95), D sachant Ō (0,08).",
-      "P(O ∩ D) = 0,1 × 0,95 = 0,095 ; P(Ō ∩ D) = 0,9 × 0,08 = 0,072."
-     ],
-     "indice": "On multiplie le long d'une branche.",
-     "seance": 1
-    },
-    {
-     "id": "m8-e2",
-     "titre": "Probabilités totales",
-     "enonce": "Avec le même arbre, calculer P(D).",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "P(D)",
-       "valeur": 0.167,
-       "tol": 0.0001,
-       "affiche": "0,167"
-      }
-     ],
-     "correction": [
-      "O et Ō forment une partition : P(D) = P(O ∩ D) + P(Ō ∩ D).",
-      "0,095 + 0,072 = 0,167."
-     ],
-     "indice": "",
-     "seance": 1
-    },
-    {
-     "id": "m8-e3",
-     "titre": "Vrai obstacle quand ça sonne ?",
-     "enonce": "Le capteur déclenche. Quelle est la probabilité qu'il y ait vraiment un obstacle ?",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "P_{D}(O)",
-       "valeur": 0.5688622754491017,
-       "tol": 0.005,
-       "affiche": "0,568…"
+       "affiche": "0"
       },
       {
        "type": "choix",
-       "label": "commentaire",
+       "label": "u et v sont",
        "options": [
-        "le capteur est fiable à 95 %, donc l'alarme aussi",
-        "les obstacles sont rares : beaucoup d'alarmes sont fausses",
-        "le calcul est faux, c'est 0,95"
-       ],
-       "bon": 1
-      }
-     ],
-     "correction": [
-      "P_{D}(O) = P(O ∩ D) / P(D) = 0,095 / 0,167 = 0,568…",
-      "Environ une alarme sur deux est fausse : il y a 9 fois plus de situations sans obstacle."
-     ],
-     "indice": "",
-     "seance": 1
-    },
-    {
-     "id": "m8-e4",
-     "titre": "Au moins une fausse alarme",
-     "enonce": "Sans obstacle, on fait 4 mesures indépendantes. Probabilité d'au moins une fausse alarme ?",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "probabilité",
-       "valeur": 0.2836070399999999,
-       "tol": 0.004,
-       "affiche": "0,283…"
-      }
-     ],
-     "correction": [
-      "Contraire : aucune fausse alarme, probabilité 0,92⁴.",
-      "1 − 0,92⁴ = 0,283…"
-     ],
-     "indice": "« Au moins une » : passe par l'événement contraire.",
-     "seance": 1
-    },
-    {
-     "id": "m8-e5",
-     "titre": "Deux capteurs",
-     "enonce": "Deux capteurs indépendants, sans obstacle : probabilité qu'ils donnent tous les deux une fausse alarme ?",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "probabilité",
-       "valeur": 0.0064,
-       "tol": 1e-05,
-       "affiche": "0,006…"
-      }
-     ],
-     "correction": [
-      "Indépendance : P(A ∩ B) = P(A) × P(B) = 0,08 × 0,08 = 0,0064."
-     ],
-     "indice": "",
-     "seance": 1
-    },
-    {
-     "id": "m8-e6",
-     "titre": "Le capteur se tait",
-     "enonce": "Calculer P(D̄), puis la probabilité d'un obstacle quand le capteur ne déclenche pas.",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "P(D̄)",
-       "valeur": 0.833,
-       "tol": 0.0001,
-       "affiche": "0,833"
-      },
-      {
-       "type": "nombre",
-       "label": "P_{D̄}(O)",
-       "valeur": 0.006002400960384159,
-       "tol": 0.0003,
-       "affiche": "0,006…"
-      }
-     ],
-     "correction": [
-      "P(D̄) = 1 − 0,167 = 0,833.",
-      "P_{D̄}(O) = 0,1 × 0,05 / 0,833 = 0,0060… : le silence est rassurant."
-     ],
-     "indice": "",
-     "seance": 2
-    },
-    {
-     "id": "m8-e7",
-     "titre": "Indépendance",
-     "enonce": "P(A) = 0,3, P(B) = 0,5 et P(A ∩ B) = 0,15. A et B sont-ils indépendants ?",
-     "champs": [
-      {
-       "type": "choix",
-       "label": "indépendants ?",
-       "options": [
-        "oui",
-        "non"
+        "orthogonaux",
+        "colinéaires",
+        "ni l'un ni l'autre"
        ],
        "bon": 0
       }
      ],
      "correction": [
-      "P(A) × P(B) = 0,15 = P(A ∩ B) : indépendants."
-     ],
-     "indice": "",
-     "seance": 2
-    },
-    {
-     "id": "m8-e8",
-     "titre": "Probabilité conditionnelle",
-     "enonce": "P(A ∩ B) = 0,12 et P(B) = 0,4. Calculer P_{B}(A).",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "P_{B}(A)",
-       "valeur": 0.3,
-       "tol": 1e-06,
-       "affiche": "0,3"
-      }
-     ],
-     "correction": [
-      "P_{B}(A) = 0,12 / 0,4 = 0,3."
-     ],
-     "indice": "",
-     "seance": 2
-    },
-    {
-     "id": "m8-e9",
-     "titre": "Trois mesures",
-     "enonce": "Chaque mesure est juste avec la probabilité 0,95, indépendamment. Probabilité que exactement 2 mesures sur 3 soient justes ?",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "probabilité",
-       "valeur": 0.135375,
-       "tol": 0.001,
-       "affiche": "0,135…"
-      }
-     ],
-     "correction": [
-      "Trois chemins de l'arbre : JJF, JFJ, FJJ.",
-      "3 × 0,95² × 0,05 = 0,1353…"
-     ],
-     "indice": "",
-     "seance": 2
-    }
-   ],
-   "fiche": [
-    "P_{A}(B) = P(A ∩ B) / P(A).",
-    "Arbre : on multiplie le long d'une branche, on additionne les branches qui mènent au même événement.",
-    "Probabilités totales : P(B) = P(A ∩ B) + P(Ā ∩ B).",
-    "« À l'envers » : P_{B}(A) = P(A ∩ B) / P(B).",
-    "A et B indépendants ⇔ P(A ∩ B) = P(A) × P(B).",
-    "« Au moins un » : 1 − P(aucun)."
-   ],
-   "code": [
-    "Simulation de 100 000 situations avec random",
-    "Fréquence de « vrai obstacle quand le capteur déclenche », comparée à 0,57",
-    "Simulation de 4 mesures successives"
-   ],
-   "reussite": "Construire un arbre, appliquer les probabilités totales, calculer une probabilité conditionnelle à l'envers.",
-   "fichier": "module8.py",
-   "squelette": "\"\"\"Module 8 : fiabilité des capteurs.\n\nVérifie avec :  python -m robot_maths verifier 8\n\"\"\"\nimport random\n\n\ndef proba_au_moins_une(p, k):\n    \"\"\"Probabilité d'au moins un succès en k épreuves indépendantes de probabilité p.\"\"\"\n    raise NotImplementedError\n\n\ndef frequence_vrai_obstacle(n):\n    \"\"\"Simule n situations : obstacle avec probabilité 0,1 ; détection 0,95 s'il y en a un,\n    fausse alarme 0,08 sinon. Renvoie la fréquence des obstacles parmi les situations\n    où le capteur a déclenché.\n    \"\"\"\n    raise NotImplementedError\n\n\nif __name__ == \"__main__\":\n    # Comparer frequence_vrai_obstacle(100000) au calcul à la main.\n    # Simuler 4 mesures successives sans obstacle, beaucoup de fois, et compter\n    # la fréquence d'« au moins une fausse alarme ».\n    pass\n"
-  },
-  {
-   "n": 9,
-   "titre": "Variables aléatoires, durée de trajet",
-   "robot": "Durée de trajet aléatoire",
-   "chapitres": "Loi, espérance, variance, écart type, linéarité, König-Huygens, simulation",
-   "duree": "1 semaine",
-   "exercices": [
-    {
-     "id": "m9-e1",
-     "titre": "Une loi valide",
-     "enonce": "Le détour X vaut 0 s (probabilité 0,6), 2 s (0,3) ou 5 s (0,1). Calculer la somme des probabilités.",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "somme",
-       "valeur": 1,
-       "tol": 1e-06,
-       "affiche": "1"
-      }
-     ],
-     "correction": [
-      "0,6 + 0,3 + 0,1 = 1 : c'est bien une loi de probabilité."
+      "u · v = 1 × 3 + 2 × 0 + (−1) × 3 = 0.",
+      "Produit scalaire nul : orthogonaux."
      ],
      "indice": "",
      "seance": 1
     },
     {
-     "id": "m9-e2",
-     "titre": "Espérance",
-     "enonce": "Calculer E(X) pour la même loi.",
+     "id": "t9-e3",
+     "titre": "Équation d'un plan",
+     "enonce": "Le plan passe par A(1 ; 0 ; 2) et a pour vecteur normal n(2 ; −1 ; 3). Son équation est 2x − y + 3z + d = 0 : trouver d.",
      "champs": [
       {
        "type": "nombre",
-       "label": "E(X)",
-       "valeur": 1.1,
-       "tol": 1e-06,
-       "unite": "s",
-       "affiche": "1,1"
+       "label": "d",
+       "valeur": -8,
+       "tol": 1e-09,
+       "affiche": "−8"
       }
      ],
      "correction": [
-      "E(X) = Σ xᵢ pᵢ = 0 × 0,6 + 2 × 0,3 + 5 × 0,1 = 1,1 s.",
-      "En moyenne, sur beaucoup de trajets, le détour dure 1,1 s."
+      "A est dans le plan : 2 × 1 − 0 + 3 × 2 + d = 0.",
+      "8 + d = 0, d = −8."
      ],
      "indice": "",
      "seance": 1
     },
     {
-     "id": "m9-e3",
-     "titre": "Variance et écart type",
-     "enonce": "Calculer E(X²), V(X) avec la formule de König-Huygens, puis σ(X).",
+     "id": "t9-e4",
+     "titre": "Représentation paramétrique",
+     "enonce": "La droite passe par A(1 ; 2 ; 3) et a pour vecteur directeur u(2 ; 0 ; −1). Point de paramètre t = 2 ?",
      "champs": [
       {
        "type": "nombre",
-       "label": "E(X²)",
-       "valeur": 3.7,
-       "tol": 1e-06,
-       "affiche": "3,7"
-      },
-      {
-       "type": "nombre",
-       "label": "V(X)",
-       "valeur": 2.49,
-       "tol": 0.0001,
-       "affiche": "2,49"
-      },
-      {
-       "type": "nombre",
-       "label": "σ(X)",
-       "valeur": 1.57797338380595,
-       "unite": "s",
-       "tol": 0.006,
-       "affiche": "1,577…"
-      }
-     ],
-     "correction": [
-      "E(X²) = 0² × 0,6 + 2² × 0,3 + 5² × 0,1 = 1,2 + 2,5 = 3,7.",
-      "V(X) = E(X²) − E(X)² = 3,7 − 1,21 = 2,49.",
-      "σ(X) = √2,49 = 1,577… s."
-     ],
-     "indice": "",
-     "seance": 1
-    },
-    {
-     "id": "m9-e4",
-     "titre": "Durée du trajet",
-     "enonce": "Le trajet dure Y = 10 + 3X. Calculer E(Y) et V(Y).",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "E(Y)",
-       "valeur": 13.3,
-       "tol": 1e-06,
-       "unite": "s",
-       "affiche": "13,3"
-      },
-      {
-       "type": "nombre",
-       "label": "V(Y)",
-       "valeur": 22.410000000000004,
-       "tol": 0.0001,
-       "affiche": "22,41"
-      }
-     ],
-     "correction": [
-      "E(aX + b) = aE(X) + b : E(Y) = 10 + 3 × 1,1 = 13,3 s.",
-      "V(aX + b) = a² V(X) : V(Y) = 9 × 2,49 = 22,41."
-     ],
-     "indice": "",
-     "seance": 1
-    },
-    {
-     "id": "m9-e5",
-     "titre": "Jeu de dé",
-     "enonce": "On lance un dé équilibré : on gagne 6 points sur un 6 et on perd 1 point sinon. Calculer E(X).",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "E(X)",
-       "valeur": 0.16666666666666666,
-       "tol": 0.002,
-       "affiche": "0,166…"
-      }
-     ],
-     "correction": [
-      "E(X) = 6 × 1/6 + (−1) × 5/6 = 1/6.",
-      "1/6 = 0,166… : le jeu est favorable."
-     ],
-     "indice": "",
-     "seance": 2
-    },
-    {
-     "id": "m9-e6",
-     "titre": "Probabilité manquante",
-     "enonce": "X prend les valeurs 1, 2 et 3 avec les probabilités 0,2, p et 0,5. Trouver p puis E(X).",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "p",
-       "valeur": 0.3,
-       "tol": 1e-06,
-       "affiche": "0,3"
-      },
-      {
-       "type": "nombre",
-       "label": "E(X)",
-       "valeur": 2.3,
-       "tol": 1e-06,
-       "affiche": "2,3"
-      }
-     ],
-     "correction": [
-      "0,2 + p + 0,5 = 1, donc p = 0,3.",
-      "E(X) = 0,2 + 0,6 + 1,5 = 2,3."
-     ],
-     "indice": "",
-     "seance": 2
-    },
-    {
-     "id": "m9-e7",
-     "titre": "Linéarité",
-     "enonce": "E(X) = 4 et V(X) = 1,5. Calculer E(2X − 3) et V(2X − 3).",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "E(2X − 3)",
+       "label": "x",
        "valeur": 5,
        "tol": 1e-09,
        "affiche": "5"
       },
       {
        "type": "nombre",
-       "label": "V(2X − 3)",
-       "valeur": 6,
-       "tol": 1e-06,
-       "affiche": "6"
-      }
-     ],
-     "correction": [
-      "E(2X − 3) = 2 × 4 − 3 = 5.",
-      "V(2X − 3) = 2² × 1,5 = 6 : la constante ne change pas la dispersion."
-     ],
-     "indice": "",
-     "seance": 2
-    },
-    {
-     "id": "m9-e8",
-     "titre": "Jeu équitable",
-     "enonce": "X vaut a avec la probabilité 0,25 et −2 avec la probabilité 0,75. Pour quel a le jeu est-il équitable (E(X) = 0) ?",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "a",
-       "valeur": 6,
-       "tol": 1e-06,
-       "affiche": "6"
-      }
-     ],
-     "correction": [
-      "0,25a − 1,5 = 0, donc a = 6."
-     ],
-     "indice": "",
-     "seance": 2
-    },
-    {
-     "id": "m9-e9",
-     "titre": "Probabilité d'un événement",
-     "enonce": "Avec la loi du détour (0 : 0,6 ; 2 : 0,3 ; 5 : 0,1), calculer P(X ≥ 2).",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "P(X ≥ 2)",
-       "valeur": 0.4,
-       "tol": 1e-06,
-       "affiche": "0,4"
-      }
-     ],
-     "correction": [
-      "P(X = 2) + P(X = 5) = 0,3 + 0,1 = 0,4."
-     ],
-     "indice": "",
-     "seance": 2
-    }
-   ],
-   "fiche": [
-    "Loi : les pᵢ sont positives et leur somme vaut 1.",
-    "E(X) = Σ xᵢ pᵢ.",
-    "V(X) = E(X²) − E(X)² (König-Huygens) ; σ(X) = √V(X).",
-    "E(aX + b) = aE(X) + b ; V(aX + b) = a² V(X).",
-    "Sur beaucoup de simulations, la moyenne observée se rapproche de E(X)."
-   ],
-   "code": [
-    "Simulation de 10 000 trajets avec random.choices",
-    "Moyenne et écart type observés, comparés à 1,1 et 1,577…",
-    "Effet de la taille de l'échantillon : 100, 1 000 puis 10 000 trajets"
-   ],
-   "reussite": "Calculer espérance, variance et écart type à partir d'un tableau de loi.",
-   "fichier": "module9.py",
-   "squelette": "\"\"\"Module 9 : durée de trajet aléatoire.\n\nVérifie avec :  python -m robot_maths verifier 9\n\"\"\"\nimport random\n\n\ndef esperance(valeurs, probas):\n    raise NotImplementedError\n\n\ndef variance(valeurs, probas):\n    \"\"\"Avec la formule de König-Huygens.\"\"\"\n    raise NotImplementedError\n\n\ndef ecart_type(valeurs, probas):\n    raise NotImplementedError\n\n\ndef simuler_trajets(n):\n    \"\"\"Liste de n durées de détour tirées avec random.choices([0, 2, 5], [0.6, 0.3, 0.1]).\"\"\"\n    raise NotImplementedError\n\n\nif __name__ == \"__main__\":\n    # Moyenne et écart type observés pour 100, 1 000 puis 10 000 trajets.\n    pass\n"
-  },
-  {
-   "n": 10,
-   "titre": "Synthèse, robot complet",
-   "robot": "Robot complet, sujets chronométrés",
-   "chapitres": "Tous les chapitres, sujets d'entraînement",
-   "duree": "2 semaines",
-   "exercices": [
-    {
-     "id": "m10-e1",
-     "titre": "Capteur (module 0)",
-     "enonce": "Le capteur renvoie n = 307. Avec V = 5n/1023 et d = 40V − 20, calculer d.",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "d",
-       "valeur": 40.019550342130984,
-       "tol": 0.05,
-       "unite": "cm",
-       "affiche": "40,019…"
-      }
-     ],
-     "correction": [
-      "V = 1535/1023 = 1,500… V.",
-      "d = 40V − 20 = 40,019… cm."
-     ],
-     "indice": "",
-     "seance": 1
-    },
-    {
-     "id": "m10-e2",
-     "titre": "Batterie (module 1)",
-     "enonce": "Modèle B : vₙ = 100 × 0,98ⁿ. Charge restante au cycle 30 ?",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "v_{30}",
-       "valeur": 54.54843193824369,
-       "tol": 0.02,
-       "unite": "%",
-       "affiche": "54,548…"
-      }
-     ],
-     "correction": [
-      "100 × 0,98^{30} = 54,548… %."
-     ],
-     "indice": "",
-     "seance": 1
-    },
-    {
-     "id": "m10-e3",
-     "titre": "Freinage (module 2)",
-     "enonce": "d(v) = 0,1v + 0,5v². L'obstacle est à 4,8 m : quelle vitesse maximale ?",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "v max",
-       "valeur": 3,
-       "tol": 1e-06,
-       "unite": "m/s",
-       "affiche": "3"
-      }
-     ],
-     "correction": [
-      "0,5v² + 0,1v − 4,8 ≤ 0 : Δ = 0,01 + 9,6 = 9,61 = 3,1².",
-      "Racine positive : (−0,1 + 3,1)/1 = 3 m/s."
-     ],
-     "indice": "",
-     "seance": 1
-    },
-    {
-     "id": "m10-e4",
-     "titre": "Exp et dérivée (modules 3 et 4)",
-     "enonce": "f(t) = t² e^{−t} pour t ≥ 0. Calculer f'(t), puis la valeur maximale de f.",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "t du maximum",
+       "label": "y",
        "valeur": 2,
        "tol": 1e-09,
        "affiche": "2"
       },
       {
        "type": "nombre",
-       "label": "maximum",
-       "valeur": 0.5413411329464508,
-       "tol": 0.002,
-       "affiche": "0,541…"
+       "label": "z",
+       "valeur": 1,
+       "tol": 1e-09,
+       "affiche": "1"
       }
      ],
      "correction": [
-      "f'(t) = 2t e^{−t} − t² e^{−t} = t(2 − t)e^{−t}.",
-      "f' > 0 sur ]0 ; 2[, f' \u003c 0 après 2.",
-      "f(2) = 4e^{−2} = 0,541…"
+      "x = 1 + 2t, y = 2, z = 3 − t.",
+      "t = 2 : (5 ; 2 ; 1)."
      ],
      "indice": "",
      "seance": 1
     },
     {
-     "id": "m10-e5",
-     "titre": "Cap vers la cible (modules 5 et 6)",
-     "enonce": "Le robot en O(0 ; 0), cap u(1 ; 0), vise B(6 ; 8). Distance OB et angle de rotation en degrés ?",
+     "id": "t9-e5",
+     "titre": "Intersection droite et plan",
+     "enonce": "Droite : x = 1 + t, y = 2t, z = 3 − t. Plan : x + y + z − 6 = 0. Point d'intersection ?",
      "champs": [
       {
        "type": "nombre",
-       "label": "OB",
+       "label": "x",
+       "valeur": 2,
+       "tol": 1e-09,
+       "affiche": "2"
+      },
+      {
+       "type": "nombre",
+       "label": "y",
+       "valeur": 2,
+       "tol": 1e-09,
+       "affiche": "2"
+      },
+      {
+       "type": "nombre",
+       "label": "z",
+       "valeur": 2,
+       "tol": 1e-09,
+       "affiche": "2"
+      }
+     ],
+     "correction": [
+      "On remplace : (1 + t) + 2t + (3 − t) − 6 = 0 ⇔ 2t − 2 = 0 ⇔ t = 1.",
+      "Point (2 ; 2 ; 2)."
+     ],
+     "indice": "Remplace x, y, z dans l'équation du plan et résous en t.",
+     "seance": 2
+    },
+    {
+     "id": "t9-e6",
+     "titre": "Projeté orthogonal",
+     "enonce": "M(3 ; 3 ; 3) et le plan x + y + z − 3 = 0. Trouver le projeté H de M sur le plan, puis MH.",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "x de H",
+       "valeur": 1,
+       "tol": 1e-09,
+       "affiche": "1"
+      },
+      {
+       "type": "nombre",
+       "label": "y de H",
+       "valeur": 1,
+       "tol": 1e-09,
+       "affiche": "1"
+      },
+      {
+       "type": "nombre",
+       "label": "z de H",
+       "valeur": 1,
+       "tol": 1e-09,
+       "affiche": "1"
+      },
+      {
+       "type": "nombre",
+       "label": "MH",
+       "valeur": 3.4641016151377544,
+       "tol": 0.006,
+       "affiche": "3,464…"
+      }
+     ],
+     "correction": [
+      "H = M + k n avec n(1 ; 1 ; 1) : H(3 + k ; 3 + k ; 3 + k).",
+      "H dans le plan : 9 + 3k − 3 = 0, k = −2, H(1 ; 1 ; 1).",
+      "MH = √(4 + 4 + 4) = 2√3 = 3,464…"
+     ],
+     "indice": "",
+     "seance": 2
+    },
+    {
+     "id": "t9-e7",
+     "titre": "Angle par le produit scalaire",
+     "enonce": "C(1,5 ; −3 ; −1), CA(1,5 ; 3 ; 3), CB(0,5 ; 4 ; −2) (bac 2026). Calculer l'angle ACB en degrés.",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "angle",
+       "valeur": 70.52877936550931,
+       "tol": 0.05,
+       "unite": "°",
+       "affiche": "70,528…"
+      }
+     ],
+     "correction": [
+      "CA · CB = 0,75 + 12 − 6 = 6,75.",
+      "‖CA‖ = ‖CB‖ = √20,25 = 4,5.",
+      "cos = 6,75/20,25 = 1/3, angle = 70,528…°."
+     ],
+     "indice": "",
+     "seance": 2
+    },
+    {
+     "id": "t9-e8",
+     "titre": "Colinéarité",
+     "enonce": "u(2 ; 4 ; −6) et v(−1 ; −2 ; 3) sont-ils colinéaires ?",
+     "champs": [
+      {
+       "type": "choix",
+       "label": "réponse",
+       "options": [
+        "oui, u = −2v",
+        "non"
+       ],
+       "bon": 0
+      }
+     ],
+     "correction": [
+      "−2v = (2 ; 4 ; −6) = u : colinéaires."
+     ],
+     "indice": "",
+     "seance": 2
+    }
+   ],
+   "fiche": [
+    "AB(x_{B} − x_{A} ; y_{B} − y_{A} ; z_{B} − z_{A}) ; ‖u‖ = √(x² + y² + z²).",
+    "u · v = xx' + yy' + zz' = ‖u‖ ‖v‖ cos θ ; orthogonaux ⇔ u · v = 0.",
+    "Droite par A de vecteur directeur u : x = x_{A} + at, y = y_{A} + bt, z = z_{A} + ct.",
+    "Plan de vecteur normal n(a ; b ; c) : ax + by + cz + d = 0.",
+    "Intersection droite-plan : remplacer x, y, z en fonction de t dans l'équation du plan.",
+    "Projeté de M sur un plan : H = M + k n, k trouvé en écrivant H dans le plan. Distance MH."
+   ],
+   "code": [
+    "vecteur, produit_scalaire, norme en 3D",
+    "intersection(A, u, plan) avec plan = (a, b, c, d)",
+    "distance_point_plan(M, plan)"
+   ],
+   "reussite": "Écrire une représentation paramétrique et une équation de plan, trouver une intersection ou un projeté.",
+   "fichier": "terminale9.py",
+   "nom": "T9",
+   "squelette": "\"\"\"Module T9 : la trajectoire du drone, dans l'espace.\n\nVérifie avec :  python -m robot_maths verifier T9\n\"\"\"\nimport math\n\n\ndef vecteur(A, B):\n    \"\"\"Coordonnées (x, y, z) du vecteur AB.\"\"\"\n    raise NotImplementedError\n\n\ndef produit_scalaire(u, v):\n    \"\"\"xx' + yy' + zz'.\"\"\"\n    raise NotImplementedError\n\n\ndef norme(u):\n    \"\"\"Racine de x² + y² + z².\"\"\"\n    raise NotImplementedError\n\n\ndef intersection(A, u, plan):\n    \"\"\"Point d'intersection de la droite (A, u) avec le plan ax + by + cz + d = 0, plan = (a, b, c, d).\n    Renvoie None si la droite est parallèle au plan.\"\"\"\n    raise NotImplementedError\n\n\ndef distance_point_plan(M, plan):\n    \"\"\"Distance de M au plan : |ax + by + cz + d| / norme du vecteur normal.\"\"\"\n    raise NotImplementedError\n\n\nif __name__ == \"__main__\":\n    # Le drone part de A(1, 2, 3) dans la direction (1, 1, -1) : où touche-t-il le sol z = 0 ?\n    pass\n"
+  },
+  {
+   "n": 9,
+   "court": "Codes",
+   "titre": "Dénombrement et loi binomiale, codes et capteurs",
+   "robot": "Codes et fiabilité des capteurs",
+   "chapitres": "k-uplets, arrangements, permutations, combinaisons, triangle de Pascal, épreuves de Bernoulli, loi binomiale",
+   "duree": "1 semaine et demie",
+   "exercices": [
+    {
+     "id": "t10-e1",
+     "titre": "Code avec répétition",
+     "enonce": "Le robot se déverrouille avec un code de 4 chiffres (0 à 9), répétitions permises. Combien de codes ?",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "codes",
+       "valeur": 10000,
+       "tol": 1e-09,
+       "affiche": "10000"
+      }
+     ],
+     "correction": [
+      "4-uplets d'un ensemble à 10 éléments : 10⁴ = 10 000."
+     ],
+     "indice": "",
+     "seance": 1
+    },
+    {
+     "id": "t10-e2",
+     "titre": "Ordre et symboles distincts",
+     "enonce": "Digicode à 8 touches : code de 3 symboles différents, dans l'ordre (bac 2026). Combien de codes ?",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "codes",
+       "valeur": 336,
+       "tol": 1e-09,
+       "affiche": "336"
+      }
+     ],
+     "correction": [
+      "Arrangements : 8 × 7 × 6 = 336.",
+      "Ou 8!/(8 − 3)! = 336."
+     ],
+     "indice": "",
+     "seance": 1
+    },
+    {
+     "id": "t10-e3",
+     "titre": "Sans ordre",
+     "enonce": "Code de 4 symboles différents parmi 8, dans n'importe quel ordre. Combien de codes ?",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "codes",
+       "valeur": 70,
+       "tol": 1e-09,
+       "affiche": "70"
+      }
+     ],
+     "correction": [
+      "Combinaisons : C(8, 4) = 8!/(4! 4!) = 70."
+     ],
+     "indice": "",
+     "seance": 1
+    },
+    {
+     "id": "t10-e4",
+     "titre": "Dix détections",
+     "enonce": "Un capteur détecte un obstacle avec la probabilité 0,9, indépendamment à chaque passage. Sur 10 passages, X compte les détections. Calculer P(X = 10) et E(X).",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "P(X = 10)",
+       "valeur": 0.3486784401000001,
+       "tol": 0.0001,
+       "affiche": "0,348…"
+      },
+      {
+       "type": "nombre",
+       "label": "E(X)",
+       "valeur": 9,
+       "tol": 1e-09,
+       "affiche": "9"
+      }
+     ],
+     "correction": [
+      "X suit la loi binomiale B(10 ; 0,9).",
+      "P(X = 10) = 0,9^{10} = 0,3486…",
+      "E(X) = np = 9."
+     ],
+     "indice": "",
+     "seance": 1
+    },
+    {
+     "id": "t10-e5",
+     "titre": "Au moins une panne",
+     "enonce": "Chaque jour, le robot tombe en panne avec la probabilité 0,2. Sur 5 jours indépendants, probabilité d'au moins une panne ?",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "probabilité",
+       "valeur": 0.6723199999999999,
+       "tol": 0.0001,
+       "affiche": "0,672…"
+      }
+     ],
+     "correction": [
+      "P(X ≥ 1) = 1 − P(X = 0) = 1 − 0,8⁵.",
+      "= 0,6723…"
+     ],
+     "indice": "",
+     "seance": 2
+    },
+    {
+     "id": "t10-e6",
+     "titre": "Exactement deux",
+     "enonce": "X suit B(5 ; 0,2). Calculer P(X = 2).",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "P(X = 2)",
+       "valeur": 0.2048000000000001,
+       "tol": 0.0001,
+       "affiche": "0,204…"
+      }
+     ],
+     "correction": [
+      "P(X = k) = C(n, k) pᵏ (1 − p)^{n−k}.",
+      "C(5, 2) × 0,2² × 0,8³ = 10 × 0,04 × 0,512 = 0,2048."
+     ],
+     "indice": "",
+     "seance": 2
+    },
+    {
+     "id": "t10-e7",
+     "titre": "Parties d'un ensemble",
+     "enonce": "Le robot a 6 capteurs. Combien de sous-ensembles de capteurs peut-on allumer (y compris aucun) ?",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "sous-ensembles",
+       "valeur": 64,
+       "tol": 1e-09,
+       "affiche": "64"
+      }
+     ],
+     "correction": [
+      "Chaque capteur est allumé ou éteint : 2⁶ = 64."
+     ],
+     "indice": "",
+     "seance": 2
+    },
+    {
+     "id": "t10-e8",
+     "titre": "Combien de passages ?",
+     "enonce": "Probabilité de détection 0,05 par passage. Combien de passages au minimum pour que la probabilité d'au moins une détection soit ≥ 0,99 ?",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "n",
+       "valeur": 90,
+       "tol": 1e-09,
+       "affiche": "90"
+      }
+     ],
+     "correction": [
+      "1 − 0,95ⁿ ≥ 0,99 ⇔ 0,95ⁿ ≤ 0,01 ⇔ n ≥ ln 0,01 / ln 0,95.",
+      "ln 0,01 / ln 0,95 = 89,781…, donc n = 90."
+     ],
+     "indice": "",
+     "seance": 2
+    },
+    {
+     "id": "t10-e9",
+     "titre": "Variance binomiale",
+     "enonce": "X suit B(10 ; 0,9). Calculer V(X).",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "V(X)",
+       "valeur": 0.9,
+       "tol": 1e-09,
+       "affiche": "0,9"
+      }
+     ],
+     "correction": [
+      "V(X) = np(1 − p) = 10 × 0,9 × 0,1 = 0,9."
+     ],
+     "indice": "",
+     "seance": 2
+    }
+   ],
+   "fiche": [
+    "k-uplets d'un ensemble à n éléments : nᵏ. Parties : 2ⁿ.",
+    "Arrangements (ordre, sans répétition) : n!/(n − k)!. Permutations : n!.",
+    "Combinaisons (sans ordre) : C(n, k) = n!/(k!(n − k)!). Pascal : C(n, k) + C(n, k + 1) = C(n + 1, k + 1).",
+    "Loi binomiale B(n ; p) : P(X = k) = C(n, k) pᵏ (1 − p)^{n−k}.",
+    "E(X) = np ; V(X) = np(1 − p).",
+    "« Au moins un » : 1 − P(X = 0) = 1 − (1 − p)ⁿ."
+   ],
+   "code": [
+    "factorielle(n), combinaisons(n, k)",
+    "proba_binomiale(n, p, k)",
+    "plus_petit_n(p, seuil)"
+   ],
+   "reussite": "Choisir le bon modèle de dénombrement, reconnaître et utiliser une loi binomiale.",
+   "fichier": "terminale10.py",
+   "nom": "T10",
+   "squelette": "\"\"\"Module T10 : codes et capteurs, dénombrement et loi binomiale.\n\nVérifie avec :  python -m robot_maths verifier T10\n\"\"\"\n\n\ndef factorielle(n):\n    \"\"\"n! avec une boucle.\"\"\"\n    raise NotImplementedError\n\n\ndef combinaisons(n, k):\n    \"\"\"C(n, k) = n! / (k! (n - k)!).\"\"\"\n    raise NotImplementedError\n\n\ndef proba_binomiale(n, p, k):\n    \"\"\"P(X = k) pour X de loi B(n ; p).\"\"\"\n    raise NotImplementedError\n\n\ndef plus_petit_n(p, seuil):\n    \"\"\"Plus petit n tel que 1 - (1 - p)**n >= seuil.\"\"\"\n    raise NotImplementedError\n\n\nif __name__ == \"__main__\":\n    # Afficher la loi de B(10 ; 0,9) : P(X = k) pour k de 0 à 10. La somme doit valoir 1.\n    pass\n"
+  },
+  {
+   "n": 10,
+   "court": "Flotte",
+   "titre": "Sommes de variables aléatoires, concentration",
+   "robot": "Une flotte de robots",
+   "chapitres": "Somme de variables aléatoires, linéarité, variance d'une somme indépendante, Bienaymé-Tchebychev, inégalité de concentration, loi des grands nombres",
+   "duree": "1 semaine",
+   "exercices": [
+    {
+     "id": "t11-e1",
+     "titre": "Somme de deux durées",
+     "enonce": "Le trajet aller dure X (E(X) = 3 min, V(X) = 1), le retour Y (E(Y) = 5, V(Y) = 4), indépendants. Espérance et variance de X + Y ?",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "E(X + Y)",
+       "valeur": 8,
+       "tol": 1e-09,
+       "affiche": "8"
+      },
+      {
+       "type": "nombre",
+       "label": "V(X + Y)",
+       "valeur": 5,
+       "tol": 1e-09,
+       "affiche": "5"
+      }
+     ],
+     "correction": [
+      "E(X + Y) = E(X) + E(Y) = 8, toujours.",
+      "Indépendantes : V(X + Y) = V(X) + V(Y) = 5."
+     ],
+     "indice": "",
+     "seance": 1
+    },
+    {
+     "id": "t11-e2",
+     "titre": "Remise de 40 %",
+     "enonce": "E(X) = 96, V(X) = 3114, E(Y) = 104, V(Y) = 1686, X et Y indépendantes, Z = 0,6(X + Y) (bac 2026). Calculer E(Z) et V(Z).",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "E(Z)",
+       "valeur": 120.0,
+       "tol": 0.1,
+       "affiche": "120"
+      },
+      {
+       "type": "nombre",
+       "label": "V(Z)",
+       "valeur": 1728.0,
+       "tol": 0.1,
+       "affiche": "1728"
+      }
+     ],
+     "correction": [
+      "E(Z) = 0,6 × (96 + 104) = 120.",
+      "V(aW) = a² V(W) : V(Z) = 0,36 × (3114 + 1686) = 0,36 × 4800 = 1728."
+     ],
+     "indice": "La variance est multipliée par a², pas par a.",
+     "seance": 1
+    },
+    {
+     "id": "t11-e3",
+     "titre": "Bienaymé-Tchebychev",
+     "enonce": "E(X) = 50 et V(X) = 25. Majorer P(|X − 50| ≥ 10).",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "majorant",
+       "valeur": 0.25,
+       "tol": 0.006,
+       "affiche": "0,25"
+      }
+     ],
+     "correction": [
+      "P(|X − E(X)| ≥ δ) ≤ V(X)/δ².",
+      "25/10² = 0,25."
+     ],
+     "indice": "",
+     "seance": 1
+    },
+    {
+     "id": "t11-e4",
+     "titre": "Moyenne de 100 trajets",
+     "enonce": "Les durées X₁, …, X₁₀₀ sont indépendantes, de variance 4. Mₙ est leur moyenne. Calculer V(M₁₀₀).",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "V(M₁₀₀)",
+       "valeur": 0.04,
+       "tol": 1e-09,
+       "affiche": "0,04"
+      }
+     ],
+     "correction": [
+      "V(Mₙ) = V(X)/n.",
+      "4/100 = 0,04."
+     ],
+     "indice": "",
+     "seance": 1
+    },
+    {
+     "id": "t11-e5",
+     "titre": "Taille d'échantillon",
+     "enonce": "V(X) = 2. Plus petit n tel que l'inégalité de concentration donne P(|Mₙ − μ| ≥ 0,5) ≤ 0,05 ?",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "n",
+       "valeur": 160,
+       "tol": 1e-09,
+       "affiche": "160"
+      }
+     ],
+     "correction": [
+      "Inégalité de concentration : P(|Mₙ − μ| ≥ δ) ≤ V(X)/(nδ²).",
+      "2/(0,25n) ≤ 0,05 ⇔ 8/n ≤ 0,05 ⇔ n ≥ 160."
+     ],
+     "indice": "",
+     "seance": 2
+    },
+    {
+     "id": "t11-e6",
+     "titre": "Le bac 2026",
+     "enonce": "E(Mₙ) = 120 et V(Mₙ) = 1728/n. Plus petit n pour que Bienaymé-Tchebychev assure P(114 \u003c Mₙ \u003c 126) ≥ 0,85 ?",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "n",
+       "valeur": 320,
+       "tol": 1e-09,
+       "affiche": "320"
+      }
+     ],
+     "correction": [
+      "114 \u003c Mₙ \u003c 126 ⇔ |Mₙ − 120| \u003c 6.",
+      "P(|Mₙ − 120| \u003c 6) ≥ 1 − (1728/n)/36 = 1 − 48/n.",
+      "1 − 48/n ≥ 0,85 ⇔ 48/n ≤ 0,15 ⇔ n ≥ 320."
+     ],
+     "indice": "Passe à l'événement contraire : |Mₙ − 120| ≥ 6.",
+     "seance": 2
+    },
+    {
+     "id": "t11-e7",
+     "titre": "Somme de Bernoulli",
+     "enonce": "S = X₁ + … + X₂₀, les Xᵢ indépendantes de loi de Bernoulli de paramètre 0,3. E(S) et V(S) ?",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "E(S)",
+       "valeur": 6,
+       "tol": 1e-09,
+       "affiche": "6"
+      },
+      {
+       "type": "nombre",
+       "label": "V(S)",
+       "valeur": 4.199999999999999,
+       "tol": 1e-09,
+       "affiche": "4,2"
+      }
+     ],
+     "correction": [
+      "E(S) = 20 × 0,3 = 6.",
+      "V(S) = 20 × 0,3 × 0,7 = 4,2 : S suit B(20 ; 0,3)."
+     ],
+     "indice": "",
+     "seance": 2
+    },
+    {
+     "id": "t11-e8",
+     "titre": "Transformation affine",
+     "enonce": "E(X) = 4 et V(X) = 2. Calculer E(3X − 2) et V(3X − 2).",
+     "champs": [
+      {
+       "type": "nombre",
+       "label": "E",
        "valeur": 10,
        "tol": 1e-09,
        "affiche": "10"
       },
       {
        "type": "nombre",
-       "label": "angle",
-       "valeur": 53.13010235415599,
-       "unite": "°",
-       "tol": 0.1,
-       "affiche": "53,130…"
+       "label": "V",
+       "valeur": 18,
+       "tol": 1e-09,
+       "affiche": "18"
       }
      ],
      "correction": [
-      "OB = √(36 + 64) = 10.",
-      "cos θ = 6/10 = 0,6, θ = 53,130…°."
+      "E(aX + b) = aE(X) + b = 12 − 2 = 10.",
+      "V(aX + b) = a² V(X) = 9 × 2 = 18 : b ne change pas la variance."
      ],
      "indice": "",
-     "seance": 1
-    },
-    {
-     "id": "m10-e6",
-     "titre": "Mur (module 7)",
-     "enonce": "Robot en (1 ; 1), portée 2 m, mur x + y − 5 = 0. Distance au mur, et détection ?",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "distance",
-       "valeur": 2.1213203435596424,
-       "tol": 0.005,
-       "unite": "m",
-       "affiche": "2,121…"
-      },
-      {
-       "type": "choix",
-       "label": "détecté ?",
-       "options": [
-        "oui",
-        "non"
-       ],
-       "bon": 1
-      }
-     ],
-     "correction": [
-      "d = |1 + 1 − 5| / √2 = 3/√2 = 2,121… m.",
-      "Plus de 2 m : pas encore détecté."
-     ],
-     "indice": "",
-     "seance": 1
-    },
-    {
-     "id": "m10-e7",
-     "titre": "Deux capteurs (module 8)",
-     "enonce": "Deux capteurs indépendants détectent chacun un vrai obstacle avec la probabilité 0,95. Probabilité qu'au moins un des deux le détecte ?",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "probabilité",
-       "valeur": 0.9975,
-       "tol": 0.0001,
-       "affiche": "0,997…"
-      }
-     ],
-     "correction": [
-      "1 − 0,05² = 1 − 0,0025 = 0,9975."
-     ],
-     "indice": "",
-     "seance": 1
-    },
-    {
-     "id": "m10-e8",
-     "titre": "Durée moyenne (module 9)",
-     "enonce": "Chaque trajet a un détour d'espérance 1,1 s et dure 10 + 3X. Durée moyenne de 20 trajets ?",
-     "champs": [
-      {
-       "type": "nombre",
-       "label": "durée totale",
-       "valeur": 266.0,
-       "tol": 1e-06,
-       "unite": "s",
-       "affiche": "266"
-      }
-     ],
-     "correction": [
-      "E(Y) = 13,3 s par trajet, et l'espérance d'une somme est la somme des espérances.",
-      "20 × 13,3 = 266 s."
-     ],
-     "indice": "",
-     "seance": 1
+     "seance": 2
     }
    ],
    "fiche": [
-    "Relire les fiches des modules 0 à 9 et le cahier d'erreurs.",
-    "Sujet chronométré : lire tout le sujet, commencer par ce qu'on sait faire.",
-    "Sujets de l'épreuve anticipée : à récupérer sur Éduscol, format à vérifier."
+    "E(X + Y) = E(X) + E(Y) ; E(aX + b) = aE(X) + b.",
+    "X, Y indépendantes : V(X + Y) = V(X) + V(Y). V(aX + b) = a² V(X).",
+    "Bienaymé-Tchebychev : P(|X − E(X)| ≥ δ) ≤ V(X)/δ².",
+    "Moyenne Mₙ de n copies indépendantes de X : E(Mₙ) = E(X), V(Mₙ) = V(X)/n.",
+    "Concentration : P(|Mₙ − E(X)| ≥ δ) ≤ V(X)/(nδ²).",
+    "Loi des grands nombres : Mₙ se rapproche de E(X) quand n grandit."
    ],
    "code": [
-    "Un programme qui anime le robot sur une carte 2D avec toutes les fonctions",
-    "Une page de bilan : chaque fonction reliée à son chapitre",
-    "Trois sujets chronométrés corrigés, avec cahier d'erreurs"
+    "esperance(valeurs, probas), variance(valeurs, probas)",
+    "borne_bt(variance, delta)",
+    "n_minimal(variance, delta, risque)"
    ],
-   "reussite": "Livrer le robot complet et corriger trois sujets chronométrés.",
-   "fichier": "robot.py",
-   "squelette": "\"\"\"Module 10 : le robot complet.\n\nCopie ici tes fichiers module0.py à module9.py (même dossier), puis :\n    python -m robot_maths verifier 10 robot.py\n\"\"\"\nfrom module0 import *  # noqa: F401,F403\nfrom module1 import *  # noqa: F401,F403\nfrom module2 import *  # noqa: F401,F403\nfrom module3 import *  # noqa: F401,F403\nfrom module4 import *  # noqa: F401,F403\nfrom module5 import *  # noqa: F401,F403\nfrom module6 import *  # noqa: F401,F403\nfrom module7 import *  # noqa: F401,F403\nfrom module8 import *  # noqa: F401,F403\nfrom module9 import *  # noqa: F401,F403\n\n\ndef simulation():\n    \"\"\"Anime le robot sur une carte 2D (turtle ou pygame) :\n    - il lit son capteur (module 0) et gère sa batterie (module 1) ;\n    - il règle sa vitesse maximale (modules 2 et 3) ;\n    - il se tourne vers une cible et avance (modules 5 et 6) ;\n    - il détecte les murs (module 7) avec un capteur imparfait (modules 8 et 9).\n    \"\"\"\n    raise NotImplementedError\n\n\nif __name__ == \"__main__\":\n    simulation()\n"
+   "reussite": "Calculer espérance et variance d'une somme, appliquer Bienaymé-Tchebychev pour trouver n.",
+   "fichier": "terminale11.py",
+   "nom": "T11",
+   "squelette": "\"\"\"Module T11 : une flotte de robots, sommes et concentration.\n\nVérifie avec :  python -m robot_maths verifier T11\n\"\"\"\n\n\ndef esperance(valeurs, probas):\n    \"\"\"Somme des x_i p_i.\"\"\"\n    raise NotImplementedError\n\n\ndef variance(valeurs, probas):\n    \"\"\"E(X²) - E(X)².\"\"\"\n    raise NotImplementedError\n\n\ndef borne_bt(variance, delta):\n    \"\"\"Majorant de Bienaymé-Tchebychev : variance / delta².\"\"\"\n    raise NotImplementedError\n\n\ndef n_minimal(variance, delta, risque):\n    \"\"\"Plus petit n tel que variance / (n delta²) \u003c= risque.\n    Attention aux arrondis de l'ordinateur : compare avec une petite marge, \u003c= risque + 1e-12.\"\"\"\n    raise NotImplementedError\n\n\nif __name__ == \"__main__\":\n    # Simuler 1000 moyennes de n trajets (random) et compter celles qui s'écartent de plus de delta.\n    pass\n"
   }
  ],
  "suivi": [
-  [
-   "phase1",
-   "Phase 1 terminée : modules 0 à 2 et sujet chronométré"
-  ],
   [
    "bacblanc",
    "Bac blanc passé, bilan des erreurs fait"
   ],
   [
-   "m3",
-   "Module 3 validé"
+   "t1",
+   "T1 validé"
+  ],
+  [
+   "t2",
+   "T2 validé"
+  ],
+  [
+   "t3",
+   "T3 validé"
   ],
   [
    "mc1",
-   "Mini-contrôle 1 (modules 0 à 3)"
+   "Mini-contrôle 1 (T1 à T3)"
   ],
   [
-   "m4",
-   "Module 4 validé"
+   "t4",
+   "T4 validé"
   ],
   [
-   "m5",
-   "Module 5 validé"
+   "t5",
+   "T5 validé"
   ],
   [
-   "m6",
-   "Module 6 validé"
-  ],
-  [
-   "m7",
-   "Module 7 validé"
+   "t6",
+   "T6 validé"
   ],
   [
    "mc2",
-   "Mini-contrôle 2 (modules 4 à 7)"
+   "Mini-contrôle 2 (T4 à T6)"
   ],
   [
-   "m8",
-   "Module 8 validé"
+   "t7",
+   "T7 validé"
   ],
   [
-   "m9",
-   "Module 9 validé"
+   "t8",
+   "T8 validé"
   ],
   [
    "mc3",
-   "Mini-contrôle 3 (modules 8 et 9, puis révision des trois premiers modules)"
+   "Mini-contrôle 3 (T7 et T8)"
   ],
   [
-   "m10",
-   "Module 10 : robot complet livré"
+   "t9",
+   "T9 validé"
   ],
   [
-   "sujets",
-   "Trois sujets chronométrés corrigés"
+   "t10",
+   "T10 validé"
+  ],
+  [
+   "t11",
+   "T11 validé"
+  ],
+  [
+   "mc4",
+   "Mini-contrôle 4 (T9 à T11)"
+  ],
+  [
+   "bac2026",
+   "Sujet du bac 2026 fait en 4 h et corrigé"
+  ],
+  [
+   "annales",
+   "Trois autres annales corrigées"
   ]
  ],
- "phase1": [
+ "calendrier": [
   [
-   "1 à 2",
-   "Module 0 : pourcentages, calcul littéral, fonctions affines",
-   "Passer d'un pourcentage à un coefficient multiplicateur, retrouver une fonction affine par deux points"
+   "Fin décembre à janvier",
+   "T1 à T4",
+   "Les chapitres déjà vus en classe : les reprendre vite, exercices types surtout"
   ],
   [
-   "3 à 6",
-   "Module 1 : suites arithmétiques et géométriques",
-   "Écrire le terme général, résoudre un problème de seuil"
+   "Février",
+   "T5 à T7",
+   "Logarithme, trigonométrie, équations différentielles"
   ],
   [
-   "7 à 11",
-   "Module 2 : second degré",
-   "Résoudre équations et inéquations, passer d'une forme à l'autre"
+   "Mars",
+   "T8 à T10",
+   "Intégrales, espace, dénombrement et binomiale"
   ],
   [
-   "12 à 13",
-   "Un sujet complet chronométré, puis correction",
-   "Repérer les erreurs récurrentes"
+   "Début avril",
+   "T11",
+   "Sommes de variables aléatoires et concentration"
   ],
   [
-   "14",
-   "Relecture de la fiche de formules et du cahier d'erreurs, repos",
-   "Arriver reposé"
+   "Avril à juin",
+   "Annales",
+   "Un sujet de 4 h par semaine, corrigé, puis cahier d'erreurs"
   ]
  ],
  "regles": [
@@ -3129,304 +2574,158 @@ window.BANQUE = {
   "Chaque chapitre donne une page de formules et quelques lignes dans un cahier d'erreurs.",
   "Un module non validé après 2 jours de retard est mis de côté, on y revient en fin de semaine suivante."
  ],
- "verif": "\"\"\"Vérifie les fonctions du robot écrites par l'élève.\n\nLe vérificateur compare aux résultats du calcul à la main ; il ne contient aucune solution.\n\"\"\"\n\nimport importlib.util\nimport math\nimport sys\nfrom pathlib import Path\n\n\nclass Test:\n    def __init__(self, fonction, appel, attendu, tol=1e-6, comparer=None):\n        self.fonction, self.appel, self.attendu, self.tol = fonction, appel, attendu, tol\n        self.comparer = comparer\n\n\ndef _proche(a, b, tol):\n    if isinstance(b, bool) or isinstance(a, bool):\n        return a is b or a == b\n    if isinstance(b, (list, tuple)):\n        return isinstance(a, (list, tuple)) and len(a) == len(b) and all(_proche(x, y, tol) for x, y in zip(a, b))\n    try:\n        return abs(float(a) - float(b)) \u003c= tol\n    except (TypeError, ValueError):\n        return False\n\n\ndef _f(x):\n    return x ** 3 - 6 * x ** 2 + 9 * x\n\n\nTESTS = {\n    0: [Test(\"can_vers_volts\", \"(0)\", 0), Test(\"can_vers_volts\", \"(1023)\", 5),\n        Test(\"can_vers_volts\", \"(512)\", 5 * 512 / 1023),\n        Test(\"volts_vers_distance\", \"(1)\", 20), Test(\"volts_vers_distance\", \"(3)\", 100),\n        Test(\"volts_vers_distance\", \"(can_vers_volts(512))\", 40 * 5 * 512 / 1023 - 20),\n        Test(\"moyenne\", \"([12, 15, 9, 14])\", 12.5), Test(\"moyenne\", \"([2.5])\", 2.5),\n        Test(\"minimum\", \"([3, 1, 2, 8])\", 1), Test(\"maximum\", \"([3, 1, 2, 8])\", 8),\n        Test(\"minimum\", \"([-4, -9, -1])\", -9)],\n    1: [Test(\"modele_a\", \"(0)\", 100), Test(\"modele_a\", \"(66)\", 1), Test(\"modele_a\", \"(67)\", -0.5),\n        Test(\"modele_b\", \"(10)\", 100 * 0.98 ** 10),\n        Test(\"termes\", \"(modele_b, 3)\", [100, 98, 96.04], tol=1e-9),\n        Test(\"termes\", \"(modele_a, 100)\", 100, comparer=lambda r, a: len(r) == a),\n        Test(\"premier_rang_sous\", \"(20)\", 80), Test(\"premier_rang_sous\", \"(50)\", 35),\n        Test(\"distance_totale\", \"(20)\", 420), Test(\"distance_totale\", \"(1)\", 2),\n        Test(\"distance_totale\", \"(n) pour n de 0 à 50\", True,\n             comparer=lambda r, a: r is a)],\n    2: [Test(\"racines\", \"(1, -5, 6)\", [2, 3]), Test(\"racines\", \"(1, 2, 5)\", []),\n        Test(\"racines\", \"(1, -2, 1)\", [1]), Test(\"racines\", \"(2, -3, -2)\", [-0.5, 2]),\n        Test(\"racines\", \"(0.5, 0.1, -2)\", sorted([(-0.1 - math.sqrt(4.01)), (-0.1 + math.sqrt(4.01))])),\n        Test(\"hauteur\", \"(0.6)\", 2.8), Test(\"hauteur\", \"(0)\", 1),\n        Test(\"sommet\", \"(-5, 6, 1)\", [0.6, 2.8]),\n        Test(\"vitesse_max_balayage\", \"(2, 0.001)\", (-0.1 + math.sqrt(4.01)), tol=0.002)],\n    3: [Test(\"position\", \"(4)\", 4), Test(\"vitesse\", \"(2)\", -3), Test(\"vitesse\", \"(1)\", 0),\n        Test(\"taux\", \"(position, 2, 0.001)\", -3, tol=0.01),\n        Test(\"energie\", \"(2)\", 20), Test(\"energie\", \"(1)\", 25),\n        Test(\"minimum_balayage\", \"(energie, 0.5, 5, 0.01)\", [2, 20], tol=0.01)],\n    4: [Test(\"tension\", \"(0)\", 0), Test(\"tension\", \"(1)\", 5 * (1 - math.exp(-1))),\n        Test(\"tension\", \"(3)\", 5 * (1 - math.exp(-3))),\n        Test(\"premier_instant\", \"(4.5, 0.01)\", 2.31, tol=0.001)],\n    5: [Test(\"deg_vers_rad\", \"(180)\", math.pi), Test(\"deg_vers_rad\", \"(150)\", 5 * math.pi / 6),\n        Test(\"avancer\", \"((0, 0), math.pi / 4, 2)\", [math.sqrt(2), math.sqrt(2)]),\n        Test(\"avancer\", \"((1, 1), math.pi, 3)\", [-2, 1]),\n        Test(\"parcours_carre\", \"()\", [0, 0], tol=1e-9),\n        Test(\"signal\", \"(0)\", 2.5), Test(\"signal\", \"(0.005)\", 5), Test(\"signal\", \"(0.015)\", 0)],\n    6: [Test(\"vecteur\", \"((1, 2), (5, 5))\", [4, 3]),\n        Test(\"produit_scalaire\", \"((2, -1), (1, 2))\", 0), Test(\"produit_scalaire\", \"((3, -2), (4, 5))\", 2),\n        Test(\"norme\", \"((4, 3))\", 5), Test(\"angle\", \"((1, 0), (4, 3))\", math.degrees(math.acos(0.8))),\n        Test(\"angle\", \"((2, -1), (1, 2))\", 90), Test(\"al_kashi\", \"(3, 4, 60)\", math.sqrt(13))],\n    7: [Test(\"dans_zone\", \"((4, 3), (2, 1), 3)\", True), Test(\"dans_zone\", \"((6, 1), (2, 1), 3)\", False),\n        Test(\"distance_point_droite\", \"((2, 1), 3, 4, -20)\", 2),\n        Test(\"distance_point_droite\", \"((0, 0), 3, 4, -20)\", 4),\n        Test(\"projete\", \"((2, 1), 3, 4, -20)\", [3.2, 2.6]),\n        Test(\"instant_detection\", \"((0, 0), (1, 0), 3, (3, 4, -20), 0.01)\", 1.67, tol=0.001)],\n    8: [Test(\"proba_au_moins_une\", \"(0.08, 4)\", 1 - 0.92 ** 4),\n        Test(\"proba_au_moins_une\", \"(0.5, 1)\", 0.5),\n        Test(\"frequence_vrai_obstacle\", \"(100000)\", 0.095 / 0.167, tol=0.02)],\n    9: [Test(\"esperance\", \"([0, 2, 5], [0.6, 0.3, 0.1])\", 1.1),\n        Test(\"variance\", \"([0, 2, 5], [0.6, 0.3, 0.1])\", 2.49),\n        Test(\"ecart_type\", \"([0, 2, 5], [0.6, 0.3, 0.1])\", math.sqrt(2.49)),\n        Test(\"simuler_trajets\", \"(10000)\", 10000, comparer=lambda r, a: len(r) == a),\n        Test(\"moyenne de simuler_trajets(10000)\", \"\", 1.1, tol=0.08)],\n}\n\n\ndef _appeler(mod, t):\n    \"\"\"Renvoie le résultat de l'appel décrit par le test, évalué dans l'espace du fichier de l'élève.\"\"\"\n    espace = dict(vars(mod))\n    espace[\"math\"] = math\n    if t.fonction == \"distance_totale\" and t.appel.startswith(\"(n)\"):\n        return all(abs(mod.distance_totale(n) - n * (n + 1)) \u003c 1e-9 for n in range(51))\n    if t.fonction.startswith(\"moyenne de simuler_trajets\"):\n        tirages = mod.simuler_trajets(10000)\n        return sum(tirages) / len(tirages)\n    return eval(t.fonction + t.appel, espace)  # noqa: S307 - expressions écrites ici, pas par l'élève\n\n\ndef _charger(chemin):\n    spec = importlib.util.spec_from_file_location(\"eleve_\" + Path(chemin).stem, chemin)\n    mod = importlib.util.module_from_spec(spec)\n    sys.path.insert(0, str(Path(chemin).resolve().parent))\n    try:\n        spec.loader.exec_module(mod)\n    finally:\n        sys.path.pop(0)\n    return mod\n\n\ndef verifier(module, chemin, sortie=print):\n    \"\"\"Lance les tests du module (10 : tous) sur le fichier. Renvoie (réussis, total).\"\"\"\n    try:\n        mod = _charger(chemin)\n    except FileNotFoundError:\n        sortie(f\"Fichier introuvable : {chemin}. Crée-le avec : python -m robot_maths nouveau {module}\")\n        return 0, 0\n    except Exception as err:  # le fichier de l'élève peut contenir n'importe quelle erreur\n        sortie(f\"Le fichier ne se lance pas : {type(err).__name__} : {err}\")\n        return 0, 0\n    numeros = range(10) if module == 10 else [module]\n    ok = total = 0\n    for n in numeros:\n        if module == 10:\n            sortie(f\"\\nModule {n}\")\n        for t in TESTS[n]:\n            total += 1\n            nom = t.fonction + t.appel\n            if not hasattr(mod, t.fonction.split(\" \")[-1].split(\"(\")[0]) and not t.fonction.startswith(\"moyenne de\"):\n                sortie(f\"  [ ] {nom} : fonction absente\")\n                continue\n            try:\n                r = _appeler(mod, t)\n            except NotImplementedError:\n                sortie(f\"  [ ] {nom} : à écrire\")\n                continue\n            except Exception as err:\n                sortie(f\"  [x] {nom} : erreur {type(err).__name__} : {err}\")\n                continue\n            bon = t.comparer(r, t.attendu) if t.comparer else _proche(r, t.attendu, t.tol)\n            if bon:\n                ok += 1\n                sortie(f\"  [v] {nom}\")\n            else:\n                sortie(f\"  [x] {nom} : obtenu {r!r}, le calcul à la main donne {_joli(t.attendu)}\")\n    sortie(f\"\\n{ok} / {total} vérifications réussies.\")\n    return ok, total\n\n\ndef _joli(v):\n    if isinstance(v, float):\n        return f\"{v:.6g}\"\n    if isinstance(v, (list, tuple)):\n        return \"(\" + \", \".join(_joli(x) for x in v) + \")\"\n    return repr(v)\n",
- "sujets0": [
+ "verif": "\"\"\"Vérifie les fonctions du robot écrites par l'élève.\n\nLe vérificateur compare aux résultats du calcul à la main ; il ne contient aucune solution.\n\"\"\"\n\nimport importlib.util\nimport math\nimport sys\nfrom pathlib import Path\n\n\nclass Test:\n    def __init__(self, fonction, appel, attendu, tol=1e-6, comparer=None):\n        self.fonction, self.appel, self.attendu, self.tol = fonction, appel, attendu, tol\n        self.comparer = comparer\n\n\ndef _proche(a, b, tol):\n    if isinstance(b, bool) or isinstance(a, bool):\n        return a is b or a == b\n    if isinstance(b, (list, tuple)):\n        return isinstance(a, (list, tuple)) and len(a) == len(b) and all(_proche(x, y, tol) for x, y in zip(a, b))\n    try:\n        return abs(float(a) - float(b)) \u003c= tol\n    except (TypeError, ValueError):\n        return False\n\n\n# Clé : numéro interne du module (T1 = 0, …, T11 = 10).\nTESTS = {\n    0: [Test(\"terme\", \"(0)\", 20), Test(\"terme\", \"(1)\", 34), Test(\"terme\", \"(2)\", 45.2),\n         Test(\"terme\", \"(10)\", 90 - 70 * 0.8 ** 10), Test(\"formule\", \"(10)\", 90 - 70 * 0.8 ** 10),\n         Test(\"seuil\", \"(85)\", 12), Test(\"seuil\", \"(20)\", 0), Test(\"seuil\", \"(89)\", 20)],\n    1: [Test(\"vitesse\", \"(0)\", 0), Test(\"vitesse\", \"(2)\", 2), Test(\"vitesse\", \"(99)\", 2.97),\n         Test(\"premier_t\", \"(0.07)\", 42), Test(\"premier_t\", \"(0.007)\", 428)],\n    2: [Test(\"dichotomie\", \"(lambda x: x**3 + x - 3, 1, 2, 0.001)\", 1.2134116627622296,\n              comparer=lambda r, a: len(r) == 2 and r[0] \u003c= a \u003c= r[1] and r[1] - r[0] \u003c= 0.001),\n         Test(\"dichotomie\", \"(lambda x: x*x - 2, 1, 2, 1e-6)\", math.sqrt(2),\n              comparer=lambda r, a: len(r) == 2 and r[0] \u003c= a \u003c= r[1] and r[1] - r[0] \u003c= 1e-6),\n         Test(\"nombre_etapes\", \"(1, 2, 0.001)\", 10), Test(\"nombre_etapes\", \"(0, 1, 0.5)\", 1)],\n    3: [Test(\"derivee_num\", \"(lambda x: x**3, 2, 1e-5)\", 12, tol=1e-6),\n         Test(\"derivee_num\", \"(math.exp, 0, 1e-5)\", 1, tol=1e-6),\n         Test(\"derivee_seconde_num\", \"(lambda x: x**3, 1, 1e-3)\", 6, tol=1e-4),\n         Test(\"inflexion\", \"(lambda t: -t**3 + 6*t**2, 0, 5, 0.01)\", 2, tol=0.011),\n         Test(\"inflexion\", \"(lambda x: x * math.exp(-x), 0, 5, 0.01)\", 2, tol=0.011)],\n    4: [Test(\"rang_seuil_boucle\", \"(0.98, 0.2)\", 80), Test(\"rang_seuil_ln\", \"(0.98, 0.2)\", 80),\n         Test(\"rang_seuil_boucle\", \"(0.5, 0.01)\", 7), Test(\"rang_seuil_ln\", \"(0.5, 0.01)\", 7),\n         Test(\"rang_seuil_ln\", \"(0.95, 0.01)\", 90), Test(\"demi_vie\", \"(0.05)\", math.log(2) / 0.05)],\n    5: [Test(\"angle_bras\", \"(0)\", math.pi / 4), Test(\"angle_bras\", \"(math.pi / 2)\", -math.pi / 4),\n         Test(\"vitesse_angulaire\", \"(math.pi / 4)\", -math.pi / 2), Test(\"vitesse_angulaire\", \"(0)\", 0),\n         Test(\"instant_max\", \"(0.001)\", math.pi / 4, tol=0.001)],\n    6: [Test(\"theta_exacte\", \"(0)\", 80), Test(\"theta_exacte\", \"(10)\", 20 + 60 * math.exp(-1)),\n         Test(\"euler\", \"(lambda t, y: y, 1, 1, 0.0001)\", math.e, tol=0.001),\n         Test(\"euler\", \"(lambda t, y: -0.1 * (y - 20), 80, 10, 0.001)\", 20 + 60 * math.exp(-1), tol=0.01),\n         Test(\"euler\", \"(lambda t, y: 2 * t, 0, 3, 0.001)\", 9, tol=0.01),\n         Test(\"instant_seuil\", \"(30, 0.01)\", 10 * math.log(6), tol=0.011)],\n    7: [Test(\"rectangles\", \"(lambda t: 2*t + 1, 0, 3, 100000)\", 12, tol=1e-3),\n         Test(\"rectangles\", \"(lambda x: 1, 0, 3, 7)\", 3, tol=1e-9),\n         Test(\"trapezes\", \"(lambda x: x**2, 0, 3, 1000)\", 9, tol=1e-4),\n         Test(\"trapezes\", \"(math.exp, 0, 1, 1000)\", math.e - 1, tol=1e-5),\n         Test(\"valeur_moyenne\", \"(lambda t: t*t, 0, 3, 10000)\", 3, tol=1e-4)],\n    8: [Test(\"vecteur\", \"((1, 2, 0), (3, -1, 4))\", [2, -3, 4]),\n         Test(\"produit_scalaire\", \"((1, 2, -1), (3, 0, 3))\", 0), Test(\"norme\", \"((2, -3, 4))\", math.sqrt(29)),\n         Test(\"intersection\", \"((1, 0, 3), (1, 2, -1), (1, 1, 1, -6))\", [2, 2, 2]),\n         Test(\"intersection\", \"((0, 0, 1), (1, 0, 0), (0, 0, 1, 0))\", None, comparer=lambda r, a: r is None),\n         Test(\"distance_point_plan\", \"((3, 3, 3), (1, 1, 1, -3))\", 2 * math.sqrt(3))],\n    9: [Test(\"factorielle\", \"(0)\", 1), Test(\"factorielle\", \"(5)\", 120),\n         Test(\"combinaisons\", \"(8, 4)\", 70), Test(\"combinaisons\", \"(10, 0)\", 1),\n         Test(\"proba_binomiale\", \"(5, 0.2, 2)\", 0.2048), Test(\"proba_binomiale\", \"(10, 0.9, 10)\", 0.9 ** 10),\n         Test(\"plus_petit_n\", \"(0.05, 0.99)\", 90)],\n    10: [Test(\"esperance\", \"([0, 70, 100, 170], [0.19, 0.06, 0.51, 0.24])\", 96),\n         Test(\"variance\", \"([0, 70, 100, 170], [0.19, 0.06, 0.51, 0.24])\", 3114, tol=1e-6),\n         Test(\"borne_bt\", \"(25, 10)\", 0.25), Test(\"n_minimal\", \"(2, 0.5, 0.05)\", 160),\n         Test(\"n_minimal\", \"(1728, 6, 0.15)\", 320)],\n}\n\n\ndef _appeler(mod, t):\n    \"\"\"Renvoie le résultat de l'appel décrit par le test, évalué dans l'espace du fichier de l'élève.\"\"\"\n    espace = dict(vars(mod))\n    espace[\"math\"] = math\n    return eval(t.fonction + t.appel, espace)  # noqa: S307 - expressions écrites ici, pas par l'élève\n\n\ndef _charger(chemin):\n    spec = importlib.util.spec_from_file_location(\"eleve_\" + Path(chemin).stem, chemin)\n    mod = importlib.util.module_from_spec(spec)\n    sys.path.insert(0, str(Path(chemin).resolve().parent))\n    try:\n        spec.loader.exec_module(mod)\n    finally:\n        sys.path.pop(0)\n    return mod\n\n\ndef verifier(module, chemin, sortie=print):\n    \"\"\"Lance les tests du module (numéro interne) sur le fichier. Renvoie (réussis, total).\"\"\"\n    try:\n        mod = _charger(chemin)\n    except FileNotFoundError:\n        sortie(f\"Fichier introuvable : {chemin}. Crée-le avec : python -m robot_maths nouveau T{module + 1}\")\n        return 0, 0\n    except Exception as err:  # le fichier de l'élève peut contenir n'importe quelle erreur\n        sortie(f\"Le fichier ne se lance pas : {type(err).__name__} : {err}\")\n        return 0, 0\n    if module not in TESTS:\n        sortie(f\"Pas de vérification pour le module {module}.\")\n        return 0, 0\n    ok = total = 0\n    for n in [module]:\n        for t in TESTS[n]:\n            total += 1\n            nom = t.fonction + t.appel\n            if not hasattr(mod, t.fonction):\n                sortie(f\"  [ ] {nom} : fonction absente\")\n                continue\n            try:\n                r = _appeler(mod, t)\n            except NotImplementedError:\n                sortie(f\"  [ ] {nom} : à écrire\")\n                continue\n            except Exception as err:\n                sortie(f\"  [x] {nom} : erreur {type(err).__name__} : {err}\")\n                continue\n            bon = t.comparer(r, t.attendu) if t.comparer else _proche(r, t.attendu, t.tol)\n            if bon:\n                ok += 1\n                sortie(f\"  [v] {nom}\")\n            else:\n                sortie(f\"  [x] {nom} : obtenu {r!r}, le calcul à la main donne {_joli(t.attendu)}\")\n    sortie(f\"\\n{ok} / {total} vérifications réussies.\")\n    return ok, total\n\n\ndef _joli(v):\n    if isinstance(v, float):\n        return f\"{v:.6g}\"\n    if isinstance(v, (list, tuple)):\n        return \"(\" + \", \".join(_joli(x) for x in v) + \")\"\n    return repr(v)\n",
+ "officiels": [
   {
-   "id": "s0-1",
-   "titre": "Sujet 0 n° 1",
-   "duree": 120,
+   "id": "bac26-j1",
+   "titre": "Bac 2026, métropole, jour 1",
+   "duree": 240,
+   "source": "Baccalauréat général, épreuve d'enseignement de spécialité mathématiques, session 2026, 16 juin 2026 (sujet 26-MATJ1ME1)",
+   "format": [
+    "Durée : 4 heures. Calculatrice autorisée (mode examen actif).",
+    "Quatre exercices indépendants, à traiter tous.",
+    "Toute trace de recherche, même incomplète, est valorisée : écrire ce qu'on tente."
+   ],
+   "calculatrice": true,
    "parties": [
     {
-     "titre": "Partie 1 : automatismes (QCM, 6 points)",
+     "titre": "Exercice 1 (5 points) : probabilités conditionnelles, variables aléatoires",
      "exercices": [
       {
-       "id": "s1-q1",
-       "titre": "Question 1",
-       "enonce": "L'inverse du double de 5 est égal à :",
+       "id": "b26-e1-1",
+       "titre": "Exercice 1, partie A, question 1",
+       "enonce": "Parmi les familles qui traversent, 30 % réservent un emplacement pour un véhicule (V) et, parmi elles, 80 % réservent une cabine (C). 75 % des familles réservent une cabine. Donner P(C), puis construire l'arbre (V, V̄ puis C, C̄) en complétant les probabilités connues.",
        "champs": [
         {
-         "type": "choix",
-         "label": "réponse",
-         "options": [
-          "2/5",
-          "1/10",
-          "5/2",
-          "10"
-         ],
-         "bon": 1
+         "type": "nombre",
+         "label": "P(C)",
+         "valeur": 0.75,
+         "tol": 1e-09,
+         "affiche": "0,75"
+        },
+        {
+         "type": "nombre",
+         "label": "P(V̄)",
+         "valeur": 0.7,
+         "tol": 1e-09,
+         "affiche": "0,7"
+        },
+        {
+         "type": "nombre",
+         "label": "P_{V}(C̄)",
+         "valeur": 0.2,
+         "tol": 1e-09,
+         "affiche": "0,2"
         }
        ],
        "correction": [
-        "Le double de 5 est 10, son inverse est 1/10."
+        "P(C) = 0,75.",
+        "Premier niveau : P(V) = 0,3 et P(V̄) = 0,7.",
+        "Après V : P_{V}(C) = 0,8 et P_{V}(C̄) = 0,2. Les branches après V̄ se trouvent à la question 4."
        ],
        "indice": "",
        "seance": 1
       },
       {
-       "id": "s1-q2",
-       "titre": "Question 2",
-       "enonce": "On considère F = a + b/(cd). Lorsque a = 1/2, b = 3, c = 4 et d = −1/4, F vaut :",
+       "id": "b26-e1-2",
+       "titre": "Exercice 1, partie A, questions 2 et 3",
+       "enonce": "Calculer P(V ∩ C), puis la probabilité qu'une famille qui a réservé une cabine ait aussi réservé un emplacement pour un véhicule.",
        "champs": [
         {
-         "type": "choix",
-         "label": "réponse",
-         "options": [
-          "−5/2",
-          "−3/2",
-          "5/2",
-          "3/2"
-         ],
-         "bon": 0
+         "type": "nombre",
+         "label": "P(V ∩ C)",
+         "valeur": 0.24,
+         "tol": 1e-09,
+         "affiche": "0,24"
+        },
+        {
+         "type": "nombre",
+         "label": "P_{C}(V)",
+         "valeur": 0.32,
+         "tol": 1e-09,
+         "affiche": "0,32"
         }
        ],
        "correction": [
-        "cd = 4 × (−1/4) = −1, donc b/(cd) = −3.",
-        "F = 1/2 − 3 = −5/2."
+        "P(V ∩ C) = P(V) × P_{V}(C) = 0,3 × 0,8 = 0,24.",
+        "P_{C}(V) = P(V ∩ C)/P(C) = 0,24/0,75 = 0,32."
        ],
        "indice": "",
        "seance": 1
       },
       {
-       "id": "s1-q3",
-       "titre": "Question 3",
-       "enonce": "Le prix d'un article est multiplié par 0,975. Cela signifie que le prix a connu :",
+       "id": "b26-e1-3",
+       "titre": "Exercice 1, partie A, question 4",
+       "enonce": "Déterminer P_{V̄}(C), arrondie à 10^{−2}, et l'interpréter.",
        "champs": [
         {
-         "type": "choix",
-         "label": "réponse",
-         "options": [
-          "une baisse de 2,5 %",
-          "une augmentation de 97,5 %",
-          "une baisse de 25 %",
-          "une augmentation de 0,975 %"
-         ],
-         "bon": 0
+         "type": "nombre",
+         "label": "P_{V̄}(C)",
+         "valeur": 0.7285714285714286,
+         "tol": 0.006,
+         "affiche": "0,728…"
         }
        ],
        "correction": [
-        "0,975 = 1 − 0,025 : baisse de 2,5 %."
+        "Probabilités totales : P(C) = P(V ∩ C) + P(V̄ ∩ C), donc P(V̄ ∩ C) = 0,75 − 0,24 = 0,51.",
+        "P_{V̄}(C) = 0,51/0,7 = 0,728…, soit 0,73 arrondi à 10^{−2}.",
+        "Parmi les familles sans véhicule, environ 73 % réservent une cabine."
        ],
        "indice": "",
        "seance": 1
       },
       {
-       "id": "s1-q4",
-       "titre": "Question 4",
-       "enonce": "Un prix P augmente de 10 % puis baisse de 10 %. Le nouveau prix est P₁. On peut affirmer que :",
+       "id": "b26-e1-4",
+       "titre": "Exercice 1, partie B, question 1",
+       "enonce": "X (suppléments, en €) prend les valeurs 0, 70, 100, 170 avec les probabilités 0,19 ; 0,06 ; 0,51 ; 0,24. Justifier que E(X) = 96 et V(X) = 3114.",
        "champs": [
         {
-         "type": "choix",
-         "label": "réponse",
-         "options": [
-          "P₁ = P",
-          "P₁ > P",
-          "P₁ \u003c P",
-          "cela dépend de P"
-         ],
-         "bon": 2
+         "type": "nombre",
+         "label": "E(X²)",
+         "valeur": 12330,
+         "tol": 1e-09,
+         "affiche": "12330"
         }
        ],
        "correction": [
-        "P₁ = P × 1,1 × 0,9 = 0,99 P.",
-        "Un prix est positif, donc P₁ \u003c P."
+        "E(X) = 0 × 0,19 + 70 × 0,06 + 100 × 0,51 + 170 × 0,24 = 4,2 + 51 + 40,8 = 96.",
+        "E(X²) = 4900 × 0,06 + 10 000 × 0,51 + 28 900 × 0,24 = 294 + 5100 + 6936 = 12 330.",
+        "V(X) = E(X²) − E(X)² = 12 330 − 9216 = 3114."
        ],
        "indice": "",
        "seance": 1
       },
       {
-       "id": "s1-q5",
-       "titre": "Question 5",
-       "enonce": "Un dé à 4 faces donne la face 1 avec la probabilité 0,5, la face 2 avec 1/6, la face 3 avec 0,2 et la face 4 avec x. On a :",
-       "champs": [
-        {
-         "type": "choix",
-         "label": "réponse",
-         "options": [
-          "x = 2/15",
-          "x = 2/3",
-          "x = 0,4",
-          "x = 0,1"
-         ],
-         "bon": 0
-        }
-       ],
+       "id": "b26-e1-5",
+       "titre": "Exercice 1, partie B, question 2",
+       "enonce": "Y (extras) : E(Y) = 104, V(Y) = 1686, X et Y indépendantes. Une remise de 40 % s'applique à tout. Justifier que Z = 0,6(X + Y), puis que E(Z) = 120 et V(Z) = 1728.",
+       "champs": [],
        "correction": [
-        "x = 1 − 0,5 − 0,2 − 1/6 = 0,3 − 1/6 = 3/10 − 1/6 = 9/30 − 5/30 = 4/30 = 2/15."
+        "Une baisse de 40 % multiplie par 1 − 0,4 = 0,6 : Z = 0,6(X + Y).",
+        "E(Z) = 0,6(E(X) + E(Y)) = 0,6 × 200 = 120.",
+        "Indépendantes : V(Z) = 0,6² (V(X) + V(Y)) = 0,36 × 4800 = 1728."
        ],
        "indice": "",
        "seance": 1
       },
       {
-       "id": "s1-q6",
-       "titre": "Question 6",
-       "enonce": "x, y et u sont des réels non nuls tels que 1/x + 1/y = 1/u. On peut affirmer que :",
+       "id": "b26-e1-6",
+       "titre": "Exercice 1, partie B, question 3",
+       "enonce": "Mₙ = (Z₁ + … + Zₙ)/n, les Zᵢ indépendantes de même loi que Z. Montrer que E(Mₙ) = 120 et V(Mₙ) = 1728/n, puis trouver le plus petit n pour lequel Bienaymé-Tchebychev assure P(114 \u003c Mₙ \u003c 126) ≥ 0,85. Interpréter.",
        "champs": [
         {
-         "type": "choix",
-         "label": "réponse",
-         "options": [
-          "u = xy/(x + y)",
-          "u = (x + y)/(xy)",
-          "u = xy",
-          "u = x + y"
-         ],
-         "bon": 0
+         "type": "nombre",
+         "label": "n",
+         "valeur": 320,
+         "tol": 1e-09,
+         "affiche": "320"
         }
        ],
        "correction": [
-        "1/x + 1/y = (y + x)/(xy), donc 1/u = (x + y)/(xy).",
-        "On prend l'inverse : u = xy/(x + y)."
-       ],
-       "indice": "",
-       "seance": 1
-      },
-      {
-       "id": "s1-q7",
-       "titre": "Question 7",
-       "enonce": "La figure montre la parabole y = x². L'inéquation x² ≥ 10, sur ℝ, est équivalente à :",
-       "champs": [
-        {
-         "type": "choix",
-         "label": "réponse",
-         "options": [
-          "−√10 ≤ x ≤ √10",
-          "x ≤ −√10 ou x ≥ √10",
-          "x ≥ √10",
-          "x = √10 ou x = −√10"
-         ],
-         "bon": 1
-        }
-       ],
-       "correction": [
-        "La parabole est au-dessus de la droite y = 10 à gauche de −√10 et à droite de √10.",
-        "Ne pas oublier les x négatifs : (−4)² = 16 ≥ 10."
-       ],
-       "indice": "",
-       "seance": 1,
-       "figure": "s1-q7"
-      },
-      {
-       "id": "s1-q8",
-       "titre": "Question 8",
-       "enonce": "La droite 𝒟 est représentée sur la figure, dans un repère orthonormé. Une équation de 𝒟 est :",
-       "champs": [
-        {
-         "type": "choix",
-         "label": "réponse",
-         "options": [
-          "y = −(3/2)x + 2",
-          "y = (2/3)x + 2",
-          "2x − 3y − 6 = 0",
-          "x/3 + y/2 − 1 = 0"
-         ],
-         "bon": 3
-        }
-       ],
-       "correction": [
-        "On lit deux points : (0 ; 2) et (3 ; 0).",
-        "Coefficient directeur : (0 − 2)/(3 − 0) = −2/3, ordonnée à l'origine 2 : y = −(2/3)x + 2.",
-        "Vérification de la réponse d : (0 ; 2) donne 0 + 1 − 1 = 0 et (3 ; 0) donne 1 + 0 − 1 = 0."
-       ],
-       "indice": "",
-       "seance": 1,
-       "figure": "s1-q8"
-      },
-      {
-       "id": "s1-q9",
-       "titre": "Question 9",
-       "enonce": "f₁(x) = x² − (1 − x)², f₂(x) = x/2 − (1 + 1/√2), f₃(x) = (5 − (2/3)x)/0,7. Lesquelles sont affines ?",
-       "champs": [
-        {
-         "type": "choix",
-         "label": "réponse",
-         "options": [
-          "aucune",
-          "toutes",
-          "uniquement f₁",
-          "uniquement f₂ et f₃"
-         ],
-         "bon": 1
-        }
-       ],
-       "correction": [
-        "f₁(x) = x² − (1 − 2x + x²) = 2x − 1 : affine.",
-        "f₂(x) = (1/2)x − (1 + 1/√2) : affine.",
-        "f₃(x) = 5/0,7 − (2/(3 × 0,7))x : affine. Les trois le sont."
-       ],
-       "indice": "",
-       "seance": 1
-      },
-      {
-       "id": "s1-q10",
-       "titre": "Question 10",
-       "enonce": "Une seule de ces fonctions peut être représentée par la parabole 𝒫 de la figure. Laquelle ?",
-       "champs": [
-        {
-         "type": "choix",
-         "label": "réponse",
-         "options": [
-          "x ↦ x² − 10",
-          "x ↦ −x² − 10",
-          "x ↦ −x² + 10",
-          "x ↦ −x² + 10x"
-         ],
-         "bon": 2
-        }
-       ],
-       "correction": [
-        "La parabole est tournée vers le bas : a \u003c 0.",
-        "Son sommet est sur l'axe des ordonnées, au-dessus de l'axe des abscisses : −x² + 10."
-       ],
-       "indice": "",
-       "seance": 1,
-       "figure": "s1-q10"
-      },
-      {
-       "id": "s1-q11",
-       "titre": "Question 11",
-       "enonce": "Les points A, B, R et S sont sur la courbe 𝒞 de f (figure). L'inéquation x × f(x) > 0 est vérifiée par :",
-       "champs": [
-        {
-         "type": "choix",
-         "label": "réponse",
-         "options": [
-          "x_{A} et x_{B}",
-          "x_{A} et x_{R}",
-          "x_{A} et x_{S}",
-          "x_{A}, x_{B} et x_{S}"
-         ],
-         "bon": 1
-        }
-       ],
-       "correction": [
-        "x × f(x) > 0 : x et f(x) ont le même signe.",
-        "A : x \u003c 0 et f(x) \u003c 0, oui. B : x \u003c 0 et f(x) > 0, non.",
-        "R : x > 0 et f(x) > 0, oui. S : x > 0 et f(x) \u003c 0, non."
-       ],
-       "indice": "",
-       "seance": 1,
-       "figure": "s1-q11"
-      },
-      {
-       "id": "s1-q12",
-       "titre": "Question 12",
-       "enonce": "Notes 10, 8 et 16, de coefficients 1, 2 et x. Que doit valoir x pour que la moyenne m soit égale à 15 ?",
-       "champs": [
-        {
-         "type": "choix",
-         "label": "réponse",
-         "options": [
-          "impossible",
-          "x = 10^{−3}",
-          "x = 3",
-          "x = 19"
-         ],
-         "bon": 3
-        }
-       ],
-       "correction": [
-        "m = (10 + 16 + 16x)/(3 + x).",
-        "(26 + 16x) = 15(3 + x) ⇔ 26 + 16x = 45 + 15x ⇔ x = 19."
+        "E(Mₙ) = (1/n) × n × 120 = 120 ; V(Mₙ) = (1/n²) × n × 1728 = 1728/n.",
+        "114 \u003c Mₙ \u003c 126 ⇔ |Mₙ − 120| \u003c 6, et P(|Mₙ − 120| ≥ 6) ≤ (1728/n)/6² = 48/n.",
+        "Donc P(114 \u003c Mₙ \u003c 126) ≥ 1 − 48/n, et 1 − 48/n ≥ 0,85 ⇔ n ≥ 48/0,15 = 320.",
+        "Avec au moins 320 familles, le prix moyen payé est entre 114 € et 126 € avec une probabilité d'au moins 0,85."
        ],
        "indice": "",
        "seance": 1
@@ -3434,743 +2733,374 @@ window.BANQUE = {
      ]
     },
     {
-     "titre": "Partie 2, exercice 1 : produit scalaire et géométrie repérée",
+     "titre": "Exercice 2 (4 points) : vrai ou faux, espace et dénombrement",
      "exercices": [
       {
-       "id": "s1-e1-1",
-       "titre": "Exercice 1, question 1",
-       "enonce": "OABC est un carré de côté 4 : A(4 ; 0), B(4 ; 4), C(0 ; 4), et I(4 ; 3). Donner les coordonnées de OI et OC, puis le produit scalaire OI · OC.",
+       "id": "b26-e2-1",
+       "titre": "Exercice 2, affirmation 1",
+       "enonce": "Espace muni d'un repère orthonormé. A(3 ; 0 ; 2), B(2 ; 1 ; −3), plan (P) : −x + y − 5z − 0,5 = 0. Affirmation 1 : (P) est orthogonal à (AB) et passe par le milieu de [AB]. Vraie ou fausse ? Justifier.",
        "champs": [
-        {
-         "type": "nombre",
-         "label": "x de OI",
-         "valeur": 4,
-         "tol": 1e-09,
-         "affiche": "4"
-        },
-        {
-         "type": "nombre",
-         "label": "y de OI",
-         "valeur": 3,
-         "tol": 1e-09,
-         "affiche": "3"
-        },
-        {
-         "type": "nombre",
-         "label": "OI · OC",
-         "valeur": 12,
-         "tol": 1e-09,
-         "affiche": "12"
-        }
-       ],
-       "correction": [
-        "OI(4 ; 3) et OC(0 ; 4).",
-        "OI · OC = 4 × 0 + 3 × 4 = 12."
-       ],
-       "indice": "",
-       "seance": 1,
-       "figure": "s1-ex1"
-      },
-      {
-       "id": "s1-e1-2",
-       "titre": "Exercice 1, question 2",
-       "enonce": "H est le projeté orthogonal de C sur la droite (OI). Exprimer OI · OC avec les longueurs OH et OI, calculer OI, puis en déduire OH.",
-       "champs": [
-        {
-         "type": "nombre",
-         "label": "OI",
-         "valeur": 5,
-         "tol": 1e-09,
-         "affiche": "5"
-        },
-        {
-         "type": "nombre",
-         "label": "OH",
-         "valeur": 2.4,
-         "tol": 1e-06,
-         "affiche": "2,4"
-        }
-       ],
-       "correction": [
-        "H est sur [OI], donc OI · OC = OI · OH = OI × OH.",
-        "OI = √(4² + 3²) = √25 = 5.",
-        "5 × OH = 12, donc OH = 12/5 = 2,4."
-       ],
-       "indice": "",
-       "seance": 1,
-       "figure": "s1-ex1"
-      },
-      {
-       "id": "s1-e1-3",
-       "titre": "Exercice 1, question 3",
-       "enonce": "Déterminer une équation cartésienne de (CH) sous la forme 4x + 3y + c = 0. Justifier que le cercle ℰ de centre D(2 ; 2) et de rayon 0,5 a pour équation x² + y² − 4x − 4y + 7,75 = 0. Le point M(1,5 ; 2) est-il sur ℰ et sur (CH) ?",
-       "champs": [
-        {
-         "type": "nombre",
-         "label": "c",
-         "valeur": -12,
-         "tol": 1e-09,
-         "affiche": "−12"
-        },
         {
          "type": "choix",
-         "label": "M est à l'intersection ?",
+         "label": "affirmation 1",
+         "options": [
+          "vraie",
+          "fausse"
+         ],
+         "bon": 0
+        }
+       ],
+       "correction": [
+        "AB(−1 ; 1 ; −5) est égal au vecteur normal n(−1 ; 1 ; −5) de (P) : (P) est orthogonal à (AB).",
+        "Milieu I(2,5 ; 0,5 ; −0,5) : −2,5 + 0,5 + 2,5 − 0,5 = 0, donc I est dans (P).",
+        "Affirmation vraie."
+       ],
+       "indice": "",
+       "seance": 1
+      },
+      {
+       "id": "b26-e2-2",
+       "titre": "Exercice 2, affirmation 2",
+       "enonce": "(d) : x = t, y = −1,5 − t, z = 2 − 2t. Affirmation 2 : (d) et (AB) sont sécantes. Vraie ou fausse ?",
+       "champs": [
+        {
+         "type": "choix",
+         "label": "affirmation 2",
+         "options": [
+          "vraie",
+          "fausse"
+         ],
+         "bon": 1
+        }
+       ],
+       "correction": [
+        "(AB) : x = 3 − s, y = s, z = 2 − 5s.",
+        "Égaler x et y : t = 3 − s et −1,5 − t = s donnent −1,5 − 3 + s = s, soit −4,5 = 0 : impossible.",
+        "Aucun point commun (et vecteurs directeurs non colinéaires) : droites non coplanaires. Affirmation fausse."
+       ],
+       "indice": "",
+       "seance": 1
+      },
+      {
+       "id": "b26-e2-3",
+       "titre": "Exercice 2, affirmation 3",
+       "enonce": "C(1,5 ; −3 ; −1). Affirmation 3 : l'angle ACB, arrondi à 10^{−1}, mesure 70,5°. Vraie ou fausse ?",
+       "champs": [
+        {
+         "type": "choix",
+         "label": "affirmation 3",
+         "options": [
+          "vraie",
+          "fausse"
+         ],
+         "bon": 0
+        }
+       ],
+       "correction": [
+        "CA(1,5 ; 3 ; 3) et CB(0,5 ; 4 ; −2) : CA · CB = 0,75 + 12 − 6 = 6,75.",
+        "‖CA‖ = √20,25 = 4,5 et ‖CB‖ = √20,25 = 4,5.",
+        "cos(ACB) = 6,75/20,25 = 1/3, donc ACB = 70,528…° : affirmation vraie."
+       ],
+       "indice": "",
+       "seance": 1
+      },
+      {
+       "id": "b26-e2-4",
+       "titre": "Exercice 2, affirmation 4",
+       "enonce": "Digicodes à 8 touches. Porte A : 3 symboles différents dans l'ordre. Porte B : 4 symboles différents, ordre indifférent. Codes choisis au hasard. Affirmation 4 : Titouan (porte B) a plus de chances d'ouvrir que Clotilde (porte A). Vraie ou fausse ?",
+       "champs": [
+        {
+         "type": "choix",
+         "label": "affirmation 4",
+         "options": [
+          "vraie",
+          "fausse"
+         ],
+         "bon": 0
+        }
+       ],
+       "correction": [
+        "Porte A : arrangements, 8 × 7 × 6 = 336 codes, probabilité 1/336.",
+        "Porte B : combinaisons, C(8, 4) = 70 codes, probabilité 1/70.",
+        "1/70 > 1/336 : affirmation vraie."
+       ],
+       "indice": "",
+       "seance": 1
+      }
+     ]
+    },
+    {
+     "titre": "Exercice 3 (6 points) : équation différentielle et suite",
+     "exercices": [
+      {
+       "id": "b26-e3-1",
+       "titre": "Exercice 3, partie A, questions 1 et 2",
+       "enonce": "T est solution de (E) : y' = −0,035y + 0,91 et T(0) = 18 (t en dizaines de minutes). Donner les solutions de (E), puis montrer que T(t) = 26 − 8e^{−0,035t}.",
+       "champs": [
+        {
+         "type": "nombre",
+         "label": "solution constante",
+         "valeur": 26,
+         "tol": 1e-09,
+         "affiche": "26"
+        }
+       ],
+       "correction": [
+        "y' = ay + b : y(t) = C e^{at} − b/a, avec −b/a = 0,91/0,035 = 26.",
+        "Solutions : y(t) = C e^{−0,035t} + 26, C réel.",
+        "T(0) = C + 26 = 18, donc C = −8 et T(t) = 26 − 8e^{−0,035t}."
+       ],
+       "indice": "",
+       "seance": 1
+      },
+      {
+       "id": "b26-e3-2",
+       "titre": "Exercice 3, partie A, question 3",
+       "enonce": "Au bout de combien de temps la pièce atteint-elle 20 °C ? Résultat en heures et minutes, à la minute.",
+       "champs": [
+        {
+         "type": "nombre",
+         "label": "durée en minutes",
+         "valeur": 82,
+         "tol": 0.5,
+         "affiche": "82"
+        }
+       ],
+       "correction": [
+        "26 − 8e^{−0,035t} = 20 ⇔ e^{−0,035t} = 0,75 ⇔ t = −ln(0,75)/0,035.",
+        "t = 8,219… dizaines de minutes, soit 82,194… min.",
+        "À la minute : 82 min, soit 1 h 22 min."
+       ],
+       "indice": "",
+       "seance": 1
+      },
+      {
+       "id": "b26-e3-3",
+       "titre": "Exercice 3, partie A, question 4",
+       "enonce": "Si le chauffage ne s'éteint pas, la température peut-elle dépasser 28 °C ? Justifier.",
+       "champs": [
+        {
+         "type": "choix",
+         "label": "dépasse 28 °C ?",
          "options": [
           "oui",
           "non"
          ],
-         "bon": 0
+         "bon": 1
         }
        ],
        "correction": [
-        "(CH) est perpendiculaire à (OI) : OI(4 ; 3) est un vecteur normal, d'où 4x + 3y + c = 0.",
-        "C(0 ; 4) est sur la droite : 12 + c = 0, c = −12. Équation : 4x + 3y − 12 = 0.",
-        "ℰ : (x − 2)² + (y − 2)² = 0,25 ⇔ x² − 4x + 4 + y² − 4y + 4 − 0,25 = 0 ⇔ x² + y² − 4x − 4y + 7,75 = 0.",
-        "M : (1,5 − 2)² + 0² = 0,25, donc M est sur ℰ. 4 × 1,5 + 3 × 2 − 12 = 0, donc M est sur (CH).",
-        "M appartient à l'intersection."
+        "8e^{−0,035t} > 0, donc T(t) \u003c 26 pour tout t.",
+        "La température reste sous 26 °C (elle tend vers 26) : elle ne dépassera jamais 28 °C."
        ],
        "indice": "",
-       "seance": 1,
-       "figure": "s1-ex1"
+       "seance": 1
+      },
+      {
+       "id": "b26-e3-4",
+       "titre": "Exercice 3, partie B, questions 1 et 2",
+       "enonce": "u₀ = 20 et u_{n+1} = 0,965uₙ + 0,35 + 0,07e^{−0,1n}. Montrer que u₁ = 19,72, puis par récurrence que uₙ > 10 pour tout n.",
+       "champs": [
+        {
+         "type": "nombre",
+         "label": "u₁",
+         "valeur": 19.72,
+         "tol": 1e-06,
+         "affiche": "19,72"
+        }
+       ],
+       "correction": [
+        "u₁ = 0,965 × 20 + 0,35 + 0,07 = 19,3 + 0,42 = 19,72.",
+        "Initialisation : u₀ = 20 > 10.",
+        "Hérédité : si uₙ > 10, alors 0,965uₙ > 9,65, donc 0,965uₙ + 0,35 > 10, et 0,07e^{−0,1n} > 0.",
+        "Donc u_{n+1} > 10 : la propriété est vraie pour tout n."
+       ],
+       "indice": "",
+       "seance": 1
+      },
+      {
+       "id": "b26-e3-5",
+       "titre": "Exercice 3, partie B, questions 3 et 4",
+       "enonce": "On admet que (uₙ) est décroissante. En déduire qu'elle converge, montrer que sa limite ℓ vérifie ℓ = 0,965ℓ + 0,35, puis calculer ℓ et l'interpréter.",
+       "champs": [
+        {
+         "type": "nombre",
+         "label": "ℓ",
+         "valeur": 10,
+         "tol": 1e-09,
+         "affiche": "10"
+        }
+       ],
+       "correction": [
+        "Décroissante et minorée par 10 : (uₙ) converge.",
+        "e^{−0,1n} tend vers 0 ; en passant à la limite dans la relation : ℓ = 0,965ℓ + 0,35.",
+        "0,035ℓ = 0,35, donc ℓ = 10 : sans chauffage, la pièce se refroidirait vers 10 °C."
+       ],
+       "indice": "",
+       "seance": 1
+      },
+      {
+       "id": "b26-e3-6",
+       "titre": "Exercice 3, partie B, question 5",
+       "enonce": "Compléter la fonction Python marche() (lignes « while … », « u = … », « n = … ») pour qu'elle renvoie le nombre de dizaines de minutes à partir duquel le chauffage se remet en marche (u ≤ 18), puis donner ce nombre.",
+       "champs": [
+        {
+         "type": "nombre",
+         "label": "n renvoyé",
+         "valeur": 8,
+         "tol": 1e-09,
+         "affiche": "8"
+        }
+       ],
+       "correction": [
+        "while u > 18 :",
+        "u = 0.965*u + 0.35 + 0.07*exp(-0.1*n)   (avec from math import exp)",
+        "n = n + 1",
+        "u se calcule avec l'ancienne valeur de n, avant de l'augmenter.",
+        "La fonction renvoie 8 : u₇ > 18 et u₈ ≤ 18, le chauffage se relance au bout de 80 minutes."
+       ],
+       "indice": "",
+       "seance": 1
       }
      ]
     },
     {
-     "titre": "Partie 2, exercice 2 : second degré, suites et dérivation",
+     "titre": "Exercice 4 (5 points) : logarithme, convexité, intégrale",
      "exercices": [
       {
-       "id": "s1-e2-1",
-       "titre": "Exercice 2, question 1.a",
-       "enonce": "g(x) = x² − 5x + 4. Étudier le signe de g sur ℝ : donner ses racines.",
+       "id": "b26-e4-1",
+       "titre": "Exercice 4, partie A, questions 1 et 2",
+       "enonce": "f(x) = a + b ln(x + 1)/(x + 1) sur ]−1 ; +∞[. La courbe passe par A(0 ; 1) et T_{A} est sa tangente en A (figure). Justifier que a = 1, puis lire f'(0) et le signe de f''(1).",
        "champs": [
         {
          "type": "nombre",
-         "label": "plus petite racine",
-         "valeur": 1,
+         "label": "f'(0)",
+         "valeur": 4,
          "tol": 1e-09,
-         "affiche": "1"
+         "affiche": "4"
         },
         {
+         "type": "choix",
+         "label": "signe de f''(1)",
+         "options": [
+          "positif",
+          "négatif"
+         ],
+         "bon": 1
+        }
+       ],
+       "correction": [
+        "f(0) = a + b ln(1)/1 = a, et f(0) = 1 : a = 1.",
+        "f'(0) est le coefficient directeur de T_{A}, qui passe par (0 ; 1) et (1 ; 5) : f'(0) = 4.",
+        "Autour de x = 1, la courbe est sous ses tangentes : f est concave, f''(1) \u003c 0."
+       ],
+       "indice": "",
+       "seance": 1,
+       "figure": "b26-ex4"
+      },
+      {
+       "id": "b26-e4-2",
+       "titre": "Exercice 4, partie A, question 3",
+       "enonce": "Montrer que f'(x) = b(1 − ln(x + 1))/(x + 1)², puis en déduire b.",
+       "champs": [
+        {
          "type": "nombre",
-         "label": "plus grande racine",
+         "label": "b",
          "valeur": 4,
          "tol": 1e-09,
          "affiche": "4"
         }
        ],
        "correction": [
-        "Δ = 25 − 16 = 9, racines (5 − 3)/2 = 1 et (5 + 3)/2 = 4 : g(x) = (x − 1)(x − 4).",
-        "a = 1 > 0 : g est positive sur ]−∞ ; 1] ∪ [4 ; +∞[ et négative sur [1 ; 4]."
+        "Quotient u/v avec u = b ln(x + 1), u' = b/(x + 1), v = x + 1, v' = 1.",
+        "f'(x) = (b/(x + 1) × (x + 1) − b ln(x + 1))/(x + 1)² = b(1 − ln(x + 1))/(x + 1)².",
+        "f'(0) = b(1 − 0)/1 = b, et f'(0) = 4 : b = 4."
        ],
        "indice": "",
        "seance": 1
       },
       {
-       "id": "s1-e2-2",
-       "titre": "Exercice 2, question 1.b et 1.c",
-       "enonce": "Aₙ est le point de la courbe de g d'abscisse n, et aₙ le coefficient directeur de (AₙA_{n+1}). Justifier que aₙ = 2n − 4, puis donner la nature de la suite (aₙ), sa raison et a₀.",
+       "id": "b26-e4-3",
+       "titre": "Exercice 4, partie B, questions 1 et 2",
+       "enonce": "Désormais f(x) = 1 + 4 ln(x + 1)/(x + 1). Justifier que y = 1 est asymptote, puis résoudre 1 − ln(x + 1) > 0 sur ]−1 ; +∞[.",
        "champs": [
-        {
-         "type": "choix",
-         "label": "nature",
-         "options": [
-          "arithmétique",
-          "géométrique",
-          "ni l'une ni l'autre"
-         ],
-         "bon": 0
-        },
-        {
-         "type": "nombre",
-         "label": "raison",
-         "valeur": 2,
-         "tol": 1e-09,
-         "affiche": "2"
-        },
-        {
-         "type": "nombre",
-         "label": "a₀",
-         "valeur": -4,
-         "tol": 1e-09,
-         "affiche": "−4"
-        }
-       ],
-       "correction": [
-        "aₙ = (g(n + 1) − g(n)) / ((n + 1) − n) = g(n + 1) − g(n).",
-        "g(n + 1) = n² + 2n + 1 − 5n − 5 + 4 = n² − 3n, et g(n) = n² − 5n + 4.",
-        "aₙ = (n² − 3n) − (n² − 5n + 4) = 2n − 4.",
-        "a_{n+1} − aₙ = 2 : suite arithmétique de raison 2 et de premier terme a₀ = −4."
-       ],
-       "indice": "",
-       "seance": 1
-      },
-      {
-       "id": "s1-e2-3",
-       "titre": "Exercice 2, question 2.a et 2.b",
-       "enonce": "f(x) = x − 5 + 4/x sur [0,5 ; 8]. Vérifier que f(x) = g(x)/x, puis donner la position de la courbe 𝒞 par rapport à l'axe des abscisses.",
-       "champs": [],
-       "correction": [
-        "x − 5 + 4/x = (x² − 5x + 4)/x = g(x)/x.",
-        "Sur [0,5 ; 8], x > 0 : f(x) a le signe de g(x).",
-        "𝒞 est au-dessus de l'axe sur [0,5 ; 1[ et ]4 ; 8], en dessous sur ]1 ; 4[, et le coupe en x = 1 et x = 4."
-       ],
-       "indice": "",
-       "seance": 1
-      },
-      {
-       "id": "s1-e2-4",
-       "titre": "Exercice 2, question 2.c et 2.d",
-       "enonce": "Montrer que f'(x) = (x − 2)(x + 2)/x², puis dresser le tableau de variations de f sur [0,5 ; 8]. Donner le minimum de f et les valeurs aux bornes.",
-       "champs": [
-        {
-         "type": "nombre",
-         "label": "x du minimum",
-         "valeur": 2,
-         "tol": 1e-09,
-         "affiche": "2"
-        },
-        {
-         "type": "nombre",
-         "label": "minimum",
-         "valeur": -1,
-         "tol": 1e-09,
-         "affiche": "−1"
-        },
-        {
-         "type": "nombre",
-         "label": "f(0,5)",
-         "valeur": 3.5,
-         "tol": 1e-06,
-         "affiche": "3,5"
-        },
-        {
-         "type": "nombre",
-         "label": "f(8)",
-         "valeur": 3.5,
-         "tol": 1e-06,
-         "affiche": "3,5"
-        }
-       ],
-       "correction": [
-        "f'(x) = 1 − 4/x² = (x² − 4)/x² = (x − 2)(x + 2)/x².",
-        "Sur [0,5 ; 8] : x² > 0 et x + 2 > 0, donc f'(x) a le signe de x − 2.",
-        "f décroît sur [0,5 ; 2] et croît sur [2 ; 8].",
-        "f(0,5) = 0,5 − 5 + 8 = 3,5 ; f(2) = 2 − 5 + 2 = −1 ; f(8) = 8 − 5 + 0,5 = 3,5."
-       ],
-       "indice": "",
-       "seance": 1
-      },
-      {
-       "id": "s1-e2-5",
-       "titre": "Exercice 2, question 2.e",
-       "enonce": "Faire un schéma de l'allure de 𝒞 qui montre les résultats de 2.b et 2.d.",
-       "champs": [],
-       "correction": [
-        "Points à placer : (0,5 ; 3,5), (1 ; 0), (2 ; −1) minimum, (4 ; 0), (8 ; 3,5).",
-        "La courbe descend jusqu'en (2 ; −1), puis remonte ; elle passe sous l'axe entre 1 et 4."
-       ],
-       "indice": "",
-       "seance": 1
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "s0-2",
-   "titre": "Sujet 0 n° 2",
-   "duree": 120,
-   "parties": [
-    {
-     "titre": "Partie 1 : automatismes (QCM, 6 points)",
-     "exercices": [
-      {
-       "id": "s2-q1",
-       "titre": "Question 1",
-       "enonce": "Avec l'arbre de la figure, on cherche p(B). On a :",
-       "champs": [
-        {
-         "type": "choix",
-         "label": "réponse",
-         "options": [
-          "p(B) = 0,18",
-          "p(B) = 0,12",
-          "p(B) = 0,66",
-          "p(B) = 0,3"
-         ],
-         "bon": 0
-        }
-       ],
-       "correction": [
-        "p(A) = 0,4, p_{A}(B) = 0,3 ; p(Ā) = 0,6 et p_{Ā}(B) = 1 − 0,9 = 0,1.",
-        "p(B) = 0,4 × 0,3 + 0,6 × 0,1 = 0,12 + 0,06 = 0,18."
-       ],
-       "indice": "",
-       "seance": 1,
-       "figure": "s2-q1"
-      },
-      {
-       "id": "s2-q2",
-       "titre": "Question 2",
-       "enonce": "Une tablette coûte 200 euros. Son prix diminue de 30 %. Le nouveau prix est :",
-       "champs": [
-        {
-         "type": "choix",
-         "label": "réponse",
-         "options": [
-          "140 euros",
-          "170 euros",
-          "194 euros",
-          "197 euros"
-         ],
-         "bon": 0
-        }
-       ],
-       "correction": [
-        "200 × 0,7 = 140."
-       ],
-       "indice": "",
-       "seance": 1
-      },
-      {
-       "id": "s2-q3",
-       "titre": "Question 3",
-       "enonce": "Une réduction de 50 % suivie d'une augmentation de 50 % équivaut à :",
-       "champs": [
-        {
-         "type": "choix",
-         "label": "réponse",
-         "options": [
-          "une réduction de 50 %",
-          "une réduction de 25 %",
-          "une augmentation de 25 %",
-          "une augmentation de 75 %"
-         ],
-         "bon": 1
-        }
-       ],
-       "correction": [
-        "0,5 × 1,5 = 0,75 = 1 − 0,25 : réduction de 25 %."
-       ],
-       "indice": "",
-       "seance": 1
-      },
-      {
-       "id": "s2-q4",
-       "titre": "Question 4",
-       "enonce": "Le quart des élèves d'un lycée sont internes, et la moitié des internes sont des filles. La proportion de filles internes parmi tous les élèves est :",
-       "champs": [
-        {
-         "type": "choix",
-         "label": "réponse",
-         "options": [
-          "4 %",
-          "12,5 %",
-          "25 %",
-          "50 %"
-         ],
-         "bon": 1
-        }
-       ],
-       "correction": [
-        "1/4 × 1/2 = 1/8 = 0,125 = 12,5 %."
-       ],
-       "indice": "",
-       "seance": 1
-      },
-      {
-       "id": "s2-q5",
-       "titre": "Question 5",
-       "enonce": "N = 10⁷ / 5². On a :",
-       "champs": [
-        {
-         "type": "choix",
-         "label": "réponse",
-         "options": [
-          "N = 2⁵",
-          "N = 20 000",
-          "N = 1/10⁵",
-          "N = 4 × 10⁵"
-         ],
-         "bon": 3
-        }
-       ],
-       "correction": [
-        "10⁷ / 25 = 10⁷ × 4 / 100 = 4 × 10⁵."
-       ],
-       "indice": "",
-       "seance": 1
-      },
-      {
-       "id": "s2-q6",
-       "titre": "Question 6",
-       "enonce": "Un appareil a besoin de 7,5 × 10⁶ J pour démarrer. Sachant que 1 kWh = 3,6 × 10⁶ J, cela fait :",
-       "champs": [
-        {
-         "type": "choix",
-         "label": "réponse",
-         "options": [
-          "0,5 kWh",
-          "2,08 kWh",
-          "5,3 kWh",
-          "20,35 kWh"
-         ],
-         "bon": 1
-        }
-       ],
-       "correction": [
-        "7,5 × 10⁶ / (3,6 × 10⁶) = 7,5 / 3,6, un peu plus de 2 (3,6 × 2 = 7,2) : 2,08 kWh."
-       ],
-       "indice": "",
-       "seance": 1
-      },
-      {
-       "id": "s2-q7",
-       "titre": "Question 7",
-       "enonce": "La droite d passe par A(0 ; −1) et B(2 ; 5). Son coefficient directeur vaut :",
-       "champs": [
-        {
-         "type": "choix",
-         "label": "réponse",
-         "options": [
-          "−1/2",
-          "2",
-          "3",
-          "1/3"
-         ],
-         "bon": 2
-        }
-       ],
-       "correction": [
-        "(5 − (−1))/(2 − 0) = 6/2 = 3."
-       ],
-       "indice": "",
-       "seance": 1
-      },
-      {
-       "id": "s2-q8",
-       "titre": "Question 8",
-       "enonce": "On a représenté une droite D (figure). La seule équation susceptible de la représenter est :",
-       "champs": [
-        {
-         "type": "choix",
-         "label": "réponse",
-         "options": [
-          "2x − y = 0",
-          "2x + y + 1 = 0",
-          "y = x² − (x + 1)² + 1",
-          "y = 2x − 1"
-         ],
-         "bon": 2
-        }
-       ],
-       "correction": [
-        "D passe par l'origine et descend.",
-        "x² − (x + 1)² + 1 = x² − x² − 2x − 1 + 1 = −2x : droite passant par l'origine, de pente −2.",
-        "a : pente 2, elle monte. b et d : elles ne passent pas par l'origine."
-       ],
-       "indice": "",
-       "seance": 1,
-       "figure": "s2-q8"
-      },
-      {
-       "id": "s2-q9",
-       "titre": "Question 9",
-       "enonce": "S est l'ensemble des solutions de x² = 10 sur ℝ. On a :",
-       "champs": [
-        {
-         "type": "choix",
-         "label": "réponse",
-         "options": [
-          "S = {−5 ; 5}",
-          "S = {−√5 ; √5}",
-          "S = {−√10 ; √10}",
-          "S = ∅"
-         ],
-         "bon": 2
-        }
-       ],
-       "correction": [
-        "x² = 10 ⇔ x = √10 ou x = −√10."
-       ],
-       "indice": "",
-       "seance": 1
-      },
-      {
-       "id": "s2-q10",
-       "titre": "Question 10",
-       "enonce": "Le tableau de signes de f(x) = (3x − 15)(x + 2) sur ℝ est :",
-       "champs": [
-        {
-         "type": "choix",
-         "label": "réponse",
-         "options": [
-          "racines −2 et 5 ; signes + 0 − 0 +",
-          "racines −2 et 5 ; signes − 0 + 0 −",
-          "racines −5 et 2 ; signes + 0 − 0 +",
-          "racines −5 et 2 ; signes − 0 + 0 −"
-         ],
-         "bon": 0
-        }
-       ],
-       "correction": [
-        "3x − 15 = 0 ⇔ x = 5 et x + 2 = 0 ⇔ x = −2.",
-        "En développant, le coefficient de x² est 3 > 0 : positif à l'extérieur des racines."
-       ],
-       "indice": "",
-       "seance": 1
-      },
-      {
-       "id": "s2-q11",
-       "titre": "Question 11",
-       "enonce": "La forme développée de (2x + 0,5)² est :",
-       "champs": [
-        {
-         "type": "choix",
-         "label": "réponse",
-         "options": [
-          "4x² + x + 0,25",
-          "4x² + 4x + 2",
-          "4x² + 2x + 0,25",
-          "4x² + 2x + 1"
-         ],
-         "bon": 2
-        }
-       ],
-       "correction": [
-        "(2x)² + 2 × 2x × 0,5 + 0,5² = 4x² + 2x + 0,25."
-       ],
-       "indice": "",
-       "seance": 1
-      },
-      {
-       "id": "s2-q12",
-       "titre": "Question 12",
-       "enonce": "L'accélération centripète vaut a = v²/R (v et R positifs). On en tire :",
-       "champs": [
-        {
-         "type": "choix",
-         "label": "réponse",
-         "options": [
-          "v = aR²",
-          "v = √(aR)",
-          "v = √(a/R)",
-          "v = a²/R"
-         ],
-         "bon": 1
-        }
-       ],
-       "correction": [
-        "v² = aR, et v > 0 : v = √(aR)."
-       ],
-       "indice": "",
-       "seance": 1
-      }
-     ]
-    },
-    {
-     "titre": "Partie 2, exercice 1 : suites",
-     "exercices": [
-      {
-       "id": "s2-e1-1",
-       "titre": "Exercice 1, question 1",
-       "enonce": "En 2020, une ville compte 10 000 habitants. On modélise par u₀ = 10 000 et u_{n+1} = 1,08uₙ − 300, où uₙ est la population en 2020 + n. Que représente u₁ ? Calculer u₁.",
-       "champs": [
-        {
-         "type": "nombre",
-         "label": "u₁",
-         "valeur": 10500,
-         "tol": 1e-09,
-         "affiche": "10500"
-        }
-       ],
-       "correction": [
-        "u₁ est la population en 2021.",
-        "u₁ = 1,08 × 10 000 − 300 = 10 800 − 300 = 10 500."
-       ],
-       "indice": "",
-       "seance": 1
-      },
-      {
-       "id": "s2-e1-2",
-       "titre": "Exercice 1, question 2.a à 2.c",
-       "enonce": "vₙ = uₙ − 3750. Déterminer v₀, démontrer que v_{n+1} = 1,08vₙ et donner la nature de (vₙ).",
-       "champs": [
-        {
-         "type": "nombre",
-         "label": "v₀",
-         "valeur": 6250,
-         "tol": 1e-09,
-         "affiche": "6250"
-        },
-        {
-         "type": "choix",
-         "label": "nature",
-         "options": [
-          "arithmétique",
-          "géométrique",
-          "ni l'une ni l'autre"
-         ],
-         "bon": 1
-        },
-        {
-         "type": "nombre",
-         "label": "raison",
-         "valeur": 1.08,
-         "tol": 1e-06,
-         "affiche": "1,08"
-        }
-       ],
-       "correction": [
-        "v₀ = 10 000 − 3750 = 6250.",
-        "v_{n+1} = u_{n+1} − 3750 = 1,08uₙ − 300 − 3750 = 1,08uₙ − 4050.",
-        "Or 4050 = 1,08 × 3750, donc v_{n+1} = 1,08(uₙ − 3750) = 1,08vₙ.",
-        "(vₙ) est géométrique de raison 1,08 et de premier terme 6250."
-       ],
-       "indice": "",
-       "seance": 1
-      },
-      {
-       "id": "s2-e1-3",
-       "titre": "Exercice 1, question 2.d et 2.e",
-       "enonce": "Exprimer vₙ en fonction de n, puis en déduire que uₙ = 6250 × 1,08ⁿ + 3750.",
-       "champs": [],
-       "correction": [
-        "Suite géométrique : vₙ = v₀ × qⁿ = 6250 × 1,08ⁿ.",
-        "uₙ = vₙ + 3750 = 6250 × 1,08ⁿ + 3750."
-       ],
-       "indice": "",
-       "seance": 1
-      },
-      {
-       "id": "s2-e1-4",
-       "titre": "Exercice 1, question 3",
-       "enonce": "Le tableau (figure) donne uₙ pour n de 0 à 19. Une école ouvrira dès que la population atteindra 19 000 habitants, et sa construction dure deux ans. En quelle année faut-il commencer la construction ?",
-       "champs": [
-        {
-         "type": "nombre",
-         "label": "année",
-         "valeur": 2030,
-         "tol": 1e-09,
-         "affiche": "2030"
-        }
-       ],
-       "correction": [
-        "u_{11} ≈ 18 322 \u003c 19 000 et u_{12} ≈ 19 488 ≥ 19 000.",
-        "La population atteint 19 000 en 2020 + 12 = 2032.",
-        "Deux ans de travaux : il faut commencer en 2030."
-       ],
-       "indice": "",
-       "seance": 1,
-       "figure": "s2-tableur"
-      }
-     ]
-    },
-    {
-     "titre": "Partie 2, exercice 2 : second degré, dérivation et exponentielle",
-     "exercices": [
-      {
-       "id": "s2-e2-1",
-       "titre": "Exercice 2, partie A",
-       "enonce": "P(x) = 2x² + x − 10 sur [−5 ; 3]. Déterminer les racines de P, l'axe de symétrie de la parabole y = P(x), puis le tableau de signes de P sur [−5 ; 3].",
-       "champs": [
-        {
-         "type": "nombre",
-         "label": "plus petite racine",
-         "valeur": -2.5,
-         "tol": 1e-06,
-         "affiche": "−2,5"
-        },
-        {
-         "type": "nombre",
-         "label": "plus grande racine",
-         "valeur": 2,
-         "tol": 1e-09,
-         "affiche": "2"
-        },
-        {
-         "type": "nombre",
-         "label": "axe : x =",
-         "valeur": -0.25,
-         "tol": 1e-06,
-         "affiche": "−0,25"
-        }
-       ],
-       "correction": [
-        "Δ = 1 + 80 = 81, racines (−1 − 9)/4 = −2,5 et (−1 + 9)/4 = 2.",
-        "L'axe de symétrie passe par le milieu des racines : x = (−2,5 + 2)/2 = −0,25.",
-        "a = 2 > 0 : P positive sur [−5 ; −2,5[ et ]2 ; 3], négative sur ]−2,5 ; 2[."
-       ],
-       "indice": "",
-       "seance": 1
-      },
-      {
-       "id": "s2-e2-2",
-       "titre": "Exercice 2, partie B, questions 1 et 2",
-       "enonce": "La figure montre la courbe de f sur [−5 ; 3] ; la tangente en A, d'abscisse 2, est horizontale. Donner f'(2), puis résoudre graphiquement f'(x) \u003c 0.",
-       "champs": [
-        {
-         "type": "nombre",
-         "label": "f'(2)",
-         "valeur": 0,
-         "tol": 1e-09,
-         "affiche": "0"
-        },
-        {
-         "type": "nombre",
-         "label": "borne gauche (environ)",
-         "valeur": -2.5,
-         "tol": 0.26,
-         "affiche": "−2,5"
-        },
         {
          "type": "nombre",
          "label": "borne droite",
-         "valeur": 2,
-         "tol": 0.11,
-         "affiche": "2"
+         "valeur": 1.718281828459045,
+         "tol": 0.006,
+         "affiche": "1,718…"
         }
        ],
        "correction": [
-        "Tangente horizontale : f'(2) = 0.",
-        "f'(x) \u003c 0 là où la courbe descend : environ sur ]−2,5 ; 2[."
-       ],
-       "indice": "",
-       "seance": 1,
-       "figure": "s2-ex2"
-      },
-      {
-       "id": "s2-e2-3",
-       "titre": "Exercice 2, partie B, question 3",
-       "enonce": "f(x) = (4x² − 14x + 8)e^{0,5x}. Démontrer que f'(x) = P(x)e^{0,5x}.",
-       "champs": [],
-       "correction": [
-        "Produit uv avec u(x) = 4x² − 14x + 8, u'(x) = 8x − 14, v(x) = e^{0,5x}, v'(x) = 0,5e^{0,5x}.",
-        "f'(x) = (8x − 14)e^{0,5x} + 0,5(4x² − 14x + 8)e^{0,5x}.",
-        "= (8x − 14 + 2x² − 7x + 4)e^{0,5x} = (2x² + x − 10)e^{0,5x} = P(x)e^{0,5x}."
+        "Avec X = x + 1 → +∞ : ln(X)/X → 0 (croissances comparées), donc f(x) → 1 : asymptote y = 1 en +∞.",
+        "1 − ln(x + 1) > 0 ⇔ ln(x + 1) \u003c 1 ⇔ x + 1 \u003c e ⇔ x \u003c e − 1.",
+        "Solutions : ]−1 ; e − 1[."
        ],
        "indice": "",
        "seance": 1
       },
       {
-       "id": "s2-e2-4",
-       "titre": "Exercice 2, partie B, question 4",
-       "enonce": "Avec la partie A, dresser le tableau de variations de f sur [−5 ; 3] (sans calculer les images).",
+       "id": "b26-e4-4",
+       "titre": "Exercice 4, partie B, question 3",
+       "enonce": "lim f = −∞ en −1. Dresser le tableau de variations complet de f avec la valeur exacte de son extremum.",
        "champs": [
         {
-         "type": "choix",
-         "label": "sur [−2,5 ; 2], f est",
-         "options": [
-          "croissante",
-          "décroissante"
-         ],
-         "bon": 1
+         "type": "nombre",
+         "label": "maximum",
+         "valeur": 2.4715177646857693,
+         "tol": 0.006,
+         "affiche": "2,471…"
         }
        ],
        "correction": [
-        "e^{0,5x} > 0, donc f'(x) a le signe de P(x).",
-        "f croît sur [−5 ; −2,5], décroît sur [−2,5 ; 2], croît sur [2 ; 3].",
-        "Maximum local en −2,5, minimum local en 2."
+        "f'(x) a le signe de 1 − ln(x + 1) ((x + 1)² > 0 et b = 4 > 0).",
+        "f croît sur ]−1 ; e − 1], décroît sur [e − 1 ; +∞[.",
+        "Maximum : f(e − 1) = 1 + 4 ln(e)/e = 1 + 4/e = 2,471…",
+        "Limites : −∞ en −1, 1 en +∞."
+       ],
+       "indice": "",
+       "seance": 1
+      },
+      {
+       "id": "b26-e4-5",
+       "titre": "Exercice 4, partie B, question 4",
+       "enonce": "Montrer que f(x) = 1,5 a une unique solution α dans [2 ; +∞[ et en donner une valeur arrondie à 10^{−1}.",
+       "champs": [
+        {
+         "type": "nombre",
+         "label": "α",
+         "valeur": 25.09348547661149,
+         "tol": 0.06,
+         "affiche": "25,093…"
+        }
+       ],
+       "correction": [
+        "2 > e − 1 : f est continue et strictement décroissante sur [2 ; +∞[.",
+        "f(2) = 1 + 4 ln(3)/3 = 2,464… > 1,5 et f tend vers 1 \u003c 1,5 en +∞.",
+        "Corollaire du TVI : une unique solution α.",
+        "Calculatrice : f(25) = 1,501… > 1,5 et f(25,1) = 1,499… \u003c 1,5. α = 25,093…, soit 25,1 à 10^{−1}."
+       ],
+       "indice": "",
+       "seance": 1
+      },
+      {
+       "id": "b26-e4-6",
+       "titre": "Exercice 4, partie B, question 5",
+       "enonce": "Montrer que ∫₀² ln(x + 1)/(x + 1) dx = (ln 3)²/2, puis calculer l'aire du domaine entre l'axe des abscisses, la courbe, l'axe des ordonnées et la droite x = 2.",
+       "champs": [
+        {
+         "type": "nombre",
+         "label": "aire",
+         "valeur": 4.413897921625164,
+         "tol": 0.006,
+         "affiche": "4,413…"
+        }
+       ],
+       "correction": [
+        "ln(x + 1)/(x + 1) = u'u avec u = ln(x + 1) : primitive u²/2, d'où [(ln(x + 1))²/2]₀² = (ln 3)²/2.",
+        "Sur [0 ; 2], f ≥ 1 > 0 : l'aire est ∫₀² f(x) dx = ∫₀² 1 dx + 4 × (ln 3)²/2.",
+        "Aire = 2 + 2(ln 3)² = 4,413… u.a."
        ],
        "indice": "",
        "seance": 1
@@ -4179,11 +3109,5 @@ window.BANQUE = {
     }
    ]
   }
- ],
- "sujets0_source": "Sujets 0 de l'épreuve anticipée de mathématiques, voie générale, spécialité (ministère de l'Éducation nationale, Éduscol)",
- "sujets0_format": [
-  "Durée : 2 heures. Calculatrice interdite.",
-  "Partie 1 : automatismes, 12 questions à choix multiple, 6 points, sans justification.",
-  "Partie 2 : deux exercices rédigés, 14 points."
  ]
 };
