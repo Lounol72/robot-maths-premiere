@@ -44,7 +44,8 @@ def ex(ident, titre, enonce, champs, correction, indice="", seance=1):
 REGLES = ["Le calcul à la main vient avant le code.",
           "Un exercice raté est refait trois jours plus tard.",
           "Chaque chapitre donne une page de formules et quelques lignes dans un cahier d'erreurs.",
-          "Un module non validé après 2 jours de retard est mis de côté, on y revient en fin de semaine suivante."]
+          "Un module par jour : s'il n'est pas fini le soir, on passe quand même au suivant. "
+          "Ses exercices ratés reviennent au mini-contrôle."]
 
 from .terminale import CALENDRIER, MODULES, SUIVI  # noqa: E402  (terminale importe ex, nb, qcm, tr d'ici)
 

@@ -441,8 +441,8 @@ function vErreurs() {
   </div></div>`;
 }
 
-const SUJETS = [["mc1", "Mini-contrôle 1 : T1 à T3", [0, 1, 2]], ["mc2", "Mini-contrôle 2 : T4 à T6", [3, 4, 5]],
-  ["mc3", "Mini-contrôle 3 : T7 et T8", [6, 7]], ["mc4", "Mini-contrôle 4 : T9 à T11", [8, 9, 10]],
+const SUJETS = [["mc1", "Mini-contrôle 1 (jour 5) : T1 à T4", [0, 1, 2, 3]], ["mc2", "Mini-contrôle 2 (jour 10) : T5 à T8", [4, 5, 6, 7]],
+  ["mc3", "Révision : T9 à T11", [8, 9, 10]],
   ["tout", "Tous les modules", [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]]];
 let SJ = null;
 try { SJ = JSON.parse(localStorage.getItem(CLE_SUJET) || "null"); } catch (_) {}
@@ -504,19 +504,20 @@ setInterval(tic, 1000);
 
 function vSuivi() {
   const bac = S0[0];
-  return `<header class="band"><div class="in"><h1>Suivi du parcours</h1><p style="color:#bfd9dc;margin:10px 0 0">Les modules T1 à T11 jusqu'au début d'avril, puis un sujet de bac par semaine jusqu'à l'épreuve, mi-juin.</p></div></header>
+  return `<header class="band"><div class="in"><h1>Suivi du parcours</h1><p style="color:#bfd9dc;margin:10px 0 0">Tout le programme en 14 jours : un module par jour, deux mini-contrôles, et le sujet du bac 2026 le dernier jour.</p></div></header>
   <div class="band"><div class="in">
     <section style="margin-top:0"><h2>L'épreuve de spécialité</h2><ul class="fiche" style="columns:1">${bac.format.map(l => `<li>${esc(l)}</li>`).join("")}</ul>
-      <p>Le sujet du bac 2026 est dans l'onglet <a href="#sujet">Sujet chronométré</a>.</p></section>
+      <p>Le sujet du bac 2026, pour le jour 14, est dans l'onglet <a href="#sujet">Sujet chronométré</a>.</p></section>
     <section><h2>Étapes</h2>${B.suivi.map(([k, t]) => `<label class="coche"><input type="checkbox" id="s-${k}" data-suivi="${k}" ${S.suivi[k] ? "checked" : ""}> ${esc(t)}</label>`).join("")}</section>
-    <section><h2>Calendrier</h2><p class="mute">Trois séances par semaine, de 1 h à 1 h 30. Les chapitres déjà vus en classe passent plus vite : on commence par la séance 2.</p>
-      <div class="scroll"><table class="stack"><thead><tr><th>Quand</th><th>Modules</th><th>Objectif</th></tr></thead><tbody>
-      ${B.calendrier.map(([j, c, o]) => `<tr><td><b>${esc(j)}</b></td><td>${esc(c)}</td><td>${esc(o)}</td></tr>`).join("")}</tbody></table></div>
-      <p>Dès que les chapitres du bac blanc sont connus, on réordonne : un chapitre au programme du bac blanc passe avant.</p></section>
-    <section><h2>Rythme d'un module</h2><ol class="regles">
-      <li><b>Séance 1</b><br>Fiche de cours courte et exercices d'application à la main.</li>
-      <li><b>Séance 2</b><br>Exercices types, correction, puis nouvelle tentative des exercices ratés.</li>
-      <li><b>Séance 3</b><br>Code Python de la fonction du robot, vérifié contre le calcul à la main.</li></ol></section>
+    <section><h2>Les 14 jours</h2><p class="mute">Environ 2 h par jour. Un chapitre déjà bien compris en classe : on saute la séance 1 et on commence par la séance 2.</p>
+      <div class="scroll"><table class="stack"><thead><tr><th>Jour</th><th>Contenu</th><th>Objectif</th></tr></thead><tbody>
+      ${B.calendrier.map(([j, c, o]) => `<tr><td><b>Jour ${esc(j)}</b></td><td>${esc(c)}</td><td>${esc(o)}</td></tr>`).join("")}</tbody></table></div>
+      <p>Les exercices ratés reviennent trois jours plus tard : commencer chaque journée par l'onglet <a href="#refaire">À refaire</a>.</p></section>
+    <section><h2>Une journée type, environ 2 h</h2><ol class="regles">
+      <li><b>15 min · à refaire</b><br>Les exercices ratés il y a trois jours, sans regarder la correction.</li>
+      <li><b>30 min · séance 1</b><br>Lire la fiche, puis les exercices d'application à la main.</li>
+      <li><b>45 min · séance 2</b><br>Exercices types, correction, une ligne dans le cahier d'erreurs pour chaque raté.</li>
+      <li><b>30 min · séance 3</b><br>Le code Python du robot, vérifié contre le calcul à la main. S'il manque du temps, c'est elle qu'on raccourcit.</li></ol></section>
   </div></div>`;
 }
 
