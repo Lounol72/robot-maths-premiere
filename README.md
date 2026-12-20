@@ -10,7 +10,7 @@ Révisions du programme de spécialité de première, avec un robot simulé pour
 
 ## Par où commencer
 
-Elle suffit pour presque tout : exercices, corrections, et même le code Python de la
+La page web suffit pour presque tout : exercices, corrections, et même le code Python de la
 séance 3, qui tourne dans la page. Python installé sur l'ordinateur ne sert vraiment
 qu'au module 10, pour animer le robot avec turtle ou pygame.
 
