@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robot maths de première</title>
+<meta name="claude:search" content="Application de révision des maths de spécialité de première, organisée autour d'un robot simulé : onze modules (suites, second degré, dérivation, exponentielle, trigonométrie, produit scalaire, probabilités…). On fait les exercices à la main, on tape sa réponse, la page la vérifie, montre la correction et programme les exercices ratés trois jours plus tard. Un éditeur Python intégré vérifie les fonctions du robot codées par l'élève. Carte de parcours sur papier quadrillé, fiches de formules, cahier d'erreurs, sujet chronométré, suivi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Chakra+Petch:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfcfa,#0d181c);--grid:light-dark(#e2eef1,#16262b);--ink:light-dark(#10212a,#e4edef);--mute:light-dark(#4d6169,#93a8ae);
+--card:light-dark(#ffffff,#122127);--line:light-dark(#c9dadf,#24383f);
+--band:light-dark(#0d3b44,#08262c);--bandink:#eaf6f7;--bandgrid:light-dark(#18505a,#0f343b);
+--acc:light-dark(#e85a10,#ff7b33);--teal:light-dark(#0d6672,#5cc0cb);--ok:light-dark(#1d7a45,#55c98a);--ko:light-dark(#b8321c,#ff7a66);
+--okbg:light-dark(#e6f4ec,#12301f);--kobg:light-dark(#fbe9e5,#3a1a15)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+h1,h2,h3{font-family:"Chakra Petch","Atkinson Hyperlegible",sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:14px}h3{font-size:21px}
+a{color:var(--teal)}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-family:ui-monospace,monospace;font-size:15px}
+sup,sub{font-size:.72em;line-height:0}
+button,.btn{font:inherit;font-size:16px;min-height:44px;padding:8px 16px;border-radius:8px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button.go{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,label:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+input[type=text],textarea{font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:90px}
+/* en-tête */
+header{background:var(--band);color:var(--bandink);background-image:linear-gradient(var(--bandgrid) 1px,transparent 1px),linear-gradient(90deg,var(--bandgrid) 1px,transparent 1px);background-size:24px 24px}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:10px max(5vw,16px);background:var(--band);border-bottom:1px solid var(--bandgrid)}
+nav a{color:var(--bandink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;font-weight:700}
+nav a[aria-current]{color:#ffb38a;text-decoration:underline;text-underline-offset:6px}
+nav .marque{font-family:"Chakra Petch",sans-serif;font-size:20px;margin-right:auto;color:var(--bandink)}
+.hero{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero p{color:#bfd9dc;max-width:62ch;margin:10px 0 0}
+.carte{margin-top:18px}.carte svg{display:block;width:100%;min-width:640px;height:auto}
+.carte a text{fill:var(--bandink)}
+.jour{background:var(--card);color:var(--ink);border-radius:12px;padding:20px;display:grid;gap:12px}
+.chiffre{font-family:"Chakra Petch",sans-serif;font-size:52px;line-height:1;color:var(--acc)}
+.mute{color:var(--mute)}
+.barre{height:10px;background:var(--grid);border-radius:5px;overflow:hidden}.barre i{display:block;height:100%;background:var(--teal)}
+/* modules et exercices */
+.tete{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline}
+.num{font-family:"Chakra Petch",sans-serif;font-size:64px;line-height:.9;color:var(--acc)}
+.fiche{background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:18px 22px;margin:0;columns:2 340px;column-gap:36px}
+.fiche li{break-inside:avoid;margin:0 0 8px}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:grid;gap:12px;align-content:start}
+.msg:empty{display:none}.jour p{color:var(--mute)}
+.liste{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr))}
+.ex header{background:none;color:inherit;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.puce{font-size:14px;padding:2px 10px;border-radius:99px;border:1px solid var(--line);white-space:nowrap;align-self:start}
+.puce.ok{background:var(--okbg);color:var(--ok);border-color:transparent}.puce.ko{background:var(--kobg);color:var(--ko);border-color:transparent}
+.champs{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.champ label{display:block;font-size:15px;font-weight:700;margin-bottom:4px}
+.choix{grid-column:1/-1;border:0;padding:0;margin:0;display:grid;gap:6px}
+.choix legend{font-weight:700;font-size:15px;margin-bottom:4px;padding:0}
+.choix label{display:flex;gap:10px;align-items:center;min-height:44px;padding:6px 12px;border:2px solid var(--line);border-radius:8px;cursor:pointer}
+.choix input{width:20px;height:20px;accent-color:var(--acc)}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.juste{color:var(--ok);font-weight:700}.faux{color:var(--ko);font-weight:700}
+.champ.juste input{border-color:var(--ok)}.champ.faux input{border-color:var(--ko)}
+.corr{border-left:4px solid var(--teal);padding:4px 0 4px 14px}.corr ol{margin:6px 0 0;padding-left:20px}
+.msg{min-height:0}
+.indice{background:var(--grid);padding:8px 12px;border-radius:8px}
+section{margin-top:34px}
+.sep{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:12px}
+.code{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--band);color:var(--bandink);padding:8px 8px 8px 14px;border-radius:8px}
+.code code{flex:1;color:#ffd2b8}
+.code button{border-color:var(--bandink);background:transparent;color:var(--bandink)}
+table{border-collapse:collapse;width:100%;background:var(--card)}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:15px}
+.coche{display:flex;gap:12px;align-items:center;min-height:44px;padding:4px 0}
+.coche input{width:22px;height:22px;accent-color:var(--acc)}
+.regles{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));counter-reset:r;padding:0;list-style:none}
+.regles li{background:var(--card);border-top:4px solid var(--acc);padding:14px 16px;border-radius:0 0 10px 10px}
+.chrono{position:sticky;top:0;z-index:2;background:var(--band);color:var(--bandink);padding:10px 16px;border-radius:0 0 10px 10px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.chrono b{font-family:"Chakra Petch",sans-serif;font-size:30px}
+footer{color:var(--mute);font-size:15px}
+.ide{display:grid;gap:10px;margin-top:12px}
+.ide textarea{font:15px/1.5 ui-monospace,"Cascadia Code",Menlo,monospace;tab-size:4;white-space:pre;overflow:auto;background:var(--card);min-height:260px}
+.sortie{background:var(--band);color:var(--bandink);padding:14px 16px;border-radius:8px;margin:0;font-size:14px;white-space:pre-wrap}
+.sortie .juste{color:#7fe0a6}.sortie .faux{color:#ff9d8c}
+.ide img{max-width:100%;background:#fff;border-radius:8px}
+button:disabled{opacity:.5;cursor:wait}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.robot{transition:transform .6s ease}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav aria-label="Navigation">
+  <span class="marque">Robot maths</span>
+  <a href="#accueil" data-v="accueil">Parcours</a>
+  <a href="#refaire" data-v="refaire">À refaire</a>
+  <a href="#erreurs" data-v="erreurs">Cahier d'erreurs</a>
+  <a href="#sujet" data-v="sujet">Sujet chronométré</a>
+  <a href="#suivi" data-v="suivi">Suivi</a>
+  <a href="#sauvegarde" data-v="sauvegarde">Sauvegarde</a>
+</nav>
+<main id="vue"><div class="band"><div class="in"><h1>Robot maths de première</h1><p>Chargement des exercices…</p></div></div></main>
+<div class="band"><footer class="in" id="pied">Le calcul à la main vient avant le code : la page vérifie ta réponse, elle ne la cherche pas à ta place.</footer></div>
+<script src="banque.js"></script>
+<script>
+{
+const B = window.BANQUE;
+const M = B.modules;
+const EX = {};
+M.forEach(m => m.exercices.forEach(e => { EX[e.id] = { e, m }; }));
+const COURT = ["Capteur", "Batterie", "Freinage", "Vitesse", "Condensateur", "Cap", "Cible", "Mur", "Capteurs", "Trajets", "Robot complet"];
+const CLE = "robot-maths-v1", CLE_SUJET = "robot-maths-sujet";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const tx = s => esc(s).replace(/\^\{([^}]*)\}/g, "<sup>$1</sup>").replace(/_\{([^}]*)\}/g, "<sub>$1</sub>");
+
+/* ---------- dates locales ---------- */
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const auj = () => iso(new Date());
+const plus = (s, n) => { const [y, m, d] = s.split("-").map(Number); return iso(new Date(y, m - 1, d + n)); };
+const jolie = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }); };
+
+/* ---------- progression (même format que le module Python) ---------- */
+const vide = () => ({ version: 1, ex: {}, suivi: {}, valides: {}, code: {}, maj: "" });
+let S = vide();
+try { const t = localStorage.getItem(CLE); if (t) S = Object.assign(vide(), JSON.parse(t)); } catch (_) {}
+let compte = null, ecriture = null, enCours = false, aEcrire = false;
+
+function enregistrer() {
+  S.maj = new Date().toISOString();
+  try { localStorage.setItem(CLE, JSON.stringify(S)); } catch (_) {}
+  if (compte) { aEcrire = true; clearTimeout(ecriture); ecriture = setTimeout(pousser, 700); }
+}
+async function pousser() {
+  if (enCours || !aEcrire) return;
+  enCours = true; aEcrire = false;
+  try { await compte.set(JSON.parse(JSON.stringify(S))); } catch (_) { aEcrire = true; }
+  enCours = false;
+  if (aEcrire) ecriture = setTimeout(pousser, 2000);
+}
+function noter(id, ok, note) {
+  const f = S.ex[id] || (S.ex[id] = { h: [], note: "" });
+  f.h.push([auj(), !!ok]);
+  if (note) f.note = note;
+  enregistrer();
+}
+function statut(id) {
+  const f = S.ex[id];
+  if (!f || !f.h.length) return ["neuf", null];
+  const [d, ok] = f.h[f.h.length - 1];
+  if (ok) return ["reussi", null];
+  const due = plus(d, 3);
+  return [due <= auj() ? "a_refaire" : "attente", due];
+}
+const dejaRate = id => (S.ex[id]?.h || []).some(x => !x[1]);
+function fusionner(cible, autre) {
+  for (const [id, f] of Object.entries(autre.ex || {})) {
+    const moi = cible.ex[id] || (cible.ex[id] = { h: [], note: "" });
+    const vus = new Set(moi.h.map(x => x.join("|")));
+    moi.h = moi.h.concat((f.h || []).filter(x => !vus.has(x.join("|")))).sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);
+    if (f.note && !moi.note) moi.note = f.note;
+  }
+  for (const [n, f] of Object.entries(autre.code || {})) { cible.code = cible.code || {}; if (!cible.code[n]) cible.code[n] = f; }
+  for (const k of ["suivi", "valides"]) for (const [c, v] of Object.entries(autre[k] || {})) cible[k][c] = cible[k][c] || v;
+  return cible;
+}
+const code = () => "RM1:" + btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+function lireCode(t) {
+  t = t.trim();
+  if (!t.startsWith("RM1:")) throw new Error("Ce n'est pas un code de sauvegarde Robot maths (il commence par RM1:).");
+  return JSON.parse(decodeURIComponent(escape(atob(t.slice(4)))));
+}
+
+/* ---------- lecture des réponses (même grammaire que robot_maths/expr.py) ---------- */
+const FONC = { sqrt: Math.sqrt, racine: Math.sqrt, cos: Math.cos, sin: Math.sin, exp: Math.exp, ln: Math.log };
+const MOTS = ["racine", "sqrt", "exp", "cos", "sin", "ln", "pi", "e"];
+function lire(brut) {
+  let t = brut.trim().toLowerCase();
+  for (const [a, b] of [["−", "-"], ["–", "-"], ["×", "*"], ["·", "*"], ["÷", "/"], ["²", "^2"], ["³", "^3"], ["√", "sqrt"], ["π", "pi"], ["%", ""], ["°", ""], [" ", ""], ["\u202f", ""], ["\u00a0", ""]]) t = t.split(a).join(b);
+  t = t.split(",").join(".");
+  if (!t) throw 0;
+  const J = [];
+  for (let i = 0; i < t.length;) {
+    const c = t[i];
+    if (/[0-9.]/.test(c)) {
+      let j = i; while (j < t.length && /[0-9.]/.test(t[j])) j++;
+      const m = t.slice(i, j); if ((m.match(/\./g) || []).length > 1 || m === ".") throw 0;
+      J.push(["n", parseFloat(m)]); i = j;
+    } else if (/[a-z]/.test(c)) {
+      let j = i; while (j < t.length && /[a-z]/.test(t[j])) j++;
+      let mot = t.slice(i, j);
+      while (mot) { const k = MOTS.find(w => mot.startsWith(w)); if (!k) throw 0; J.push(FONC[k] ? ["f", k] : ["c", k]); mot = mot.slice(k.length); }
+      i = j;
+    } else if ("+-*/^()".includes(c)) { J.push(["o", c]); i++; } else throw 0;
+  }
+  let p = 0;
+  const voir = () => J[p] || [null, null], est = (k, s) => voir()[0] === k && voir()[1] === s;
+  const somme = () => { let v = produit(); while (est("o", "+") || est("o", "-")) v = J[p++][1] === "+" ? v + produit() : v - produit(); return v; };
+  const produit = () => {
+    let v = signe();
+    for (;;) {
+      const [k, s] = voir();
+      if (k === "o" && (s === "*" || s === "/")) { p++; const d = signe(); if (s === "/" && d === 0) throw 0; v = s === "*" ? v * d : v / d; }
+      else if (k === "n" || k === "c" || k === "f" || (k === "o" && s === "(")) v = v * puiss();
+      else return v;
+    }
+  };
+  const signe = () => { if (est("o", "-")) { p++; return -signe(); } if (est("o", "+")) { p++; return signe(); } return puiss(); };
+  const puiss = () => { const b = atome(); if (est("o", "^")) { p++; return b ** signe(); } return b; };
+  const atome = () => {
+    const [k, s] = J[p++] || [null, null];
+    if (k === "n") return s;
+    if (k === "c") return s === "pi" ? Math.PI : Math.E;
+    if (k === "f") return FONC[s](puiss());
+    if (k === "o" && s === "(") { const v = somme(); const f = J[p++]; if (!f || f[1] !== ")") throw 0; return v; }
+    throw 0;
+  };
+  const v = somme();
+  if (p !== J.length || !Number.isFinite(v)) throw 0;
+  return v;
+}
+
+/* ---------- état d'affichage des cartes (cette visite seulement) ---------- */
+const R = {}, INDICE = {};
+let D = {};
+function snapshot() { return { D }; }
+
+function puce(id) {
+  const [s, due] = statut(id);
+  if (s === "reussi") return `<span class="puce ok">réussi${dejaRate(id) ? " après erreur" : ""}</span>`;
+  if (s === "a_refaire") return `<span class="puce ko">à refaire aujourd'hui</span>`;
+  if (s === "attente") return `<span class="puce ko">à refaire le ${esc(jolie(due))}</span>`;
+  return `<span class="puce">pas encore fait</span>`;
+}
+
+function carte(id) {
+  const { e, m } = EX[id], r = R[id];
+  const champs = e.champs.map((c, k) => {
+    const fid = `f-${id}-${k}`;
+    const mk = r ? (r.marks[k] ? "juste" : "faux") : "";
+    if (c.type === "choix") {
+      return `<fieldset class="choix"><legend>${tx(c.label)}</legend>${c.options.map((o, i) =>
+        `<label><input type="radio" name="${fid}" id="${fid}-${i}" value="${i}" ${D[fid] === String(i) ? "checked" : ""} ${r ? "disabled" : ""}>${tx(o)}${r && i === c.bon ? ' <span class="juste">bonne réponse</span>' : ""}${r && D[fid] === String(i) && i !== c.bon ? ' <span class="faux">ton choix</span>' : ""}</label>`).join("")}</fieldset>`;
+    }
+    return `<div class="champ ${mk}"><label for="${fid}">${tx(c.label)}${c.unite ? ` <span class="mute">(${esc(c.unite)})</span>` : ""}</label>
+      <input type="text" id="${fid}" autocomplete="off" spellcheck="false" inputmode="text" value="${esc(D[fid] || "")}" ${r ? "readonly" : ""} data-ex="${id}">
+      ${r ? (r.marks[k] ? `<span class="juste">juste</span>` : `<span class="faux">attendu ${esc(c.affiche)}</span>`) : ""}</div>`;
+  }).join("");
+  const note = S.ex[id]?.note || "";
+  const apres = r ? `
+    <p class="${r.ok ? "juste" : "faux"}">${r.ok ? "Exercice réussi." : r.seche ? "Pas grave : lis la correction, il revient dans 3 jours." : "Raté pour cette fois : il revient dans 3 jours."}</p>
+    <div class="corr"><b>Correction</b><ol>${e.correction.map(l => `<li>${tx(l)}</li>`).join("")}</ol></div>
+    ${r.ok ? "" : `<div><label for="n-${id}"><b>Cahier d'erreurs</b> : en une ligne, quelle était ton erreur ?</label><input type="text" id="n-${id}" data-note="${id}" value="${esc(note)}" placeholder="par exemple : j'ai additionné les pourcentages"></div>`}
+    <div class="actions"><button data-act="encore" data-id="${id}">Recommencer</button></div>` : `
+    <div class="actions"><button class="go" data-act="verifier" data-id="${id}">Vérifier</button>
+    ${e.indice ? `<button data-act="indice" data-id="${id}">Indice</button>` : ""}
+    <button data-act="seche" data-id="${id}">Je sèche</button></div>`;
+  return `<article class="ex" id="c-${id}"><header><h3>${tx(e.titre)}</h3>${puce(id)}</header>
+    <p style="margin:0">${tx(e.enonce)}</p>
+    ${INDICE[id] && e.indice ? `<p class="indice">${tx(e.indice)}</p>` : ""}
+    <div class="champs">${champs}</div>
+    <p class="msg faux" id="m-${id}" role="status"></p>
+    ${apres}
+    <p class="mute" style="margin:0;font-size:14px">${esc(id)} · module ${m.n}</p></article>`;
+}
+const redessiner = id => { const el = $("c-" + id); if (el) el.outerHTML = carte(id); };
+
+function verifier(id, seche) {
+  const { e } = EX[id];
+  const marks = [];
+  if (!seche) {
+    for (let k = 0; k < e.champs.length; k++) {
+      const c = e.champs[k], fid = `f-${id}-${k}`;
+      if (c.type === "choix") {
+        const x = document.querySelector(`input[name="${fid}"]:checked`);
+        if (!x) { $("m-" + id).textContent = "Choisis une réponse pour « " + c.label.replace(/[_^]\{([^}]*)\}/g, "$1") + " »."; return; }
+        D[fid] = x.value; marks.push(Number(x.value) === c.bon);
+      } else {
+        const v = $(fid).value; D[fid] = v;
+        let n;
+        try { n = lire(v); } catch (_) {
+          $("m-" + id).textContent = v.trim() ? "Je n'arrive pas à lire « " + v + " ». Exemples : 2,5 ; 1/3 ; sqrt(2)/2 ; 3pi/4." : "Remplis toutes les cases avant de vérifier.";
+          $(fid).focus(); return;
+        }
+        marks.push(Math.abs(n - c.valeur) <= c.tol + 1e-12);
+      }
+    }
+  } else e.champs.forEach(() => marks.push(false));
+  const ok = marks.every(Boolean);
+  R[id] = { marks, ok, seche: !!seche };
+  noter(id, ok);
+  redessiner(id);
+  majNav();
+  const suite = ok ? document.querySelector(`#c-${CSS.escape(id)} ~ .ex input:not([readonly]):not([disabled])`) : $("n-" + id);
+  if (suite) suite.focus({ preventScroll: false });
+}
+
+/* ---------- vues ---------- */
+const courant = () => (M.find(m => !S.valides[m.n]) || M[M.length - 1]).n;
+const ratio = m => m.exercices.filter(e => statut(e.id)[0] === "reussi").length / m.exercices.length;
+const aRefaire = () => Object.keys(EX).filter(id => statut(id)[0] === "a_refaire");
+
+function carteSvg() {
+  const P = [[70, 270], [170, 175], [275, 255], [370, 140], [480, 215], [575, 110], [680, 190], [770, 95], [860, 180], [930, 85], [960, 265]];
+  let d = `M${P[0]}`;
+  for (let i = 1; i < P.length; i++) { const [a, b] = P[i - 1], [c, e] = P[i]; d += ` C${a + (c - a) / 2},${b} ${a + (c - a) / 2},${e} ${c},${e}`; }
+  const cur = courant(), [rx, ry] = P[cur];
+  const pts = P.map(([x, y], n) => {
+    const v = !!S.valides[n], r = ratio(M[n]), arc = 2 * Math.PI * 22;
+    return `<a href="#module-${n}" aria-label="Module ${n} : ${esc(M[n].titre)}">
+      <circle cx="${x}" cy="${y}" r="22" fill="${v ? "var(--acc)" : "var(--band)"}" stroke="#eaf6f7" stroke-width="2"/>
+      ${!v && r > 0 ? `<circle cx="${x}" cy="${y}" r="22" fill="none" stroke="var(--acc)" stroke-width="5" stroke-dasharray="${(arc * r).toFixed(1)} ${arc.toFixed(1)}" transform="rotate(-90 ${x} ${y})"/>` : ""}
+      <text x="${x}" y="${y + 7}" text-anchor="middle" font-family="Chakra Petch, sans-serif" font-size="20" font-weight="700">${n}</text>
+      <text x="${x}" y="${n === 9 ? y - 34 : y + 46}" text-anchor="middle" font-size="15">${esc(COURT[n])}</text></a>`;
+  }).join("");
+  // le robot : châssis, roues, capteur, antenne ; il attend sur le module en cours
+  const robot = `<g class="robot" transform="translate(${rx - 30} ${ry - 88})" aria-hidden="true">
+    <ellipse cx="30" cy="60" rx="30" ry="5" fill="#000" opacity=".25"/>
+    <line x1="30" y1="6" x2="30" y2="18" stroke="#eaf6f7" stroke-width="3"/><circle cx="30" cy="5" r="4" fill="var(--acc)"/>
+    <rect x="6" y="18" width="48" height="30" rx="8" fill="#eaf6f7"/><rect x="6" y="36" width="48" height="12" rx="4" fill="#bcd6da"/>
+    <rect x="14" y="24" width="32" height="10" rx="5" fill="var(--band)"/><circle cx="24" cy="29" r="3" fill="var(--acc)"/><circle cx="36" cy="29" r="3" fill="var(--acc)"/>
+    <circle cx="16" cy="52" r="7" fill="#10212a" stroke="#eaf6f7" stroke-width="2"/><circle cx="44" cy="52" r="7" fill="#10212a" stroke="#eaf6f7" stroke-width="2"/></g>`;
+  return `<svg viewBox="0 0 1010 330" role="img" aria-label="Carte du parcours, du module 0 au module 10">
+    <path d="${d}" fill="none" stroke="#eaf6f7" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+    ${pts}${robot}</svg>`;
+}
+
+function vAccueil() {
+  const n = courant(), m = M[n], rf = aRefaire();
+  const total = Object.keys(EX).length, faits = Object.keys(EX).filter(id => statut(id)[0] === "reussi").length;
+  const prochain = m.exercices.find(e => statut(e.id)[0] !== "reussi");
+  return `<header class="band"><div class="in hero">
+    <div><h1>Robot maths de première</h1>
+      <p>Chaque fonction du robot met en pratique un chapitre. Calcule à la main, tape ta réponse, la page vérifie. Un exercice raté revient trois jours plus tard.</p>
+      <div class="carte scroll">${carteSvg()}</div></div>
+    <aside class="jour" aria-label="Aujourd'hui">
+      <div><span class="mute">À refaire aujourd'hui</span><div class="chiffre">${rf.length}</div></div>
+      ${rf.length ? `<a class="btn" href="#refaire">Refaire ces exercices</a>` : `<p style="margin:0" class="mute">Rien à refaire : avance dans le module ${n}.</p>`}
+      <div><b>Module ${n} · ${esc(m.titre)}</b><div class="barre" style="margin-top:6px"><i style="width:${Math.round(ratio(m) * 100)}%"></i></div>
+      <span class="mute">${m.exercices.filter(e => statut(e.id)[0] === "reussi").length} / ${m.exercices.length} exercices réussis</span></div>
+      <a class="btn" href="#module-${n}" style="border-color:var(--acc)">${prochain ? "Continuer : " + tx(prochain.titre) : "Valider le module " + n}</a>
+      <span class="mute">${faits} / ${total} exercices réussis sur tout le parcours.</span>
+    </aside></div></header>
+  <div class="band"><div class="in">
+    <h2>Les onze modules</h2>
+    <div class="scroll"><table class="stack"><thead><tr><th>Module</th><th>Chapitres</th><th>Fonction du robot</th><th>Durée</th><th>Avancement</th></tr></thead><tbody>
+    ${M.map(m => `<tr><td><a href="#module-${m.n}"><b>${m.n} · ${esc(m.titre)}</b></a></td><td>${esc(m.chapitres)}</td><td>${esc(m.robot)}</td><td>${esc(m.duree)}</td>
+      <td>${S.valides[m.n] ? '<span class="juste">validé</span>' : `<div class="barre"><i style="width:${Math.round(ratio(m) * 100)}%"></i></div>`}</td></tr>`).join("")}
+    </tbody></table></div>
+    <section><h2>Règles d'or</h2><ol class="regles">${B.regles.map(r => `<li>${esc(r)}</li>`).join("")}</ol></section>
+  </div></div>`;
+}
+
+function vModule(n) {
+  const m = M[n];
+  if (!m) return vAccueil();
+  const s1 = m.exercices.filter(e => e.seance === 1), s2 = m.exercices.filter(e => e.seance === 2);
+  const fic = n === 10 ? "robot.py" : `module${n}.py`;
+  return `<header class="band"><div class="in">
+    <div class="tete"><span class="num">${n}</span><div><h1>${esc(m.titre)}</h1><p style="margin:8px 0 0;color:#bfd9dc">${esc(m.robot)} · ${esc(m.chapitres)} · ${esc(m.duree)}</p></div></div>
+    <div class="actions" style="margin-top:16px">${n > 0 ? `<a class="btn" style="background:transparent;color:#eaf6f7;border-color:#eaf6f7" href="#module-${n - 1}">Module ${n - 1}</a>` : ""}${n < 10 ? `<a class="btn" style="background:transparent;color:#eaf6f7;border-color:#eaf6f7" href="#module-${n + 1}">Module ${n + 1}</a>` : ""}</div>
+  </div></header>
+  <div class="band"><div class="in">
+    <section style="margin-top:0"><h2>Fiche de formules</h2><ul class="fiche">${m.fiche.map(l => `<li>${tx(l)}</li>`).join("")}</ul></section>
+    <section><div class="sep"><h2 style="margin:0">Séance 1 · à la main</h2><span class="mute">Exercices d'application, avec la calculatrice en radians.</span></div>
+      <div class="liste">${s1.map(e => carte(e.id)).join("")}</div></section>
+    ${s2.length ? `<section><div class="sep"><h2 style="margin:0">Séance 2 · exercices types</h2><span class="mute">Puis on refait ceux qui ont été ratés.</span></div>
+      <div class="liste">${s2.map(e => carte(e.id)).join("")}</div></section>` : ""}
+    <section><div class="sep"><h2 style="margin:0">Séance 3 · le code du robot</h2><span class="mute">Python tourne dans la page : rien à installer.</span></div>
+      <ul>${m.code.map(l => `<li>${tx(l)}</li>`).join("")}</ul>
+      ${editeur(n)}
+      <details style="margin-top:14px"><summary>Avec Python installé sur l'ordinateur</summary>
+      <div style="display:grid;gap:8px;max-width:720px;margin-top:10px">
+        ${[`python -m robot_maths nouveau ${n}`, `python -m robot_maths verifier ${n}`].map(c => `<div class="code"><code>${esc(c)}</code><button data-act="copier" data-txt="${esc(c)}">Copier</button></div>`).join("")}
+      </div>
+      <p class="mute">La première commande crée ${esc(fic)} avec les fonctions à écrire, la seconde vérifie chacune. Le code écrit ici s'y retrouve avec <code>python -m robot_maths fichiers</code> après avoir importé le code de sauvegarde.</p></details></section>
+    <section><h2>Valider le module</h2><p><b>Critère de réussite :</b> ${tx(m.reussite)}</p>
+      <label class="coche"><input type="checkbox" id="valide-${n}" data-valide="${n}" ${S.valides[n] ? "checked" : ""}> Module ${n} validé</label></section>
+  </div></div>`;
+}
+
+function vRefaire() {
+  const ids = aRefaire();
+  const plus_tard = Object.keys(EX).filter(id => statut(id)[0] === "attente").sort((a, b) => statut(a)[1] < statut(b)[1] ? -1 : 1);
+  return `<header class="band"><div class="in"><h1>À refaire aujourd'hui</h1><p style="color:#bfd9dc;margin:10px 0 0">Les exercices ratés il y a trois jours ou plus. Sans regarder la correction d'abord.</p></div></header>
+  <div class="band"><div class="in">
+    ${ids.length ? `<div class="liste">${ids.map(carte).join("")}</div>` : `<p>Rien à refaire aujourd'hui.</p>`}
+    ${plus_tard.length ? `<section><h2>Plus tard</h2><ul>${plus_tard.map(id => `<li>${esc(jolie(statut(id)[1]))} : ${tx(EX[id].e.titre)} <span class="mute">(module ${EX[id].m.n})</span></li>`).join("")}</ul></section>` : ""}
+  </div></div>`;
+}
+
+function vErreurs() {
+  const ids = Object.keys(EX).filter(dejaRate);
+  return `<header class="band"><div class="in"><h1>Cahier d'erreurs</h1><p style="color:#bfd9dc;margin:10px 0 0">Chaque exercice raté, avec la phrase écrite juste après. À relire avant chaque contrôle.</p></div></header>
+  <div class="band"><div class="in">
+    ${ids.length ? `<div class="scroll"><table class="stack" id="liste-erreurs"><thead><tr><th>Exercice</th><th>Module</th><th>Mon erreur</th><th>État</th></tr></thead><tbody>
+      ${ids.map(id => { const [s, d] = statut(id); return `<tr><td><a href="#module-${EX[id].m.n}">${tx(EX[id].e.titre)}</a></td><td>${EX[id].m.n}</td>
+        <td><input type="text" id="n2-${id}" data-note="${id}" value="${esc(S.ex[id]?.note || "")}" aria-label="Mon erreur pour ${esc(EX[id].e.titre)}" placeholder="à écrire"></td>
+        <td>${s === "reussi" ? '<span class="juste">corrigé</span>' : s === "a_refaire" ? '<a href="#refaire" class="faux">à refaire</a>' : "le " + esc(jolie(d))}</td></tr>`; }).join("")}
+    </tbody></table></div>` : `<p>Vide pour l'instant. Il se remplit tout seul quand un exercice est raté.</p>`}
+  </div></div>`;
+}
+
+const SUJETS = [["phase1", "Phase 1 : modules 0 à 2", [0, 1, 2]], ["mc1", "Mini-contrôle 1 : modules 0 à 3", [0, 1, 2, 3]],
+  ["mc2", "Mini-contrôle 2 : modules 4 à 7", [4, 5, 6, 7]], ["mc3", "Mini-contrôle 3 : modules 8 et 9, puis 0 à 2", [8, 9, 0, 1, 2]],
+  ["tout", "Sujet complet : tous les modules", [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]]];
+let SJ = null;
+try { SJ = JSON.parse(localStorage.getItem(CLE_SUJET) || "null"); } catch (_) {}
+function nouveauSujet(cle, minutes) {
+  const [, , mods] = SUJETS.find(s => s[0] === cle);
+  const ids = [];
+  const nb = Math.max(6, mods.length);
+  for (let i = 0; ids.length < Math.min(nb, 8) && i < 200; i++) {
+    const m = M[mods[i % mods.length]], libres = m.exercices.filter(e => !ids.includes(e.id));
+    if (libres.length) ids.push(libres[Math.floor(Math.random() * libres.length)].id);
+  }
+  ids.forEach(id => { delete R[id]; EX[id].e.champs.forEach((_, k) => delete D[`f-${id}-${k}`]); });
+  SJ = { cle, ids, fin: Date.now() + minutes * 60000, minutes };
+  try { localStorage.setItem(CLE_SUJET, JSON.stringify(SJ)); } catch (_) {}
+  rendre();
+}
+function vSujet() {
+  const choix = `<div class="actions" style="align-items:end">
+    <div><label for="sj-type"><b>Sujet</b></label><br><select id="sj-type" style="font:inherit;font-size:16px;min-height:44px;padding:6px;border-radius:8px">${SUJETS.map(s => `<option value="${s[0]}">${esc(s[1])}</option>`).join("")}</select></div>
+    <div><label for="sj-min"><b>Durée (min)</b></label><br><input type="text" id="sj-min" value="45" inputmode="numeric" style="width:90px"></div>
+    <button class="go" data-act="sujet">Lancer le chrono</button></div>`;
+  if (!SJ) return `<header class="band"><div class="in"><h1>Sujet chronométré</h1><p style="color:#bfd9dc;margin:10px 0 0">Six à huit exercices tirés au hasard dans les modules choisis, sans fiche. Les résultats comptent comme des essais.</p></div></header><div class="band"><div class="in">${choix}</div></div>`;
+  const faits = SJ.ids.filter(id => R[id]).length, justes = SJ.ids.filter(id => R[id]?.ok).length;
+  return `<header class="band"><div class="in"><h1>Sujet chronométré</h1><p style="color:#bfd9dc;margin:10px 0 0">${esc(SUJETS.find(s => s[0] === SJ.cle)[1])} · ${SJ.minutes} min · fiches fermées.</p></div></header>
+  <div class="band" style="padding-top:0"><div class="in">
+    <div class="chrono"><span>Temps restant</span><b id="chrono">--:--</b><span id="score">${justes} juste(s) sur ${faits} fait(s), ${SJ.ids.length} au total</span></div>
+    <div class="liste" style="margin-top:16px">${SJ.ids.map(carte).join("")}</div>
+    <section><h2>Un autre sujet</h2>${choix}</section></div></div>`;
+}
+function tic() {
+  const el = $("chrono"); if (!el || !SJ) return;
+  const r = Math.max(0, SJ.fin - Date.now()), mn = Math.floor(r / 60000), s = Math.floor(r % 60000 / 1000);
+  el.textContent = r ? `${mn}:${String(s).padStart(2, "0")}` : "Temps écoulé";
+}
+setInterval(tic, 1000);
+
+function vSuivi() {
+  return `<header class="band"><div class="in"><h1>Suivi du parcours</h1><p style="color:#bfd9dc;margin:10px 0 0">Les modules 0 à 2 avant le bac blanc, les modules 3 à 10 jusqu'à la mi-mars, puis l'entraînement à l'épreuve anticipée d'avril à juin.</p></div></header>
+  <div class="band"><div class="in">
+    <section style="margin-top:0"><h2>Étapes</h2>${B.suivi.map(([k, t]) => `<label class="coche"><input type="checkbox" id="s-${k}" data-suivi="${k}" ${S.suivi[k] ? "checked" : ""}> ${esc(t)}</label>`).join("")}</section>
+    <section><h2>Phase 1 : les 14 jours avant le bac blanc</h2><p class="mute">1 h 30 par jour : 20 min de cours, 1 h d'exercices, 10 min pour la fiche de formules.</p>
+      <div class="scroll"><table class="stack"><thead><tr><th>Jours</th><th>Contenu</th><th>Objectif</th></tr></thead><tbody>
+      ${B.phase1.map(([j, c, o]) => `<tr><td><b>${esc(j)}</b></td><td>${esc(c)}</td><td>${esc(o)}</td></tr>`).join("")}</tbody></table></div>
+      <p>Dès que les chapitres du bac blanc sont connus, on réordonne : un chapitre au programme passe avant. Si la dérivation est au programme, elle remplace les jours 12 et 13.</p></section>
+    <section><h2>Rythme d'un module</h2><ol class="regles">
+      <li><b>Séance 1</b><br>Fiche de cours courte et exercices d'application à la main.</li>
+      <li><b>Séance 2</b><br>Exercices types, correction, puis nouvelle tentative des exercices ratés.</li>
+      <li><b>Séance 3</b><br>Code Python de la fonction du robot, vérifié contre le calcul à la main.</li></ol></section>
+  </div></div>`;
+}
+
+function vSauvegarde() {
+  return `<header class="band"><div class="in"><h1>Sauvegarde</h1><p style="color:#bfd9dc;margin:10px 0 0" id="ou">${compte ? "Ta progression est enregistrée sur ton compte Claude : elle te suit d'un appareil à l'autre." : "Ta progression est enregistrée dans ce navigateur seulement. Garde un code de sauvegarde de temps en temps."}</p></div></header>
+  <div class="band"><div class="in" style="display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">
+    <section style="margin:0"><h2>Mon code</h2><p>Il contient tous tes essais. Colle-le dans le terminal avec <code>python -m robot_maths importer</code>, ou dans cette page sur un autre appareil.</p>
+      <textarea id="mon-code" readonly aria-label="Code de sauvegarde">${esc(code())}</textarea>
+      <div class="actions" style="margin-top:8px"><button data-act="copier-code">Copier le code</button></div></section>
+    <section style="margin:0"><h2>Reprendre un code</h2><p>Depuis le terminal : <code>python -m robot_maths code</code>. Les essais s'ajoutent à ceux d'ici, rien n'est effacé.</p>
+      <textarea id="autre-code" aria-label="Code à reprendre" placeholder="RM1:…"></textarea>
+      <div class="actions" style="margin-top:8px"><button class="go" data-act="importer">Ajouter cette progression</button></div>
+      <p id="import-msg" role="status"></p></section>
+  </div></div>`;
+}
+
+/* ---------- séance 3 : Python dans le navigateur (Pyodide, dans un worker qu'on peut arrêter) ---------- */
+const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v0.28.3/full/";
+const codeDe = n => S.code?.[n]?.txt ?? M[n].squelette;
+function editeur(n) {
+  const c = S.code?.[n];
+  return `<div class="ide">
+    <label for="ed-${n}"><b>${esc(M[n].fichier)}</b> <span class="mute">· Tab indente, Échap puis Tab pour sortir de l'éditeur</span></label>
+    <textarea id="ed-${n}" data-ed="${n}" spellcheck="false" autocapitalize="off" autocomplete="off" rows="${Math.min(34, codeDe(n).split("\n").length + 2)}">${esc(codeDe(n))}</textarea>
+    <div class="actions"><button class="go" data-act="py-verif" data-n="${n}">Vérifier mon code</button>
+      <button data-act="py-run" data-n="${n}">Exécuter</button>
+      <button data-act="py-reset" data-n="${n}">Repartir du fichier de départ</button></div>
+    <p class="mute" id="py-etat-${n}" role="status">${c?.res ? `Dernière vérification : ${esc(c.res)} (${esc(jolie(c.date))}).` : "Écris une fonction, puis vérifie : chaque ligne dit si elle donne le résultat du calcul à la main."}</p>
+    <pre class="sortie" id="py-out-${n}" hidden></pre><div id="py-img-${n}"></div></div>`;
+}
+const WORKER = `
+importScripts("${PYODIDE}pyodide.js");
+const pret = loadPyodide({ indexURL: "${PYODIDE}" }).then(async py => { postMessage({ type: "pret" }); return py; });
+onmessage = async e => {
+  const { kind, files, module, chemin, verif } = e.data;
+  const py = await pret;
+  const out = t => postMessage({ type: "out", text: t });
+  py.setStdout({ batched: out }); py.setStderr({ batched: out });
+  try {
+    const tout = Object.values(files).join("\\n");
+    await py.loadPackagesFromImports(tout, { messageCallback: () => {} });
+    py.FS.mkdirTree("/eleve");
+    for (const [nom, txt] of Object.entries(files)) py.FS.writeFile("/eleve/" + nom, txt);
+    py.FS.writeFile("/eleve/_verif.py", verif);
+    py.globals.set("MODULE", module); py.globals.set("CHEMIN", chemin);
+    const r = await py.runPythonAsync(\`
+import sys, os, runpy, base64, io
+os.chdir("/eleve")
+if "/eleve" not in sys.path: sys.path.insert(0, "/eleve")
+for k in [k for k in sys.modules if k.startswith(("module", "robot", "eleve_", "_verif"))]: del sys.modules[k]
+images = []
+try:
+    import matplotlib
+    matplotlib.use("AGG")
+    import matplotlib.pyplot as plt
+    plt.close("all"); plt.show = lambda *a, **k: None
+except ImportError:
+    plt = None
+resultat = None
+if "\${kind}" == "verif":
+    import _verif
+    resultat = list(_verif.verifier(MODULE, CHEMIN))
+else:
+    runpy.run_path(CHEMIN, run_name="__main__")
+if plt is not None:
+    for num in plt.get_fignums():
+        tampon = io.BytesIO(); plt.figure(num).savefig(tampon, format="png", dpi=110); images.append(base64.b64encode(tampon.getvalue()).decode())
+    plt.close("all")
+[resultat, images]
+\`);
+    const [res, images] = r.toJs(); r.destroy();
+    postMessage({ type: "fin", res: res ? [...res] : null, images: [...images] });
+  } catch (err) {
+    const t = String(err.message || err).split("\\n");
+    const i = t.findIndex(l => l.includes('File "/eleve/'));
+    postMessage({ type: "erreur", text: (i >= 0 ? t.slice(i) : t.slice(-6)).join("\\n").split("/eleve/").join("") });
+  }
+};`;
+let travailleur = null, pyPret = false, tache = null;
+function lancerTravailleur() {
+  travailleur = new Worker(URL.createObjectURL(new Blob([WORKER], { type: "text/javascript" })));
+  pyPret = false;
+  travailleur.onerror = () => { travailleur = null; if (tache) finir("Python n'a pas pu se charger : vérifie la connexion internet, puis réessaie."); };
+  travailleur.onmessage = e => {
+    const d = e.data;
+    if (d.type === "pret") { pyPret = true; if (tache) { etatPy(tache.n, "Python est prêt. Exécution…"); demarrerMinuteur(); } return; }
+    if (!tache) return;
+    const o = $("py-out-" + tache.n);
+    if (d.type === "out" && o) { o.hidden = false; o.innerHTML += ligneSortie(d.text); }
+    if (d.type === "erreur" && o) { o.hidden = false; o.innerHTML += `<span class="faux">${esc(d.text)}</span>\n`; finir("Ton code s'est arrêté sur une erreur : lis la dernière ligne en rouge."); }
+    if (d.type === "fin") {
+      const im = $("py-img-" + tache.n);
+      if (im) im.innerHTML = d.images.map(b => `<img alt="Graphique produit par ton programme" src="data:image/png;base64,${b}">`).join("");
+      if (d.res) {
+        const [ok, total] = d.res, n = tache.n;
+        S.code = S.code || {}; S.code[n] = Object.assign(S.code[n] || { txt: codeDe(n) }, { res: `${ok} / ${total}`, date: auj() }); enregistrer();
+        finir(total && ok === total ? `Tout est juste : ${ok} / ${total}. Le code est d'accord avec le calcul à la main.` : `${ok} / ${total} vérifications réussies.`);
+      } else finir(d.images.length ? "Terminé. Graphique ci-dessous." : "Terminé.");
+    }
+  };
+}
+const ligneSortie = t => t.split("\n").map(l => /\[v\]/.test(l) ? `<span class="juste">${esc(l)}</span>` : /\[x\]/.test(l) ? `<span class="faux">${esc(l)}</span>` : esc(l)).join("\n") + "\n";
+const etatPy = (n, t) => { const p = $("py-etat-" + n); if (p) p.textContent = t; };
+function demarrerMinuteur() {
+  clearTimeout(tache.minuteur);
+  tache.minuteur = setTimeout(() => {
+    const n = tache.n; travailleur.terminate(); travailleur = null; tache = null;
+    etatPy(n, "Arrêté : ton programme tournait depuis plus de 20 secondes. Une boucle while qui ne s'arrête jamais ?");
+    document.querySelectorAll("[data-act^=py-]").forEach(b => b.disabled = false);
+  }, 20000);
+}
+function finir(t) {
+  clearTimeout(tache.minuteur); etatPy(tache.n, t); tache = null;
+  document.querySelectorAll("[data-act^=py-]").forEach(b => b.disabled = false);
+}
+function lancerPy(n, kind) {
+  if (tache) return;
+  const txt = $("ed-" + n).value;
+  S.code = S.code || {}; S.code[n] = Object.assign(S.code[n] || {}, { txt }); enregistrer();
+  if (/^\s*(import|from)\s+(turtle|pygame)\b/m.test(txt) && kind === "run") { etatPy(n, "turtle et pygame ne marchent pas dans le navigateur : pour l'animation du robot, installe Python (voir le dépôt GitHub)."); return; }
+  const files = {};
+  for (let k = 0; k < 10; k++) if (k !== n) files[M[k].fichier] = codeDe(k);
+  files[M[n].fichier] = txt;
+  $("py-out-" + n).innerHTML = ""; $("py-out-" + n).hidden = true; $("py-img-" + n).innerHTML = "";
+  document.querySelectorAll("[data-act^=py-]").forEach(b => b.disabled = true);
+  tache = { n };
+  if (!travailleur) lancerTravailleur();
+  etatPy(n, pyPret ? "Exécution…" : "Chargement de Python dans la page (une quinzaine de Mo, la première fois seulement)…");
+  if (pyPret) demarrerMinuteur();
+  travailleur.postMessage({ kind, files, module: n, chemin: M[n].fichier, verif: B.verif });
+}
+
+function vue() { const h = location.hash.slice(1); return h || "accueil"; }
+function rendre() {
+  const v = vue();
+  const mm = /^module-(\d+)$/.exec(v);
+  $("vue").innerHTML = mm ? vModule(Number(mm[1])) : v === "refaire" ? vRefaire() : v === "erreurs" ? vErreurs() : v === "sujet" ? vSujet() : v === "suivi" ? vSuivi() : v === "sauvegarde" ? vSauvegarde() : vAccueil();
+  majNav(); tic();
+}
+function majNav() {
+  const v = vue();
+  document.querySelectorAll("nav a[data-v]").forEach(a => {
+    if (a.dataset.v === v || (v.startsWith("module-") && a.dataset.v === "accueil")) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    if (a.dataset.v === "refaire") { const n = aRefaire().length; a.textContent = n ? `À refaire (${n})` : "À refaire"; }
+  });
+  const sc = $("score");
+  if (sc && SJ) sc.textContent = `${SJ.ids.filter(id => R[id]?.ok).length} juste(s) sur ${SJ.ids.filter(id => R[id]).length} fait(s), ${SJ.ids.length} au total`;
+}
+
+async function copier(t, bouton) {
+  try { await navigator.clipboard.writeText(t); bouton.textContent = "Copié"; }
+  catch (_) { bouton.textContent = "Sélectionne et copie à la main"; }
+  setTimeout(() => { bouton.textContent = bouton.dataset.act === "copier-code" ? "Copier le code" : "Copier"; }, 2000);
+}
+
+/* ---------- évènements ---------- */
+document.addEventListener("click", ev => {
+  const b = ev.target.closest("button[data-act]"); if (!b) return;
+  const id = b.dataset.id, a = b.dataset.act;
+  if (a === "verifier") verifier(id, false);
+  else if (a === "seche") verifier(id, true);
+  else if (a === "indice") { INDICE[id] = !INDICE[id]; redessiner(id); }
+  else if (a === "encore") { delete R[id]; EX[id].e.champs.forEach((_, k) => delete D[`f-${id}-${k}`]); redessiner(id); $(`f-${id}-0`)?.focus(); }
+  else if (a === "copier") copier(b.dataset.txt, b);
+  else if (a === "py-verif") lancerPy(Number(b.dataset.n), "verif");
+  else if (a === "py-run") lancerPy(Number(b.dataset.n), "run");
+  else if (a === "py-reset") {
+    const n = Number(b.dataset.n);
+    if (b.dataset.sur) { S.code[n] = { txt: M[n].squelette }; enregistrer(); const t = $("ed-" + n); t.value = M[n].squelette; etatPy(n, "Fichier de départ remis."); b.textContent = "Repartir du fichier de départ"; delete b.dataset.sur; }
+    else { b.dataset.sur = "1"; b.textContent = "Clique encore : ton code sera effacé"; setTimeout(() => { if (b.isConnected && b.dataset.sur) { delete b.dataset.sur; b.textContent = "Repartir du fichier de départ"; } }, 4000); }
+  }
+  else if (a === "copier-code") copier(code(), b);
+  else if (a === "sujet") { const mn = parseInt($("sj-min").value, 10); nouveauSujet($("sj-type").value, mn > 0 && mn < 300 ? mn : 45); }
+  else if (a === "importer") {
+    try { fusionner(S, lireCode($("autre-code").value)); enregistrer(); rendre(); $("import-msg").textContent = "Progression ajoutée."; }
+    catch (err) { $("import-msg").textContent = err.message || "Ce code est abîmé : recopie-le en entier."; }
+  }
+});
+let sortieEditeur = false;
+document.addEventListener("keydown", ev => {
+  const t = ev.target;
+  if (t.matches("textarea[data-ed]")) {
+    if (ev.key === "Escape") { sortieEditeur = true; return; }
+    if (ev.key === "Tab" && !sortieEditeur && !ev.shiftKey) {
+      ev.preventDefault();
+      const a = t.selectionStart, z = t.selectionEnd;
+      t.setRangeText("    ", a, z, "end"); t.dispatchEvent(new Event("input", { bubbles: true }));
+    } else if (ev.key !== "Tab") sortieEditeur = false;
+    return;
+  }
+  if (ev.key !== "Enter") return;
+  if (t.matches("input[data-ex]") && !t.readOnly) { ev.preventDefault(); verifier(t.dataset.ex, false); }
+  else if (t.matches('input[type=radio]') && !t.disabled) { ev.preventDefault(); verifier(t.name.slice(2, t.name.lastIndexOf("-")), false); }
+});
+document.addEventListener("input", ev => {
+  const t = ev.target;
+  if (t.matches("input[data-ex]") || t.type === "radio") D[t.type === "radio" ? t.name : t.id] = t.value;
+  if (t.dataset.ed) {
+    const n = t.dataset.ed; S.code = S.code || {}; S.code[n] = Object.assign(S.code[n] || {}, { txt: t.value });
+    clearTimeout(t._minuteur); t._minuteur = setTimeout(enregistrer, 800);
+  }
+});
+document.addEventListener("change", ev => {
+  const t = ev.target;
+  if (t.dataset.note) { const f = S.ex[t.dataset.note] || (S.ex[t.dataset.note] = { h: [], note: "" }); f.note = t.value.trim(); enregistrer(); }
+  else if (t.dataset.valide) { S.valides[t.dataset.valide] = t.checked; enregistrer(); }
+  else if (t.dataset.suivi) { S.suivi[t.dataset.suivi] = t.checked; enregistrer(); }
+  else if (t.type === "radio") D[t.name] = t.value;
+});
+addEventListener("hashchange", () => { rendre(); scrollTo(0, 0); });
+addEventListener("claude:export", e => e.detail.setRows("#vue", Object.keys(EX).map(id => {
+  const [s, d] = statut(id);
+  return { Exercice: id, Titre: EX[id].e.titre, Module: String(EX[id].m.n), "État": { neuf: "pas encore fait", reussi: "réussi", a_refaire: "à refaire", attente: "à refaire le " + d }[s], "Mon erreur": S.ex[id]?.note || "" };
+})));
+
+/* ---------- compte Claude : la progression suit l'élève d'un appareil à l'autre ---------- */
+async function brancherCompte() {
+  try {
+    const db = await window.claude?.use?.("db"), user = await window.claude?.use?.("user");
+    if (!db || !user) return;
+    const uid = await user.id(); if (!uid) return;
+    const ref = db.doc("data/users/" + uid + "/etat");
+    const snap = await Promise.race([ref.get(), new Promise((_, r) => setTimeout(() => r(new Error("délai")), 10000))]);
+    if (snap.exists) { fusionner(S, snap.data()); try { localStorage.setItem(CLE, JSON.stringify(S)); } catch (_) {} }
+    else if (snap.metadata?.fromCache) return;
+    compte = ref; aEcrire = true; pousser();
+    rendre();
+  } catch (_) { compte = null; }
+}
+
+function demarrer(d) {
+  if (d && d.D) D = d.D;
+  window.claude?.hot?.snapshot?.(snapshot);
+  rendre();
+  brancherCompte();
+}
+const hot = window.claude?.hot;
+hot?.ready ? hot.ready(demarrer) : demarrer(hot?.data ?? {});
+}
+</script>
+</body>
+</html>
