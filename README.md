@@ -47,6 +47,7 @@ python -m robot_maths fiche 3              fiche de formules, code à écrire, c
 python -m robot_maths erreurs              cahier d'erreurs
 python -m robot_maths suivi                avancement de chaque module
 python -m robot_maths valider 1            marquer le module 1 validé
+python -m robot_maths sujet 1              sujet 0 n° 1 de l'épreuve anticipée (2 h, sans calculatrice)
 
 python -m robot_maths nouveau 4            crée module4.py avec les fonctions à écrire
 python -m robot_maths verifier 4           vérifie module4.py contre le calcul à la main

@@ -885,9 +885,13 @@ REGLES = ["Le calcul à la main vient avant le code.",
 
 
 def tous_les_exercices():
+    """Exercices des modules, puis questions des sujets 0 (étiquette : numéro de module ou titre du sujet)."""
+    from .sujets0 import exercices_des_sujets
     for m in MODULES:
         for e in m["exercices"]:
             yield m["n"], e
+    for s, e in exercices_des_sujets():
+        yield s["titre"], e
 
 
 def exercice(ident):

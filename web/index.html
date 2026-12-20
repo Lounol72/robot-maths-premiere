@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Robot maths de première</title>
-<meta name="claude:search" content="Application de révision des maths de spécialité de première, organisée autour d'un robot simulé : onze modules (suites, second degré, dérivation, exponentielle, trigonométrie, produit scalaire, probabilités…). On fait les exercices à la main, on tape sa réponse, la page la vérifie, montre la correction et programme les exercices ratés trois jours plus tard. Un éditeur Python intégré vérifie les fonctions du robot codées par l'élève. Carte de parcours sur papier quadrillé, fiches de formules, cahier d'erreurs, sujet chronométré, suivi.">
+<meta name="claude:search" content="Application de révision des maths de spécialité de première, organisée autour d'un robot simulé : onze modules (suites, second degré, dérivation, exponentielle, trigonométrie, produit scalaire, probabilités…). On fait les exercices à la main, on tape sa réponse, la page la vérifie, montre la correction et programme les exercices ratés trois jours plus tard. Deux sujets 0 officiels en 2 h. Un éditeur Python intégré vérifie les fonctions du robot codées par l'élève. Carte de parcours sur papier quadrillé, fiches de formules, cahier d'erreurs, sujet chronométré, suivi.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Chakra+Petch:wght@600;700&display=swap" rel="stylesheet">
@@ -85,6 +85,8 @@ th{font-size:15px}
 .chrono{position:sticky;top:0;z-index:2;background:var(--band);color:var(--bandink);padding:10px 16px;border-radius:0 0 10px 10px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .chrono b{font-family:"Chakra Petch",sans-serif;font-size:30px}
 footer{color:var(--mute);font-size:15px}
+.fig{margin:0;max-width:460px}.fig svg{width:100%;height:auto;display:block}.fig text{fill:var(--ink);font-size:13px}
+.fig table{font-size:14px;width:auto}.fig td,.fig th{padding:3px 10px;text-align:right}
 .ide{display:grid;gap:10px;margin-top:12px}
 .ide textarea{font:15px/1.5 ui-monospace,"Cascadia Code",Menlo,monospace;tab-size:4;white-space:pre;overflow:auto;background:var(--card);min-height:260px}
 .sortie{background:var(--band);color:var(--bandink);padding:14px 16px;border-radius:8px;margin:0;font-size:14px;white-space:pre-wrap}
@@ -114,7 +116,9 @@ button:disabled{opacity:.5;cursor:wait}
 const B = window.BANQUE;
 const M = B.modules;
 const EX = {};
-M.forEach(m => m.exercices.forEach(e => { EX[e.id] = { e, m }; }));
+M.forEach(m => m.exercices.forEach(e => { EX[e.id] = { e, m, ou: "module " + m.n, lien: "module-" + m.n }; }));
+const S0 = B.sujets0;
+S0.forEach(sj => sj.parties.forEach(p => p.exercices.forEach(e => { EX[e.id] = { e, m: { n: sj.titre }, ou: sj.titre, lien: "sujet" }; })));
 const COURT = ["Capteur", "Batterie", "Freinage", "Vitesse", "Condensateur", "Cap", "Cible", "Mur", "Capteurs", "Trajets", "Robot complet"];
 const CLE = "robot-maths-v1", CLE_SUJET = "robot-maths-sujet";
 const $ = id => document.getElementById(id);
@@ -254,7 +258,15 @@ function carte(id) {
       ${r ? (r.marks[k] ? `<span class="juste">juste</span>` : `<span class="faux">attendu ${esc(c.affiche)}</span>`) : ""}</div>`;
   }).join("");
   const note = S.ex[id]?.note || "";
-  const apres = r ? `
+  const auto = !e.champs.length;
+  const apres = auto && r?.voir ? `
+    <div class="corr"><b>Correction proposée</b><ol>${e.correction.map(l => `<li>${tx(l)}</li>`).join("")}</ol></div>
+    <p style="margin:0"><b>Compare avec ta copie.</b> Tu avais juste ?</p>
+    <div class="actions"><button class="go" data-act="auto-ok" data-id="${id}">J'avais juste</button><button data-act="auto-ko" data-id="${id}">J'avais faux ou incomplet</button></div>`
+    : auto && !r ? `
+    <p class="mute" style="margin:0">Question rédigée : écris ta réponse sur ta copie, puis compare avec la correction.</p>
+    <div class="actions"><button class="go" data-act="voir" data-id="${id}">Voir la correction</button></div>`
+    : r ? `
     <p class="${r.ok ? "juste" : "faux"}">${r.ok ? "Exercice réussi." : r.seche ? "Pas grave : lis la correction, il revient dans 3 jours." : "Raté pour cette fois : il revient dans 3 jours."}</p>
     <div class="corr"><b>Correction</b><ol>${e.correction.map(l => `<li>${tx(l)}</li>`).join("")}</ol></div>
     ${r.ok ? "" : `<div><label for="n-${id}"><b>Cahier d'erreurs</b> : en une ligne, quelle était ton erreur ?</label><input type="text" id="n-${id}" data-note="${id}" value="${esc(note)}" placeholder="par exemple : j'ai additionné les pourcentages"></div>`}
@@ -264,11 +276,12 @@ function carte(id) {
     <button data-act="seche" data-id="${id}">Je sèche</button></div>`;
   return `<article class="ex" id="c-${id}"><header><h3>${tx(e.titre)}</h3>${puce(id)}</header>
     <p style="margin:0">${tx(e.enonce)}</p>
+    ${e.figure && FIG[e.figure] ? `<figure class="fig">${FIG[e.figure]()}</figure>` : ""}
     ${INDICE[id] && e.indice ? `<p class="indice">${tx(e.indice)}</p>` : ""}
-    <div class="champs">${champs}</div>
+    ${champs ? `<div class="champs">${champs}</div>` : ""}
     <p class="msg faux" id="m-${id}" role="status"></p>
     ${apres}
-    <p class="mute" style="margin:0;font-size:14px">${esc(id)} · module ${m.n}</p></article>`;
+    <p class="mute" style="margin:0;font-size:14px">${esc(id)} · ${esc(EX[id].ou)}</p></article>`;
 }
 const redessiner = id => { const el = $("c-" + id); if (el) el.outerHTML = carte(id); };
 
@@ -301,6 +314,60 @@ function verifier(id, seche) {
   const suite = ok ? document.querySelector(`#c-${CSS.escape(id)} ~ .ex input:not([readonly]):not([disabled])`) : $("n-" + id);
   if (suite) suite.focus({ preventScroll: false });
 }
+
+/* ---------- figures des sujets 0, redessinées ---------- */
+const svgAxes = (W, H, X, Y, x0, x1, y0, y1) =>
+  `<line x1="${X(x0)}" y1="${Y(0)}" x2="${X(x1)}" y2="${Y(0)}" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#fl)"/>` +
+  `<line x1="${X(0)}" y1="${Y(y0)}" x2="${X(0)}" y2="${Y(y1)}" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#fl)"/>`;
+const fleche = `<defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink)"/></marker></defs>`;
+const courbe = (f, a, b, X, Y, n = 120) => Array.from({ length: n + 1 }, (_, i) => { const x = a + (b - a) * i / n; return `${i ? "L" : "M"}${X(x).toFixed(1)},${Y(f(x)).toFixed(1)}`; }).join("");
+const grille = (X, Y, xs, ys, x0, x1, y0, y1) => xs.map(x => `<line x1="${X(x)}" y1="${Y(y0)}" x2="${X(x)}" y2="${Y(y1)}" stroke="var(--line)"/>`).join("") + ys.map(y => `<line x1="${X(x0)}" y1="${Y(y)}" x2="${X(x1)}" y2="${Y(y)}" stroke="var(--line)"/>`).join("");
+const pas = (a, b, h = 1) => Array.from({ length: Math.round((b - a) / h) + 1 }, (_, i) => +(a + i * h).toFixed(6));
+const FIG = {
+  "s1-q7": () => { const X = x => 150 + x * 30, Y = y => 190 - y * 9;
+    return `<svg viewBox="0 0 300 210" role="img" aria-label="Parabole y = x² et droite y = 10">${fleche}${svgAxes(300, 210, X, Y, -4.8, 4.8, -1, 19.5)}
+      <line x1="${X(-4.6)}" y1="${Y(10)}" x2="${X(4.6)}" y2="${Y(10)}" stroke="var(--teal)" stroke-dasharray="5 4"/>
+      <path d="${courbe(x => x * x, -4.3, 4.3, X, Y)}" fill="none" stroke="var(--acc)" stroke-width="2.5"/>
+      <text x="${X(0) + 5}" y="${Y(10) - 5}">10</text><text x="${X(0) + 5}" y="${Y(0) + 15}">0</text><text x="${X(4.6)}" y="${Y(0) + 16}">x</text><text x="${X(0) + 6}" y="${Y(19.5) + 10}">y</text></svg>`; },
+  "s1-q8": () => { const X = x => 30 + (x + 3) * 28, Y = y => 20 + (4.5 - y) * 28;
+    return `<svg viewBox="0 0 320 220" role="img" aria-label="Droite D dans un repère quadrillé">${fleche}${grille(X, Y, pas(-3, 7), pas(-2, 4), -3, 7, -2, 4.4)}${svgAxes(0, 0, X, Y, -3.2, 7.6, -2.4, 4.8)}
+      ${pas(-3, 7).filter(x => x).map(x => `<text x="${X(x) - 4}" y="${Y(0) + 14}" font-size="11">${x}</text>`).join("")}${pas(-2, 4).filter(y => y).map(y => `<text x="${X(0) - 16}" y="${Y(y) + 4}" font-size="11">${y}</text>`).join("")}
+      <path d="${courbe(x => -2 / 3 * x + 2, -3, 7, X, Y, 2)}" stroke="var(--acc)" stroke-width="2.5"/><text x="${X(4.2)}" y="${Y(-0.3) - 4}">𝒟</text></svg>`; },
+  "s1-q10": () => { const X = x => 150 + x * 32, Y = y => 40 + (12 - y) * 9;
+    return `<svg viewBox="0 0 300 200" role="img" aria-label="Parabole tournée vers le bas, sommet sur l'axe des ordonnées">${fleche}${svgAxes(0, 0, X, Y, -4.5, 4.5, -7, 15)}
+      <path d="${courbe(x => -x * x + 10, -4.1, 4.1, X, Y)}" fill="none" stroke="var(--acc)" stroke-width="2.5"/><text x="${X(0) + 5}" y="${Y(0) + 15}">0</text><text x="${X(2.6)}" y="${Y(9)}">𝒫</text></svg>`; },
+  "s1-q11": () => { const f = x => 0.55 * (x + 1.6) * (x - 0.8) * (x - 2.6), X = x => 120 + x * 60, Y = y => 110 - y * 28;
+    const P = [["A", -1.9], ["B", -0.8], ["R", 0.4], ["S", 1.9]];
+    return `<svg viewBox="0 0 330 220" role="img" aria-label="Courbe C de f avec les points A, B, R et S">${fleche}${svgAxes(0, 0, X, Y, -2, 3.3, -3.6, 3.7)}
+      <path d="${courbe(f, -2.0, 3.05, X, Y)}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>
+      ${P.map(([n, x]) => `<circle cx="${X(x)}" cy="${Y(f(x))}" r="5" fill="var(--acc)"/><text x="${X(x) - 16}" y="${Y(f(x)) - 8}" font-weight="700">${n}</text>`).join("")}
+      <text x="${X(0) - 16}" y="${Y(0) + 16}">O</text><text x="${X(2.7)}" y="${Y(1.2)}">𝒞</text></svg>`; },
+  "s1-ex1": () => { const X = x => 40 + x * 52, Y = y => 240 - y * 52, H = [1.92, 1.44];
+    const pt = (n, x, y, dx = 6, dy = -6) => `<circle cx="${X(x)}" cy="${Y(y)}" r="4" fill="var(--ink)"/><text x="${X(x) + dx}" y="${Y(y) + dy}" font-weight="700">${n}</text>`;
+    return `<svg viewBox="0 0 290 270" role="img" aria-label="Carré OABC, point I sur [AB], H projeté de C sur (OI), cercle de centre D">${fleche}${svgAxes(0, 0, X, Y, -0.4, 4.9, -0.4, 4.8)}
+      <path d="M${X(0)},${Y(0)} L${X(4)},${Y(0)} L${X(4)},${Y(4)} L${X(0)},${Y(4)} Z" fill="none" stroke="var(--ink)" stroke-width="2"/>
+      <line x1="${X(0)}" y1="${Y(0)}" x2="${X(4)}" y2="${Y(3)}" stroke="var(--mute)" stroke-dasharray="4 4"/>
+      <path d="M${X(0)},${Y(4)} L${X(H[0])},${Y(H[1])} L${X(4)},${Y(3)}" fill="none" stroke="var(--ink)" stroke-width="3"/>
+      <circle cx="${X(2)}" cy="${Y(2)}" r="${0.5 * 52}" fill="none" stroke="var(--acc)" stroke-width="2"/><circle cx="${X(2)}" cy="${Y(2)}" r="3" fill="var(--teal)"/>
+      ${pt("O", 0, 0, -14, 16)}${pt("A", 4, 0, 4, 16)}${pt("B", 4, 4, 6, -6)}${pt("C", 0, 4, 6, -6)}${pt("I", 4, 3, 7, 4)}${pt("H", H[0], H[1], -4, 20)}<text x="${X(2) + 5}" y="${Y(2) - 4}" font-size="12">D</text></svg>`; },
+  "s2-q1": () => `<svg viewBox="0 0 300 170" role="img" aria-label="Arbre : A avec 0,4 puis B avec 0,3 ; Ā puis B barre avec 0,9">
+      <g stroke="var(--ink)" stroke-width="1.5"><line x1="20" y1="85" x2="130" y2="40"/><line x1="20" y1="85" x2="130" y2="130"/>
+      <line x1="150" y1="40" x2="250" y2="15"/><line x1="150" y1="40" x2="250" y2="62"/><line x1="150" y1="130" x2="250" y2="108"/><line x1="150" y1="130" x2="250" y2="155"/></g>
+      <text x="136" y="45" font-weight="700">A</text><text x="136" y="135" font-weight="700">Ā</text>
+      <text x="256" y="20">B</text><text x="256" y="67">B̄</text><text x="256" y="113">B</text><text x="256" y="160">B̄</text>
+      <text x="58" y="52">0,4</text><text x="190" y="18">0,3</text><text x="190" y="160">0,9</text></svg>`,
+  "s2-q8": () => { const X = x => 150 + x * 45, Y = y => 100 - y * 30;
+    return `<svg viewBox="0 0 300 200" role="img" aria-label="Droite D passant par l'origine, qui descend">${fleche}${svgAxes(0, 0, X, Y, -3, 3, -3, 3)}
+      <path d="${courbe(x => -2 * x, -1.5, 1.5, X, Y, 2)}" stroke="var(--acc)" stroke-width="2.5"/><text x="${X(0) - 14}" y="${Y(0) + 15}">0</text><text x="${X(-1.2)}" y="${Y(2.6)}">D</text><text x="${X(2.8)}" y="${Y(0) + 16}">x</text><text x="${X(0) + 6}" y="${Y(3) + 10}">y</text></svg>`; },
+  "s2-tableur": () => `<div class="scroll"><table><thead><tr><th>n</th><th>uₙ</th></tr></thead><tbody>${pas(0, 19).map(n => { const v = 6250 * 1.08 ** n + 3750, t = Math.trunc(v * 100) / 100;
+      return `<tr><td>${n}</td><td>${String(t).replace(".", ",")}</td></tr>`; }).join("")}</tbody></table></div>`,
+  "s2-ex2": () => { const f = x => (4 * x * x - 14 * x + 8) * Math.exp(0.5 * x), X = x => 30 + (x + 5) * 44, Y = y => 20 + (22 - y) * 7.2, fA = f(2);
+    return `<svg viewBox="0 0 400 285" role="img" aria-label="Courbe de f sur l'intervalle de −5 à 3, tangente horizontale en A d'abscisse 2">${grille(X, Y, pas(-5, 3, 0.5), pas(-10, 20, 5), -5, 3, -12, 22)}${fleche}${svgAxes(0, 0, X, Y, -5.2, 3.4, -12.5, 23)}
+      ${pas(-5, 3).filter(x => x).map(x => `<text x="${X(x) - 6}" y="${Y(0) + 14}" font-size="11">${x}</text>`).join("")}${[-10, -5, 5, 10, 15, 20].map(y => `<text x="${X(0) + 4}" y="${Y(y) + 4}" font-size="11">${y}</text>`).join("")}
+      <line x1="${X(-5)}" y1="${Y(fA)}" x2="${X(3)}" y2="${Y(fA)}" stroke="var(--ink)" stroke-width="1.5"/><text x="${X(-4.7)}" y="${Y(fA) - 5}">T</text>
+      <path d="${courbe(f, -5, 3, X, Y, 160)}" fill="none" stroke="var(--acc)" stroke-width="2.5"/>
+      <circle cx="${X(2)}" cy="${Y(fA)}" r="4" fill="var(--teal)"/><text x="${X(2) - 4}" y="${Y(fA) + 17}" font-weight="700">A</text><text x="${X(-4.6)}" y="${Y(f(-4.6)) - 8}">C<tspan font-size="10" dy="4">f</tspan></text></svg>`; },
+};
 
 /* ---------- vues ---------- */
 const courant = () => (M.find(m => !S.valides[m.n]) || M[M.length - 1]).n;
@@ -369,7 +436,7 @@ function vModule(n) {
   </div></header>
   <div class="band"><div class="in">
     <section style="margin-top:0"><h2>Fiche de formules</h2><ul class="fiche">${m.fiche.map(l => `<li>${tx(l)}</li>`).join("")}</ul></section>
-    <section><div class="sep"><h2 style="margin:0">Séance 1 · à la main</h2><span class="mute">Exercices d'application, avec la calculatrice en radians.</span></div>
+    <section><div class="sep"><h2 style="margin:0">Séance 1 · à la main</h2><span class="mute">Exercices d'application. À l'épreuve, la calculatrice est interdite : entraîne-toi aussi de tête.</span></div>
       <div class="liste">${s1.map(e => carte(e.id)).join("")}</div></section>
     ${s2.length ? `<section><div class="sep"><h2 style="margin:0">Séance 2 · exercices types</h2><span class="mute">Puis on refait ceux qui ont été ratés.</span></div>
       <div class="liste">${s2.map(e => carte(e.id)).join("")}</div></section>` : ""}
@@ -400,8 +467,8 @@ function vErreurs() {
   const ids = Object.keys(EX).filter(dejaRate);
   return `<header class="band"><div class="in"><h1>Cahier d'erreurs</h1><p style="color:#bfd9dc;margin:10px 0 0">Chaque exercice raté, avec la phrase écrite juste après. À relire avant chaque contrôle.</p></div></header>
   <div class="band"><div class="in">
-    ${ids.length ? `<div class="scroll"><table class="stack" id="liste-erreurs"><thead><tr><th>Exercice</th><th>Module</th><th>Mon erreur</th><th>État</th></tr></thead><tbody>
-      ${ids.map(id => { const [s, d] = statut(id); return `<tr><td><a href="#module-${EX[id].m.n}">${tx(EX[id].e.titre)}</a></td><td>${EX[id].m.n}</td>
+    ${ids.length ? `<div class="scroll"><table class="stack" id="liste-erreurs"><thead><tr><th>Exercice</th><th>Où</th><th>Mon erreur</th><th>État</th></tr></thead><tbody>
+      ${ids.map(id => { const [s, d] = statut(id); return `<tr><td><a href="#${EX[id].lien}">${tx(EX[id].e.titre)}</a></td><td>${esc(EX[id].ou)}</td>
         <td><input type="text" id="n2-${id}" data-note="${id}" value="${esc(S.ex[id]?.note || "")}" aria-label="Mon erreur pour ${esc(EX[id].e.titre)}" placeholder="à écrire"></td>
         <td>${s === "reussi" ? '<span class="juste">corrigé</span>' : s === "a_refaire" ? '<a href="#refaire" class="faux">à refaire</a>' : "le " + esc(jolie(d))}</td></tr>`; }).join("")}
     </tbody></table></div>` : `<p>Vide pour l'instant. Il se remplit tout seul quand un exercice est raté.</p>`}
@@ -426,18 +493,40 @@ function nouveauSujet(cle, minutes) {
   try { localStorage.setItem(CLE_SUJET, JSON.stringify(SJ)); } catch (_) {}
   rendre();
 }
+function sujetOfficiel(cle) {
+  const sj = S0.find(x => x.id === cle);
+  const ids = sj.parties.flatMap(p => p.exercices.map(e => e.id));
+  ids.forEach(id => { delete R[id]; EX[id].e.champs.forEach((_, k) => delete D[`f-${id}-${k}`]); });
+  SJ = { cle, ids, fin: Date.now() + sj.duree * 60000, minutes: sj.duree };
+  try { localStorage.setItem(CLE_SUJET, JSON.stringify(SJ)); } catch (_) {}
+  rendre(); scrollTo(0, 0);
+}
 function vSujet() {
   const choix = `<div class="actions" style="align-items:end">
-    <div><label for="sj-type"><b>Sujet</b></label><br><select id="sj-type" style="font:inherit;font-size:16px;min-height:44px;padding:6px;border-radius:8px">${SUJETS.map(s => `<option value="${s[0]}">${esc(s[1])}</option>`).join("")}</select></div>
+    <div><label for="sj-type"><b>Modules</b></label><br><select id="sj-type" style="font:inherit;font-size:16px;min-height:44px;padding:6px;border-radius:8px">${SUJETS.map(s => `<option value="${s[0]}">${esc(s[1])}</option>`).join("")}</select></div>
     <div><label for="sj-min"><b>Durée (min)</b></label><br><input type="text" id="sj-min" value="45" inputmode="numeric" style="width:90px"></div>
     <button class="go" data-act="sujet">Lancer le chrono</button></div>`;
-  if (!SJ) return `<header class="band"><div class="in"><h1>Sujet chronométré</h1><p style="color:#bfd9dc;margin:10px 0 0">Six à huit exercices tirés au hasard dans les modules choisis, sans fiche. Les résultats comptent comme des essais.</p></div></header><div class="band"><div class="in">${choix}</div></div>`;
-  const faits = SJ.ids.filter(id => R[id]).length, justes = SJ.ids.filter(id => R[id]?.ok).length;
-  return `<header class="band"><div class="in"><h1>Sujet chronométré</h1><p style="color:#bfd9dc;margin:10px 0 0">${esc(SUJETS.find(s => s[0] === SJ.cle)[1])} · ${SJ.minutes} min · fiches fermées.</p></div></header>
+  const officiels = `<div class="liste">${S0.map(sj => {
+      const ids = sj.parties.flatMap(p => p.exercices.map(e => e.id)), ok = ids.filter(id => statut(id)[0] === "reussi").length;
+      return `<article class="ex"><header><h3>${esc(sj.titre)}</h3><span class="puce">${ok} / ${ids.length} réussies</span></header>
+        <ul style="margin:0;padding-left:20px">${sj.parties.map(p => `<li>${esc(p.titre)}</li>`).join("")}</ul>
+        <div class="actions"><button class="go" data-act="sujet0" data-s="${esc(sj.id)}">Commencer : ${sj.duree / 60} h</button></div></article>`;
+    }).join("")}</div>
+    <p class="mute">${esc(B.sujets0_source)}. Les figures sont redessinées et les corrections proposées ici ne sont pas officielles.</p>`;
+  const accueil = `<section style="margin-top:0"><h2>Les sujets 0 de l'épreuve</h2>
+      <ul class="fiche" style="columns:1;margin-bottom:16px">${B.sujets0_format.map(l => `<li>${esc(l)}</li>`).join("")}</ul>${officiels}</section>
+    <section><h2>Un sujet tiré des modules</h2><p class="mute">Six à huit exercices au hasard, sans fiche. Pour les mini-contrôles de 45 min.</p>${choix}</section>`;
+  if (!SJ) return `<header class="band"><div class="in"><h1>Sujet chronométré</h1><p style="color:#bfd9dc;margin:10px 0 0">Comme le jour de l'épreuve : chrono lancé, fiches fermées, calculatrice rangée. Les réponses comptent comme des essais.</p></div></header><div class="band"><div class="in">${accueil}</div></div>`;
+  const off = S0.find(x => x.id === SJ.cle);
+  const faits = SJ.ids.filter(id => R[id] && !R[id].voir).length, justes = SJ.ids.filter(id => R[id]?.ok).length;
+  const titre = off ? off.titre : SUJETS.find(s => s[0] === SJ.cle)?.[1] || "Sujet";
+  const corps = off ? off.parties.map(p => `<section><h2>${esc(p.titre)}</h2><div class="liste">${p.exercices.map(e => carte(e.id)).join("")}</div></section>`).join("")
+    : `<div class="liste" style="margin-top:16px">${SJ.ids.map(carte).join("")}</div>`;
+  return `<header class="band"><div class="in"><h1>${esc(titre)}</h1><p style="color:#bfd9dc;margin:10px 0 0">${SJ.minutes} min · fiches fermées${off ? " · calculatrice interdite" : ""}.</p></div></header>
   <div class="band" style="padding-top:0"><div class="in">
-    <div class="chrono"><span>Temps restant</span><b id="chrono">--:--</b><span id="score">${justes} juste(s) sur ${faits} fait(s), ${SJ.ids.length} au total</span></div>
-    <div class="liste" style="margin-top:16px">${SJ.ids.map(carte).join("")}</div>
-    <section><h2>Un autre sujet</h2>${choix}</section></div></div>`;
+    <div class="chrono"><span>Temps restant</span><b id="chrono">--:--</b><span id="score">${justes} juste(s) sur ${faits} fait(s), ${SJ.ids.length} au total</span><button data-act="sujet-fin" style="margin-left:auto;border-color:#eaf6f7;background:transparent;color:#eaf6f7">Arrêter ce sujet</button></div>
+    ${corps}
+    <div style="margin-top:34px">${accueil}</div></div></div>`;
 }
 function tic() {
   const el = $("chrono"); if (!el || !SJ) return;
@@ -449,7 +538,9 @@ setInterval(tic, 1000);
 function vSuivi() {
   return `<header class="band"><div class="in"><h1>Suivi du parcours</h1><p style="color:#bfd9dc;margin:10px 0 0">Les modules 0 à 2 avant le bac blanc, les modules 3 à 10 jusqu'à la mi-mars, puis l'entraînement à l'épreuve anticipée d'avril à juin.</p></div></header>
   <div class="band"><div class="in">
-    <section style="margin-top:0"><h2>Étapes</h2>${B.suivi.map(([k, t]) => `<label class="coche"><input type="checkbox" id="s-${k}" data-suivi="${k}" ${S.suivi[k] ? "checked" : ""}> ${esc(t)}</label>`).join("")}</section>
+    <section style="margin-top:0"><h2>L'épreuve anticipée</h2><ul class="fiche" style="columns:1">${B.sujets0_format.map(l => `<li>${esc(l)}</li>`).join("")}</ul>
+      <p>Deux sujets 0 officiels sont dans l'onglet <a href="#sujet">Sujet chronométré</a>.</p></section>
+    <section><h2>Étapes</h2>${B.suivi.map(([k, t]) => `<label class="coche"><input type="checkbox" id="s-${k}" data-suivi="${k}" ${S.suivi[k] ? "checked" : ""}> ${esc(t)}</label>`).join("")}</section>
     <section><h2>Phase 1 : les 14 jours avant le bac blanc</h2><p class="mute">1 h 30 par jour : 20 min de cours, 1 h d'exercices, 10 min pour la fiche de formules.</p>
       <div class="scroll"><table class="stack"><thead><tr><th>Jours</th><th>Contenu</th><th>Objectif</th></tr></thead><tbody>
       ${B.phase1.map(([j, c, o]) => `<tr><td><b>${esc(j)}</b></td><td>${esc(c)}</td><td>${esc(o)}</td></tr>`).join("")}</tbody></table></div>
@@ -604,7 +695,7 @@ function majNav() {
     if (a.dataset.v === "refaire") { const n = aRefaire().length; a.textContent = n ? `À refaire (${n})` : "À refaire"; }
   });
   const sc = $("score");
-  if (sc && SJ) sc.textContent = `${SJ.ids.filter(id => R[id]?.ok).length} juste(s) sur ${SJ.ids.filter(id => R[id]).length} fait(s), ${SJ.ids.length} au total`;
+  if (sc && SJ) sc.textContent = `${SJ.ids.filter(id => R[id]?.ok).length} juste(s) sur ${SJ.ids.filter(id => R[id] && !R[id].voir).length} fait(s), ${SJ.ids.length} au total`;
 }
 
 async function copier(t, bouton) {
@@ -622,6 +713,14 @@ document.addEventListener("click", ev => {
   else if (a === "indice") { INDICE[id] = !INDICE[id]; redessiner(id); }
   else if (a === "encore") { delete R[id]; EX[id].e.champs.forEach((_, k) => delete D[`f-${id}-${k}`]); redessiner(id); $(`f-${id}-0`)?.focus(); }
   else if (a === "copier") copier(b.dataset.txt, b);
+  else if (a === "voir") { R[id] = { voir: true }; redessiner(id); }
+  else if (a === "auto-ok" || a === "auto-ko") {
+    const ok = a === "auto-ok";
+    R[id] = { marks: [], ok, seche: false }; noter(id, ok); redessiner(id); majNav();
+    if (!ok) $("n-" + id)?.focus();
+  }
+  else if (a === "sujet0") sujetOfficiel(b.dataset.s);
+  else if (a === "sujet-fin") { SJ = null; try { localStorage.removeItem(CLE_SUJET); } catch (_) {} rendre(); scrollTo(0, 0); }
   else if (a === "py-verif") lancerPy(Number(b.dataset.n), "verif");
   else if (a === "py-run") lancerPy(Number(b.dataset.n), "run");
   else if (a === "py-reset") {

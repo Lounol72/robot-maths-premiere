@@ -31,7 +31,14 @@ def poser(e, etat):
     """Pose un exercice. Renvoie True (réussi), False (raté) ou None (abandon de la séance)."""
     print(f"\n{GRAS}{e['id']} · {texte(e['titre'])}{FIN}")
     print(texte(e["enonce"]))
-    print(f"{GRIS}Réponse : un nombre (3,61 ; √13 ; 5pi/6 ; -2,25). « ? » indice, « ! » je sèche, « q » quitter.{FIN}")
+    if e.get("figure"):
+        print(f"{GRIS}(Figure : voir la page web ou le sujet PDF.){FIN}")
+    if not e["champs"]:
+        return poser_a_la_main(e, etat)
+    if all(c["type"] == "choix" for c in e["champs"]):
+        print(f"{GRIS}Réponse : le numéro du bon choix. « ! » je sèche, « q » quitter.{FIN}")
+    else:
+        print(f"{GRIS}Réponse : un nombre (3,61 ; √13 ; 5pi/6 ; -2,25). « ? » indice, « ! » je sèche, « q » quitter.{FIN}")
     resultats, seche = [], False
     for c in e["champs"]:
         if seche:
@@ -89,6 +96,55 @@ def poser(e, etat):
     pg.noter(etat, e["id"], reussi, note)
     pg.enregistrer(etat)
     return reussi
+
+
+def poser_a_la_main(e, etat):
+    """Question rédigée : l'élève écrit sur sa copie, lit la correction et dit s'il avait juste."""
+    try:
+        if input(f"{GRIS}Écris ta réponse sur ta copie, puis Entrée pour la correction (q pour quitter).{FIN} ").strip() == "q":
+            return None
+    except EOFError:
+        return None
+    print(f"{GRAS}Correction{FIN}")
+    for ligne in e["correction"]:
+        print("  - " + texte(ligne))
+    while True:
+        try:
+            rep = input("  Tu avais juste ? (o/n) ").strip().lower()
+        except EOFError:
+            return None
+        if rep in ("o", "n"):
+            break
+    reussi = rep == "o"
+    note = None
+    if not reussi:
+        try:
+            note = input("  En une ligne, quelle était ton erreur ? (Entrée pour passer) ").strip()
+        except EOFError:
+            note = ""
+    pg.noter(etat, e["id"], reussi, note)
+    pg.enregistrer(etat)
+    return reussi
+
+
+def cmd_sujet(args):
+    from . import sujets0
+    import time
+    if not 1 <= args.numero <= len(sujets0.SUJETS):
+        sys.exit(f"Il y a {len(sujets0.SUJETS)} sujets 0 : python -m robot_maths sujet 1")
+    s = sujets0.SUJETS[args.numero - 1]
+    print(f"{GRAS}{s['titre']}{FIN}  ({sujets0.SOURCE})")
+    for ligne in sujets0.FORMAT:
+        print("  " + ligne)
+    debut = time.monotonic()
+    etat = pg.charger()
+    for p in s["parties"]:
+        print(f"\n{GRAS}{p['titre']}{FIN}")
+        for e in p["exercices"]:
+            if poser(e, etat) is None:
+                print(f"\nArrêt après {int((time.monotonic() - debut) // 60)} min.")
+                return
+    print(f"\nSujet terminé en {int((time.monotonic() - debut) // 60)} min (temps prévu : {s['duree']} min).")
 
 
 def seance(liste, etat):
@@ -240,6 +296,9 @@ def principal(argv=None):
     v.add_argument("module", type=int)
     v.add_argument("fichier", nargs="?")
     v.set_defaults(f=cmd_verifier)
+    sj = s.add_parser("sujet", help="faire un des deux sujets 0 de l'épreuve anticipée")
+    sj.add_argument("numero", type=int)
+    sj.set_defaults(f=cmd_sujet)
     s.add_parser("suivi", help="avancement de chaque module").set_defaults(f=cmd_suivi)
     s.add_parser("erreurs", help="cahier d'erreurs").set_defaults(f=cmd_erreurs)
     s.add_parser("code", help="code de sauvegarde pour la page web").set_defaults(f=cmd_code)

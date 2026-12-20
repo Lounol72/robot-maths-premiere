@@ -43,7 +43,8 @@ class Banque(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
         self.assertEqual([m["n"] for m in banque.MODULES], list(range(11)))
         for _, e in banque.tous_les_exercices():
-            self.assertTrue(e["champs"] and e["correction"], e["id"])
+            self.assertTrue(e["correction"], e["id"])
+            self.assertTrue(e["champs"] or e["id"].startswith("s"), e["id"])
             for c in e["champs"]:
                 if c["type"] == "choix":
                     self.assertLess(c["bon"], len(c["options"]))
@@ -64,6 +65,26 @@ class Banque(unittest.TestCase):
         self.assertEqual(banque.tr(math.pi), "3,141…")
         self.assertEqual(banque.tr(2.5), "2,5")
         self.assertEqual(banque.tr(-20.0), "−20")
+
+
+class Sujets0(unittest.TestCase):
+    def test_douze_qcm_par_sujet(self):
+        from robot_maths import sujets0
+        for s in sujets0.SUJETS:
+            self.assertEqual(len(s["parties"][0]["exercices"]), 12)
+
+    def test_calculs(self):
+        # vérifications indépendantes des réponses rédigées
+        self.assertAlmostEqual(1 - 0.5 - 0.2 - 1 / 6, 2 / 15)
+        self.assertEqual(next(n for n in range(30) if 6250 * 1.08 ** n + 3750 >= 19000), 12)
+        f = lambda x: x - 5 + 4 / x
+        self.assertEqual((f(0.5), f(2), f(8)), (3.5, -1, 3.5))
+        P = lambda x: 2 * x * x + x - 10
+        self.assertEqual((P(-2.5), P(2)), (0, 0))
+        g = lambda x: (4 * x * x - 14 * x + 8) * math.exp(0.5 * x)
+        h = 1e-6
+        for x in (-4, -1, 0.5, 2.7):
+            self.assertAlmostEqual((g(x + h) - g(x - h)) / (2 * h), P(x) * math.exp(0.5 * x), places=4)
 
 
 class Verificateur(unittest.TestCase):
